@@ -1,0 +1,5374 @@
+{
+  "230VacVoltageAbsence": {
+    "base_measure": "230VacVoltageAbsence",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "voltage"
+  },
+  "48VdcVoltageAbsence": {
+    "base_measure": "48VdcVoltageAbsence",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "voltage"
+  },
+  "AcCurrentAvg": {
+    "base_measure": "AcCurrentAvg",
+    "entity_types": [
+      "INVERTER",
+      "INVERTER_BESS_PV",
+      "ITS",
+      "ITS_BESS_PV"
+    ],
+    "equipment_component": null,
+    "family": "current",
+    "measure_type_csv": "CURRENT"
+  },
+  "AcCurrentI1": {
+    "base_measure": "AcCurrentI1",
+    "entity_types": [
+      "AUX_MEDIUM_VOLTAGE_FEEDER",
+      "CAP_MEDIUM_VOLTAGE_FEEDER",
+      "ELEC_SUBSTATION_ELECTRICAL_METER",
+      "ETH_MEDIUM_VOLTAGE_FEEDER",
+      "FD_MEDIUM_VOLTAGE_FEEDER",
+      "FLTI_MEDIUM_VOLTAGE_FEEDER",
+      "FLTO_MEDIUM_VOLTAGE_FEEDER",
+      "GRID_MEDIUM_VOLTAGE_FEEDER",
+      "GRID_STATION",
+      "INVERTER",
+      "INVERTER_BESS_PV",
+      "ITS",
+      "ITS_BESS_PV",
+      "LINE_EXTRA_HIGH_VOLTAGE_FEEDER",
+      "LINE_HIGH_VOLTAGE_FEEDER",
+      "LINK_MEDIUM_VOLTAGE_FEEDER",
+      "MTR_MEDIUM_VOLTAGE_FEEDER",
+      "POWERBLOCK",
+      "PROTECTION",
+      "SPR_MEDIUM_VOLTAGE_FEEDER",
+      "SUBSTATION_ELECTRICAL_METER",
+      "TRS_EXTRA_HIGH_VOLTAGE_FEEDER",
+      "TRS_HIGH_VOLTAGE_FEEDER",
+      "TRS_MEDIUM_VOLTAGE_FEEDER"
+    ],
+    "equipment_component": null,
+    "family": "current",
+    "measure_type_csv": "CURRENT"
+  },
+  "AcCurrentI1Pwb1": {
+    "base_measure": "AcCurrentI1",
+    "entity_types": [],
+    "equipment_component": "Pwb1",
+    "family": "current"
+  },
+  "AcCurrentI1Pwb2": {
+    "base_measure": "AcCurrentI1",
+    "entity_types": [],
+    "equipment_component": "Pwb2",
+    "family": "current"
+  },
+  "AcCurrentI1Pwb3": {
+    "base_measure": "AcCurrentI1",
+    "entity_types": [],
+    "equipment_component": "Pwb3",
+    "family": "current"
+  },
+  "AcCurrentI1Pwb4": {
+    "base_measure": "AcCurrentI1",
+    "entity_types": [],
+    "equipment_component": "Pwb4",
+    "family": "current"
+  },
+  "AcCurrentI2": {
+    "base_measure": "AcCurrentI2",
+    "entity_types": [
+      "AUX_MEDIUM_VOLTAGE_FEEDER",
+      "CAP_MEDIUM_VOLTAGE_FEEDER",
+      "ELEC_SUBSTATION_ELECTRICAL_METER",
+      "ETH_MEDIUM_VOLTAGE_FEEDER",
+      "FD_MEDIUM_VOLTAGE_FEEDER",
+      "FLTI_MEDIUM_VOLTAGE_FEEDER",
+      "FLTO_MEDIUM_VOLTAGE_FEEDER",
+      "GRID_MEDIUM_VOLTAGE_FEEDER",
+      "GRID_STATION",
+      "INVERTER",
+      "INVERTER_BESS_PV",
+      "ITS",
+      "ITS_BESS_PV",
+      "LINE_EXTRA_HIGH_VOLTAGE_FEEDER",
+      "LINE_HIGH_VOLTAGE_FEEDER",
+      "LINK_MEDIUM_VOLTAGE_FEEDER",
+      "MTR_MEDIUM_VOLTAGE_FEEDER",
+      "POWERBLOCK",
+      "PROTECTION",
+      "SPR_MEDIUM_VOLTAGE_FEEDER",
+      "SUBSTATION_ELECTRICAL_METER",
+      "TRS_EXTRA_HIGH_VOLTAGE_FEEDER",
+      "TRS_HIGH_VOLTAGE_FEEDER",
+      "TRS_MEDIUM_VOLTAGE_FEEDER"
+    ],
+    "equipment_component": null,
+    "family": "current",
+    "measure_type_csv": "CURRENT"
+  },
+  "AcCurrentI2Pwb1": {
+    "base_measure": "AcCurrentI2",
+    "entity_types": [],
+    "equipment_component": "Pwb1",
+    "family": "current"
+  },
+  "AcCurrentI2Pwb2": {
+    "base_measure": "AcCurrentI2",
+    "entity_types": [],
+    "equipment_component": "Pwb2",
+    "family": "current"
+  },
+  "AcCurrentI2Pwb3": {
+    "base_measure": "AcCurrentI2",
+    "entity_types": [],
+    "equipment_component": "Pwb3",
+    "family": "current"
+  },
+  "AcCurrentI2Pwb4": {
+    "base_measure": "AcCurrentI2",
+    "entity_types": [],
+    "equipment_component": "Pwb4",
+    "family": "current"
+  },
+  "AcCurrentI3": {
+    "base_measure": "AcCurrentI3",
+    "entity_types": [
+      "AUX_MEDIUM_VOLTAGE_FEEDER",
+      "CAP_MEDIUM_VOLTAGE_FEEDER",
+      "ELEC_SUBSTATION_ELECTRICAL_METER",
+      "ETH_MEDIUM_VOLTAGE_FEEDER",
+      "FD_MEDIUM_VOLTAGE_FEEDER",
+      "FLTI_MEDIUM_VOLTAGE_FEEDER",
+      "FLTO_MEDIUM_VOLTAGE_FEEDER",
+      "GRID_MEDIUM_VOLTAGE_FEEDER",
+      "GRID_STATION",
+      "INVERTER",
+      "INVERTER_BESS_PV",
+      "ITS",
+      "ITS_BESS_PV",
+      "LINE_EXTRA_HIGH_VOLTAGE_FEEDER",
+      "LINE_HIGH_VOLTAGE_FEEDER",
+      "LINK_MEDIUM_VOLTAGE_FEEDER",
+      "MTR_MEDIUM_VOLTAGE_FEEDER",
+      "POWERBLOCK",
+      "PROTECTION",
+      "SPR_MEDIUM_VOLTAGE_FEEDER",
+      "SUBSTATION_ELECTRICAL_METER",
+      "TRS_EXTRA_HIGH_VOLTAGE_FEEDER",
+      "TRS_HIGH_VOLTAGE_FEEDER",
+      "TRS_MEDIUM_VOLTAGE_FEEDER"
+    ],
+    "equipment_component": null,
+    "family": "current",
+    "measure_type_csv": "CURRENT"
+  },
+  "AcCurrentI3Pwb1": {
+    "base_measure": "AcCurrentI3",
+    "entity_types": [],
+    "equipment_component": "Pwb1",
+    "family": "current"
+  },
+  "AcCurrentI3Pwb2": {
+    "base_measure": "AcCurrentI3",
+    "entity_types": [],
+    "equipment_component": "Pwb2",
+    "family": "current"
+  },
+  "AcCurrentI3Pwb3": {
+    "base_measure": "AcCurrentI3",
+    "entity_types": [],
+    "equipment_component": "Pwb3",
+    "family": "current"
+  },
+  "AcCurrentI3Pwb4": {
+    "base_measure": "AcCurrentI3",
+    "entity_types": [],
+    "equipment_component": "Pwb4",
+    "family": "current"
+  },
+  "AcInletTemperature": {
+    "base_measure": "AcInletTemperature",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "AcModuleCabinTemperature": {
+    "base_measure": "AcModuleCabinTemperature",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "AcSwitchDisconnectorOpened": {
+    "base_measure": "AcSwitchDisconnectorOpened",
+    "entity_types": [
+      "POWERBLOCK"
+    ],
+    "equipment_component": null,
+    "family": "switching",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "AcVoltage31": {
+    "base_measure": "AcVoltage31",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "voltage"
+  },
+  "AcVoltageU12": {
+    "base_measure": "AcVoltageU12",
+    "entity_types": [
+      "AUX_MEDIUM_VOLTAGE_FEEDER",
+      "CAP_MEDIUM_VOLTAGE_FEEDER",
+      "ELEC_SUBSTATION_ELECTRICAL_METER",
+      "ETH_MEDIUM_VOLTAGE_FEEDER",
+      "FD_MEDIUM_VOLTAGE_FEEDER",
+      "FLTI_MEDIUM_VOLTAGE_FEEDER",
+      "FLTO_MEDIUM_VOLTAGE_FEEDER",
+      "GRID_MEDIUM_VOLTAGE_FEEDER",
+      "GRID_STATION",
+      "INVERTER",
+      "INVERTER_BESS_PV",
+      "ITS",
+      "ITS_BESS_PV",
+      "LINE_EXTRA_HIGH_VOLTAGE_FEEDER",
+      "LINE_HIGH_VOLTAGE_FEEDER",
+      "LINK_MEDIUM_VOLTAGE_FEEDER",
+      "LOW_VOLTAGE",
+      "MTR_MEDIUM_VOLTAGE_FEEDER",
+      "POWERBLOCK",
+      "PROTECTION",
+      "SPR_MEDIUM_VOLTAGE_FEEDER",
+      "SUBSTATION_ELECTRICAL_METER",
+      "TRS_EXTRA_HIGH_VOLTAGE_FEEDER",
+      "TRS_HIGH_VOLTAGE_FEEDER",
+      "TRS_MEDIUM_VOLTAGE_FEEDER",
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "voltage",
+    "measure_type_csv": "TENSION"
+  },
+  "AcVoltageU12LimitationSetpointGrid": {
+    "base_measure": "AcVoltageU12LimitationSetpointGrid",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "voltage",
+    "measure_type_csv": "TENSION"
+  },
+  "AcVoltageU12LimitationSetpointLocal": {
+    "base_measure": "AcVoltageU12LimitationSetpointLocal",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "voltage",
+    "measure_type_csv": "TENSION"
+  },
+  "AcVoltageU1N": {
+    "base_measure": "AcVoltageU1N",
+    "entity_types": [
+      "AUX_MEDIUM_VOLTAGE_FEEDER",
+      "CAP_MEDIUM_VOLTAGE_FEEDER",
+      "ETH_MEDIUM_VOLTAGE_FEEDER",
+      "FD_MEDIUM_VOLTAGE_FEEDER",
+      "FLTI_MEDIUM_VOLTAGE_FEEDER",
+      "FLTO_MEDIUM_VOLTAGE_FEEDER",
+      "GRID_MEDIUM_VOLTAGE_FEEDER",
+      "LINE_EXTRA_HIGH_VOLTAGE_FEEDER",
+      "LINE_HIGH_VOLTAGE_FEEDER",
+      "LINK_MEDIUM_VOLTAGE_FEEDER",
+      "LOW_VOLTAGE",
+      "MTR_MEDIUM_VOLTAGE_FEEDER",
+      "PROTECTION",
+      "SPR_MEDIUM_VOLTAGE_FEEDER",
+      "TRS_EXTRA_HIGH_VOLTAGE_FEEDER",
+      "TRS_HIGH_VOLTAGE_FEEDER",
+      "TRS_MEDIUM_VOLTAGE_FEEDER"
+    ],
+    "equipment_component": null,
+    "family": "voltage",
+    "measure_type_csv": "TENSION"
+  },
+  "AcVoltageU23": {
+    "base_measure": "AcVoltageU23",
+    "entity_types": [
+      "AUX_MEDIUM_VOLTAGE_FEEDER",
+      "CAP_MEDIUM_VOLTAGE_FEEDER",
+      "ELEC_SUBSTATION_ELECTRICAL_METER",
+      "ETH_MEDIUM_VOLTAGE_FEEDER",
+      "FD_MEDIUM_VOLTAGE_FEEDER",
+      "FLTI_MEDIUM_VOLTAGE_FEEDER",
+      "FLTO_MEDIUM_VOLTAGE_FEEDER",
+      "GRID_MEDIUM_VOLTAGE_FEEDER",
+      "GRID_STATION",
+      "INVERTER",
+      "INVERTER_BESS_PV",
+      "ITS",
+      "ITS_BESS_PV",
+      "LINE_EXTRA_HIGH_VOLTAGE_FEEDER",
+      "LINE_HIGH_VOLTAGE_FEEDER",
+      "LINK_MEDIUM_VOLTAGE_FEEDER",
+      "LOW_VOLTAGE",
+      "MTR_MEDIUM_VOLTAGE_FEEDER",
+      "POWERBLOCK",
+      "PROTECTION",
+      "SPR_MEDIUM_VOLTAGE_FEEDER",
+      "SUBSTATION_ELECTRICAL_METER",
+      "TRS_EXTRA_HIGH_VOLTAGE_FEEDER",
+      "TRS_HIGH_VOLTAGE_FEEDER",
+      "TRS_MEDIUM_VOLTAGE_FEEDER",
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "voltage",
+    "measure_type_csv": "TENSION"
+  },
+  "AcVoltageU2N": {
+    "base_measure": "AcVoltageU2N",
+    "entity_types": [
+      "AUX_MEDIUM_VOLTAGE_FEEDER",
+      "CAP_MEDIUM_VOLTAGE_FEEDER",
+      "ETH_MEDIUM_VOLTAGE_FEEDER",
+      "FD_MEDIUM_VOLTAGE_FEEDER",
+      "FLTI_MEDIUM_VOLTAGE_FEEDER",
+      "FLTO_MEDIUM_VOLTAGE_FEEDER",
+      "GRID_MEDIUM_VOLTAGE_FEEDER",
+      "LINE_EXTRA_HIGH_VOLTAGE_FEEDER",
+      "LINE_HIGH_VOLTAGE_FEEDER",
+      "LINK_MEDIUM_VOLTAGE_FEEDER",
+      "LOW_VOLTAGE",
+      "MTR_MEDIUM_VOLTAGE_FEEDER",
+      "PROTECTION",
+      "SPR_MEDIUM_VOLTAGE_FEEDER",
+      "TRS_EXTRA_HIGH_VOLTAGE_FEEDER",
+      "TRS_HIGH_VOLTAGE_FEEDER",
+      "TRS_MEDIUM_VOLTAGE_FEEDER"
+    ],
+    "equipment_component": null,
+    "family": "voltage",
+    "measure_type_csv": "TENSION"
+  },
+  "AcVoltageU31": {
+    "base_measure": "AcVoltageU31",
+    "entity_types": [
+      "AUX_MEDIUM_VOLTAGE_FEEDER",
+      "CAP_MEDIUM_VOLTAGE_FEEDER",
+      "ELEC_SUBSTATION_ELECTRICAL_METER",
+      "ETH_MEDIUM_VOLTAGE_FEEDER",
+      "FD_MEDIUM_VOLTAGE_FEEDER",
+      "FLTI_MEDIUM_VOLTAGE_FEEDER",
+      "FLTO_MEDIUM_VOLTAGE_FEEDER",
+      "GRID_MEDIUM_VOLTAGE_FEEDER",
+      "GRID_STATION",
+      "INVERTER",
+      "INVERTER_BESS_PV",
+      "ITS",
+      "ITS_BESS_PV",
+      "LINE_EXTRA_HIGH_VOLTAGE_FEEDER",
+      "LINE_HIGH_VOLTAGE_FEEDER",
+      "LINK_MEDIUM_VOLTAGE_FEEDER",
+      "LOW_VOLTAGE",
+      "MTR_MEDIUM_VOLTAGE_FEEDER",
+      "POWERBLOCK",
+      "PROTECTION",
+      "SPR_MEDIUM_VOLTAGE_FEEDER",
+      "SUBSTATION_ELECTRICAL_METER",
+      "TRS_EXTRA_HIGH_VOLTAGE_FEEDER",
+      "TRS_HIGH_VOLTAGE_FEEDER",
+      "TRS_MEDIUM_VOLTAGE_FEEDER",
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "voltage",
+    "measure_type_csv": "TENSION"
+  },
+  "AcVoltageU3N": {
+    "base_measure": "AcVoltageU3N",
+    "entity_types": [
+      "AUX_MEDIUM_VOLTAGE_FEEDER",
+      "CAP_MEDIUM_VOLTAGE_FEEDER",
+      "ETH_MEDIUM_VOLTAGE_FEEDER",
+      "FD_MEDIUM_VOLTAGE_FEEDER",
+      "FLTI_MEDIUM_VOLTAGE_FEEDER",
+      "FLTO_MEDIUM_VOLTAGE_FEEDER",
+      "GRID_MEDIUM_VOLTAGE_FEEDER",
+      "LINE_EXTRA_HIGH_VOLTAGE_FEEDER",
+      "LINE_HIGH_VOLTAGE_FEEDER",
+      "LINK_MEDIUM_VOLTAGE_FEEDER",
+      "LOW_VOLTAGE",
+      "MTR_MEDIUM_VOLTAGE_FEEDER",
+      "PROTECTION",
+      "SPR_MEDIUM_VOLTAGE_FEEDER",
+      "TRS_EXTRA_HIGH_VOLTAGE_FEEDER",
+      "TRS_HIGH_VOLTAGE_FEEDER",
+      "TRS_MEDIUM_VOLTAGE_FEEDER"
+    ],
+    "equipment_component": null,
+    "family": "voltage",
+    "measure_type_csv": "TENSION"
+  },
+  "AcVoltageV1": {
+    "base_measure": "AcVoltageV1",
+    "entity_types": [
+      "ELEC_SUBSTATION_ELECTRICAL_METER",
+      "GRID_STATION",
+      "INVERTER",
+      "INVERTER_BESS_PV",
+      "ITS_BESS",
+      "ITS_BESS_PV",
+      "POWERBLOCK",
+      "SUBSTATION_ELECTRICAL_METER"
+    ],
+    "equipment_component": null,
+    "family": "voltage",
+    "measure_type_csv": "TENSION"
+  },
+  "AcVoltageV1Pwb1": {
+    "base_measure": "AcVoltageV1",
+    "entity_types": [],
+    "equipment_component": "Pwb1",
+    "family": "voltage"
+  },
+  "AcVoltageV1Pwb2": {
+    "base_measure": "AcVoltageV1",
+    "entity_types": [],
+    "equipment_component": "Pwb2",
+    "family": "voltage"
+  },
+  "AcVoltageV1Pwb3": {
+    "base_measure": "AcVoltageV1",
+    "entity_types": [],
+    "equipment_component": "Pwb3",
+    "family": "voltage"
+  },
+  "AcVoltageV1Pwb4": {
+    "base_measure": "AcVoltageV1",
+    "entity_types": [],
+    "equipment_component": "Pwb4",
+    "family": "voltage"
+  },
+  "AcVoltageV2": {
+    "base_measure": "AcVoltageV2",
+    "entity_types": [
+      "ELEC_SUBSTATION_ELECTRICAL_METER",
+      "GRID_STATION",
+      "INVERTER",
+      "INVERTER_BESS_PV",
+      "ITS_BESS",
+      "ITS_BESS_PV",
+      "POWERBLOCK",
+      "SUBSTATION_ELECTRICAL_METER"
+    ],
+    "equipment_component": null,
+    "family": "voltage",
+    "measure_type_csv": "TENSION"
+  },
+  "AcVoltageV2Pwb1": {
+    "base_measure": "AcVoltageV2",
+    "entity_types": [],
+    "equipment_component": "Pwb1",
+    "family": "voltage"
+  },
+  "AcVoltageV2Pwb2": {
+    "base_measure": "AcVoltageV2",
+    "entity_types": [],
+    "equipment_component": "Pwb2",
+    "family": "voltage"
+  },
+  "AcVoltageV2Pwb3": {
+    "base_measure": "AcVoltageV2",
+    "entity_types": [],
+    "equipment_component": "Pwb3",
+    "family": "voltage"
+  },
+  "AcVoltageV2Pwb4": {
+    "base_measure": "AcVoltageV2",
+    "entity_types": [],
+    "equipment_component": "Pwb4",
+    "family": "voltage"
+  },
+  "AcVoltageV3": {
+    "base_measure": "AcVoltageV3",
+    "entity_types": [
+      "ELEC_SUBSTATION_ELECTRICAL_METER",
+      "GRID_STATION",
+      "INVERTER",
+      "INVERTER_BESS_PV",
+      "ITS_BESS",
+      "ITS_BESS_PV",
+      "POWERBLOCK",
+      "SUBSTATION_ELECTRICAL_METER"
+    ],
+    "equipment_component": null,
+    "family": "voltage",
+    "measure_type_csv": "TENSION"
+  },
+  "AcVoltageV3Pwb1": {
+    "base_measure": "AcVoltageV3",
+    "entity_types": [],
+    "equipment_component": "Pwb1",
+    "family": "voltage"
+  },
+  "AcVoltageV3Pwb2": {
+    "base_measure": "AcVoltageV3",
+    "entity_types": [],
+    "equipment_component": "Pwb2",
+    "family": "voltage"
+  },
+  "AcVoltageV3Pwb3": {
+    "base_measure": "AcVoltageV3",
+    "entity_types": [],
+    "equipment_component": "Pwb3",
+    "family": "voltage"
+  },
+  "AcVoltageV3Pwb4": {
+    "base_measure": "AcVoltageV3",
+    "entity_types": [],
+    "equipment_component": "Pwb4",
+    "family": "voltage"
+  },
+  "AckFaultsStatus": {
+    "base_measure": "AckFaultsStatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "ActiveAlarm": {
+    "base_measure": "ActiveAlarm",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "alarm"
+  },
+  "ActivePower": {
+    "base_measure": "ActivePower",
+    "entity_types": [
+      "AUX_MEDIUM_VOLTAGE_FEEDER",
+      "CAP_MEDIUM_VOLTAGE_FEEDER",
+      "ELEC_SUBSTATION_ELECTRICAL_METER",
+      "ETH_MEDIUM_VOLTAGE_FEEDER",
+      "FD_MEDIUM_VOLTAGE_FEEDER",
+      "FLTI_MEDIUM_VOLTAGE_FEEDER",
+      "FLTO_MEDIUM_VOLTAGE_FEEDER",
+      "GRID_MEDIUM_VOLTAGE_FEEDER",
+      "GRID_STATION",
+      "INVERTER",
+      "INVERTER_BESS",
+      "INVERTER_BESS_PV",
+      "ITS",
+      "ITS_BESS_PV",
+      "LINE_EXTRA_HIGH_VOLTAGE_FEEDER",
+      "LINE_HIGH_VOLTAGE_FEEDER",
+      "LINK_MEDIUM_VOLTAGE_FEEDER",
+      "MTR_MEDIUM_VOLTAGE_FEEDER",
+      "PLANT",
+      "POWERBLOCK",
+      "PROTECTION",
+      "SOLARFARM",
+      "SPR_MEDIUM_VOLTAGE_FEEDER",
+      "SUBSTATION_ELECTRICAL_METER",
+      "TRANSMISSION_LINE",
+      "TRS_EXTRA_HIGH_VOLTAGE_FEEDER",
+      "TRS_HIGH_VOLTAGE_FEEDER",
+      "TRS_MEDIUM_VOLTAGE_FEEDER",
+      "UNIT_GENERATOR",
+      "UNIT_PUMP",
+      "UPSTREAM_PLANT_GENERATOR",
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "POWER"
+  },
+  "ActivePowerLimit": {
+    "base_measure": "ActivePowerLimit",
+    "entity_types": [
+      "INVERTER"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "PERCENTAGE"
+  },
+  "ActivePowerLimitOn": {
+    "base_measure": "ActivePowerLimitOn",
+    "entity_types": [
+      "INVERTER"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "ActivePowerLimitationActivated": {
+    "base_measure": "ActivePowerLimitationActivated",
+    "entity_types": [
+      "GRID_STATION",
+      "INVERTER",
+      "INVERTER_BESS_PV",
+      "REMOTE_TERMINAL_UNIT",
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "ActivePowerLimitationAutoModeActivated": {
+    "base_measure": "ActivePowerLimitationAutoModeActivated",
+    "entity_types": [
+      "GRID_STATION",
+      "INVERTER"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "ActivePowerLimitationControlAutoModeCmd": {
+    "base_measure": "ActivePowerLimitationControlAutoModeCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "ActivePowerLimitationGrid": {
+    "base_measure": "ActivePowerLimitationGrid",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "ActivePowerLimitationGridModeActivated": {
+    "base_measure": "ActivePowerLimitationGridModeActivated",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "ActivePowerLimitationGridModeCmd": {
+    "base_measure": "ActivePowerLimitationGridModeCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "ActivePowerLimitationLocalModeActivated": {
+    "base_measure": "ActivePowerLimitationLocalModeActivated",
+    "entity_types": [
+      "GRID_STATION",
+      "INVERTER"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "ActivePowerLimitationLocalModeCmd": {
+    "base_measure": "ActivePowerLimitationLocalModeCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "ActivePowerLimitationRemoteCentreModeActivated": {
+    "base_measure": "ActivePowerLimitationRemoteCentreModeActivated",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "ActivePowerLimitationRemoteCentreModeCmd": {
+    "base_measure": "ActivePowerLimitationRemoteCentreModeCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "ActivePowerLimitationSetpoint": {
+    "base_measure": "ActivePowerLimitationSetpoint",
+    "entity_types": [
+      "GRID_STATION",
+      "INVERTER",
+      "INVERTER_BESS_PV",
+      "POWERBLOCK",
+      "REMOTE_TERMINAL_UNIT",
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "PERCENTAGE"
+  },
+  "ActivePowerLimitationSetpointGrid": {
+    "base_measure": "ActivePowerLimitationSetpointGrid",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "POWER"
+  },
+  "ActivePowerLimitationSetpointLocal": {
+    "base_measure": "ActivePowerLimitationSetpointLocal",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "POWER"
+  },
+  "ActivePowerLimitationSetpointRemoteCentre": {
+    "base_measure": "ActivePowerLimitationSetpointRemoteCentre",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "POWER"
+  },
+  "ActivePowerLimitationSetpointRemoteCentreCmd": {
+    "base_measure": "ActivePowerLimitationSetpointRemoteCentreCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "ActivePowerLimitationValue": {
+    "base_measure": "ActivePowerLimitationValue",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "ActivePowerPwb1": {
+    "base_measure": "ActivePower",
+    "entity_types": [],
+    "equipment_component": "Pwb1",
+    "family": "power"
+  },
+  "ActivePowerPwb2": {
+    "base_measure": "ActivePower",
+    "entity_types": [],
+    "equipment_component": "Pwb2",
+    "family": "power"
+  },
+  "ActivePowerPwb3": {
+    "base_measure": "ActivePower",
+    "entity_types": [],
+    "equipment_component": "Pwb3",
+    "family": "power"
+  },
+  "ActivePowerPwb4": {
+    "base_measure": "ActivePower",
+    "entity_types": [],
+    "equipment_component": "Pwb4",
+    "family": "power"
+  },
+  "ActivePowerRampDownSetpoint": {
+    "base_measure": "ActivePowerRampDownSetpoint",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "ENERGY"
+  },
+  "ActivePowerRampDownSetpointCmd": {
+    "base_measure": "ActivePowerRampDownSetpointCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "ActivePowerRampUpSetpoint": {
+    "base_measure": "ActivePowerRampUpSetpoint",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "ENERGY"
+  },
+  "ActivePowerRampUpSetpointCmd": {
+    "base_measure": "ActivePowerRampUpSetpointCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "ActivePowerSetPoint": {
+    "base_measure": "ActivePowerSetPoint",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "ActiveStatusCodes": {
+    "base_measure": "ActiveStatusCodes",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "ActiveStatusCommandControlValue": {
+    "base_measure": "ActiveStatusCommandControlValue",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "ActiveStatusStatusValue": {
+    "base_measure": "ActiveStatusStatusValue",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "ActiveStatusValue": {
+    "base_measure": "ActiveStatusValue",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "AlarmSummary_LastAlarmDetail": {
+    "base_measure": "AlarmSummary_LastAlarmDetail",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "alarm"
+  },
+  "AlarmSummary_LastStopDate": {
+    "base_measure": "AlarmSummary_LastStopDate",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "alarm"
+  },
+  "Alarms.Alm_DefCom": {
+    "base_measure": "Alarms.Alm_DefCom",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "alarm"
+  },
+  "Alarms.wCodeDef": {
+    "base_measure": "Alarms.wCodeDef",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "alarm"
+  },
+  "Alarms.wStateOem": {
+    "base_measure": "Alarms.wStateOem",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "alarm"
+  },
+  "AmbientTemperature": {
+    "base_measure": "AmbientTemperature",
+    "entity_types": [
+      "GRID_STATION",
+      "INVERTER",
+      "INVERTER_BESS_PV",
+      "WEATHER_STATION",
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "AmbientTemperature2": {
+    "base_measure": "AmbientTemperature2",
+    "entity_types": [
+      "INVERTER",
+      "INVERTER_BESS_PV"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "AmbientTemperatureAvg1": {
+    "base_measure": "AmbientTemperatureAvg1",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "AmbientTemperatureAvg2": {
+    "base_measure": "AmbientTemperatureAvg2",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "ApparentPower": {
+    "base_measure": "ApparentPower",
+    "entity_types": [
+      "AUX_MEDIUM_VOLTAGE_FEEDER",
+      "CAP_MEDIUM_VOLTAGE_FEEDER",
+      "ELEC_SUBSTATION_ELECTRICAL_METER",
+      "FD_MEDIUM_VOLTAGE_FEEDER",
+      "GRID_STATION",
+      "INVERTER",
+      "INVERTER_BESS_PV",
+      "LINE_EXTRA_HIGH_VOLTAGE_FEEDER",
+      "LINE_HIGH_VOLTAGE_FEEDER",
+      "POWERBLOCK",
+      "PROTECTION",
+      "SUBSTATION_ELECTRICAL_METER",
+      "TRS_EXTRA_HIGH_VOLTAGE_FEEDER",
+      "TRS_HIGH_VOLTAGE_FEEDER",
+      "TRS_MEDIUM_VOLTAGE_FEEDER",
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "APPARENT_POWER"
+  },
+  "AtmosphericPressure": {
+    "base_measure": "AtmosphericPressure",
+    "entity_types": [
+      "GRID_STATION",
+      "WEATHER_STATION",
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "pressure",
+    "measure_type_csv": "PRESSURE"
+  },
+  "Aux24vFaultSynthesis": {
+    "base_measure": "Aux24vFaultSynthesis",
+    "entity_types": [
+      "ITS"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "Aux24vRunningOnBattery": {
+    "base_measure": "Aux24vRunningOnBattery",
+    "entity_types": [
+      "ITS"
+    ],
+    "equipment_component": null,
+    "family": "battery",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "Aux48vFaultSynthesis": {
+    "base_measure": "Aux48vFaultSynthesis",
+    "entity_types": [
+      "ITS"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "Aux48vLowBattery": {
+    "base_measure": "Aux48vLowBattery",
+    "entity_types": [
+      "ITS"
+    ],
+    "equipment_component": null,
+    "family": "battery",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "Aux48vRunningOnBattery": {
+    "base_measure": "Aux48vRunningOnBattery",
+    "entity_types": [
+      "ITS"
+    ],
+    "equipment_component": null,
+    "family": "battery",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "AuxAcCurrent": {
+    "base_measure": "AuxAcCurrent",
+    "entity_types": [
+      "ITS"
+    ],
+    "equipment_component": null,
+    "family": "current",
+    "measure_type_csv": "CURRENT"
+  },
+  "AuxAcVoltage": {
+    "base_measure": "AuxAcVoltage",
+    "entity_types": [
+      "ITS"
+    ],
+    "equipment_component": null,
+    "family": "voltage",
+    "measure_type_csv": "TENSION"
+  },
+  "AuxActivePower": {
+    "base_measure": "AuxActivePower",
+    "entity_types": [
+      "AUXILIARY",
+      "GRID_STATION",
+      "ITS"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "POWER"
+  },
+  "AuxAlarm": {
+    "base_measure": "AuxAlarm",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "alarm"
+  },
+  "AuxCosPhi": {
+    "base_measure": "AuxCosPhi",
+    "entity_types": [
+      "ITS"
+    ],
+    "equipment_component": null,
+    "family": "power_factor",
+    "measure_type_csv": "COSPHI"
+  },
+  "AuxFaultSynthesis": {
+    "base_measure": "AuxFaultSynthesis",
+    "entity_types": [
+      "ITS"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "AuxFrequency": {
+    "base_measure": "AuxFrequency",
+    "entity_types": [
+      "ITS"
+    ],
+    "equipment_component": null,
+    "family": "frequency",
+    "measure_type_csv": "FREQUENCY"
+  },
+  "AuxLvAcCircuitBreakerOpened": {
+    "base_measure": "AuxLvAcCircuitBreakerOpened",
+    "entity_types": [
+      "ITS",
+      "POWERBLOCK"
+    ],
+    "equipment_component": null,
+    "family": "switching",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "AuxMainCbCircuitBreakerOpened": {
+    "base_measure": "AuxMainCbCircuitBreakerOpened",
+    "entity_types": [
+      "INVERTER",
+      "ITS"
+    ],
+    "equipment_component": null,
+    "family": "switching",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "AuxMainCbFaultSynthesis": {
+    "base_measure": "AuxMainCbFaultSynthesis",
+    "entity_types": [
+      "ITS"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "AuxReactivePower": {
+    "base_measure": "AuxReactivePower",
+    "entity_types": [
+      "ITS"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "REACTIVE_POWER"
+  },
+  "AvailabilitySinceCommissioningDate": {
+    "base_measure": "AvailabilitySinceCommissioningDate",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "availability",
+    "measure_type_csv": "PERCENTAGE"
+  },
+  "BatteryChargeLevel": {
+    "base_measure": "BatteryChargeLevel",
+    "entity_types": [
+      "BATTERY_BANK",
+      "GRID_STATION",
+      "SUBSTATION",
+      "TRACKER"
+    ],
+    "equipment_component": null,
+    "family": "level",
+    "measure_type_csv": "PERCENTAGE"
+  },
+  "BatteryVoltage?": {
+    "base_measure": "BatteryVoltage?",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "voltage"
+  },
+  "BearingGearTemperature": {
+    "base_measure": "BearingGearTemperature",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "BearingGearTemperature1": {
+    "base_measure": "BearingGearTemperature1",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "BlowFuse": {
+    "base_measure": "BlowFuse",
+    "entity_types": [
+      "AUX_MV_SWITCHING_DEVICE_FUSE",
+      "CAP_MV_SWITCHING_DEVICE_FUSE",
+      "ETH_MV_SWITCHING_DEVICE_FUSE",
+      "FD_MV_SWITCHING_DEVICE_FUSE",
+      "FLTI_MV_SWITCHING_DEVICE_FUSE",
+      "FLTO_MV_SWITCHING_DEVICE_FUSE",
+      "GRID_MV_SWITCHING_DEVICE_FUSE",
+      "ITS",
+      "ITS_BESS_PV",
+      "LINE_EHV_SWITCHING_DEVICE_FUSE",
+      "LINE_HV_SWITCHING_DEVICE_FUSE",
+      "LINK_MV_SWITCHING_DEVICE_FUSE",
+      "MTR_MV_SWITCHING_DEVICE_FUSE",
+      "PRT_MV_SWITCHING_DEVICE_FUSE",
+      "SPR_MV_SWITCHING_DEVICE_FUSE",
+      "TRS_HV_SWITCHING_DEVICE_FUSE",
+      "TRS_MV_SWITCHING_DEVICE_FUSE"
+    ],
+    "equipment_component": null,
+    "family": "switching",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "BusEarthVoltage": {
+    "base_measure": "BusEarthVoltage",
+    "entity_types": [
+      "INVERTER",
+      "INVERTER_BESS_PV"
+    ],
+    "equipment_component": null,
+    "family": "voltage",
+    "measure_type_csv": "TENSION"
+  },
+  "BypassBattery": {
+    "base_measure": "BypassBattery",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "battery"
+  },
+  "BypassFailure": {
+    "base_measure": "BypassFailure",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "CabinHumidity": {
+    "base_measure": "CabinHumidity",
+    "entity_types": [
+      "INVERTER"
+    ],
+    "equipment_component": null,
+    "family": "humidity",
+    "measure_type_csv": "PERCENTAGE"
+  },
+  "CabinTemperature": {
+    "base_measure": "CabinTemperature",
+    "entity_types": [
+      "INVERTER",
+      "POWERBLOCK"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "CableWinding": {
+    "base_measure": "CableWinding",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "wind",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "ChargingCapacity": {
+    "base_measure": "ChargingCapacity",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "ENERGY"
+  },
+  "CircuitBreakerClosed": {
+    "base_measure": "CircuitBreakerClosed",
+    "entity_types": [
+      "AUX_MV_CIRCUIT_BREAKER",
+      "CAP_MV_CIRCUIT_BREAKER",
+      "ETH_MV_CIRCUIT_BREAKER",
+      "FD_MV_CIRCUIT_BREAKER",
+      "FLTI_MV_CIRCUIT_BREAKER",
+      "FLTO_MV_CIRCUIT_BREAKER",
+      "GRID_MV_CIRCUIT_BREAKER",
+      "ITS",
+      "ITS_BESS_PV",
+      "LINE_EHV_CIRCUIT_BREAKER",
+      "LINE_HV_CIRCUIT_BREAKER",
+      "LINK_MV_CIRCUIT_BREAKER",
+      "LOW_VOLTAGE",
+      "MTR_MV_CIRCUIT_BREAKER",
+      "PRT_MV_CIRCUIT_BREAKER",
+      "SPR_MV_CIRCUIT_BREAKER",
+      "TRS_EHV_CIRCUIT_BREAKER",
+      "TRS_HV_CIRCUIT_BREAKER",
+      "TRS_MV_CIRCUIT_BREAKER",
+      "UNINTERRUPTIBLE_POWER_SUPPLY"
+    ],
+    "equipment_component": null,
+    "family": "switching",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "CircuitBreakerClosingCmd": {
+    "base_measure": "CircuitBreakerClosingCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "command"
+  },
+  "CircuitBreakerLocalMode": {
+    "base_measure": "CircuitBreakerLocalMode",
+    "entity_types": [
+      "ITS",
+      "ITS_BESS_PV"
+    ],
+    "equipment_component": null,
+    "family": "switching",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "CircuitBreakerOpened": {
+    "base_measure": "CircuitBreakerOpened",
+    "entity_types": [
+      "AUX_MV_CIRCUIT_BREAKER",
+      "CAP_MV_CIRCUIT_BREAKER",
+      "ETH_MV_CIRCUIT_BREAKER",
+      "FD_MV_CIRCUIT_BREAKER",
+      "FLTI_MV_CIRCUIT_BREAKER",
+      "FLTO_MV_CIRCUIT_BREAKER",
+      "GRID_MV_CIRCUIT_BREAKER",
+      "ITS",
+      "ITS_BESS_PV",
+      "LINE_EHV_CIRCUIT_BREAKER",
+      "LINE_HV_CIRCUIT_BREAKER",
+      "LINK_MV_CIRCUIT_BREAKER",
+      "LOW_VOLTAGE",
+      "MTR_MV_CIRCUIT_BREAKER",
+      "POWERBLOCK",
+      "PRT_MV_CIRCUIT_BREAKER",
+      "SPR_MV_CIRCUIT_BREAKER",
+      "TRS_EHV_CIRCUIT_BREAKER",
+      "TRS_HV_CIRCUIT_BREAKER",
+      "TRS_MV_CIRCUIT_BREAKER",
+      "UNINTERRUPTIBLE_POWER_SUPPLY"
+    ],
+    "equipment_component": null,
+    "family": "switching",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "CircuitBreakerOpeningCmd": {
+    "base_measure": "CircuitBreakerOpeningCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "command"
+  },
+  "CircuitBreakerTrip": {
+    "base_measure": "CircuitBreakerTrip",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "switching"
+  },
+  "CoilTemperature": {
+    "base_measure": "CoilTemperature",
+    "entity_types": [
+      "INVERTER",
+      "INVERTER_BESS_PV"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "ComFailure": {
+    "base_measure": "ComFailure",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "CommFailStatus": {
+    "base_measure": "CommFailStatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "CommissioningCummulatedActiveEnergy": {
+    "base_measure": "CommissioningCummulatedActiveEnergy",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "energy"
+  },
+  "CommissioningCumulatedActiveEnergy": {
+    "base_measure": "CommissioningCumulatedActiveEnergy",
+    "entity_types": [
+      "GRID_STATION",
+      "INVERTER",
+      "INVERTER_BESS_PV",
+      "ITS_BESS_PV"
+    ],
+    "equipment_component": null,
+    "family": "energy",
+    "measure_type_csv": "ENERGY"
+  },
+  "ConsumedActiveEnergyCumulative": {
+    "base_measure": "ConsumedActiveEnergyCumulative",
+    "entity_types": [
+      "GRID_STATION",
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "energy",
+    "measure_type_csv": "ENERGY"
+  },
+  "ContingencyFault": {
+    "base_measure": "ContingencyFault",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "Control.StartCmd": {
+    "base_measure": "Control.StartCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "command"
+  },
+  "Control.StopCmd": {
+    "base_measure": "Control.StopCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "command"
+  },
+  "ControlBoardTemperature": {
+    "base_measure": "ControlBoardTemperature",
+    "entity_types": [
+      "POWERBLOCK"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "ConverterAirTemperature": {
+    "base_measure": "ConverterAirTemperature",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "ConverterCalculatedTorque": {
+    "base_measure": "ConverterCalculatedTorque",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "torque",
+    "measure_type_csv": "TORQUE"
+  },
+  "ConverterTorqueSetpoint": {
+    "base_measure": "ConverterTorqueSetpoint",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "torque",
+    "measure_type_csv": "TORQUE"
+  },
+  "CosPhi": {
+    "base_measure": "CosPhi",
+    "entity_types": [
+      "AUX_MEDIUM_VOLTAGE_FEEDER",
+      "CAP_MEDIUM_VOLTAGE_FEEDER",
+      "ELEC_SUBSTATION_ELECTRICAL_METER",
+      "FD_MEDIUM_VOLTAGE_FEEDER",
+      "GRID_STATION",
+      "INVERTER",
+      "INVERTER_BESS_PV",
+      "ITS",
+      "ITS_BESS_PV",
+      "POWERBLOCK",
+      "SOLARFARM",
+      "SUBSTATION_ELECTRICAL_METER",
+      "TRS_HIGH_VOLTAGE_FEEDER",
+      "TRS_MEDIUM_VOLTAGE_FEEDER",
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "power_factor",
+    "measure_type_csv": "COSPHI"
+  },
+  "CosPhiLimitationSetpointGrid": {
+    "base_measure": "CosPhiLimitationSetpointGrid",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "command",
+    "measure_type_csv": "COSPHI"
+  },
+  "CosPhiLimitationSetpointLocal": {
+    "base_measure": "CosPhiLimitationSetpointLocal",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "command",
+    "measure_type_csv": "COSPHI"
+  },
+  "CosPhiLimitationSetpointRemoteCentre": {
+    "base_measure": "CosPhiLimitationSetpointRemoteCentre",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "command",
+    "measure_type_csv": "COSPHI"
+  },
+  "CosPhiLimitationSetpointRemoteCentreCmd": {
+    "base_measure": "CosPhiLimitationSetpointRemoteCentreCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "command"
+  },
+  "CosPhiPwb1": {
+    "base_measure": "CosPhi",
+    "entity_types": [],
+    "equipment_component": "Pwb1",
+    "family": "power_factor"
+  },
+  "CosPhiPwb2": {
+    "base_measure": "CosPhi",
+    "entity_types": [],
+    "equipment_component": "Pwb2",
+    "family": "power_factor"
+  },
+  "CosPhiPwb3": {
+    "base_measure": "CosPhi",
+    "entity_types": [],
+    "equipment_component": "Pwb3",
+    "family": "power_factor"
+  },
+  "CosPhiPwb4": {
+    "base_measure": "CosPhi",
+    "entity_types": [],
+    "equipment_component": "Pwb4",
+    "family": "power_factor"
+  },
+  "CosPhiSetpoint": {
+    "base_measure": "CosPhiSetpoint",
+    "entity_types": [
+      "GRID_STATION",
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "command",
+    "measure_type_csv": "COSPHI"
+  },
+  "CountElectrical": {
+    "base_measure": "CountElectrical",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "CountFire": {
+    "base_measure": "CountFire",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "CountIce": {
+    "base_measure": "CountIce",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "CountIntrusion": {
+    "base_measure": "CountIntrusion",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "CountReset": {
+    "base_measure": "CountReset",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "CountUnderperform": {
+    "base_measure": "CountUnderperform",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "CurrentMotor": {
+    "base_measure": "CurrentMotor",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "current"
+  },
+  "Currentfault": {
+    "base_measure": "Currentfault",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "current"
+  },
+  "Currentstatus": {
+    "base_measure": "Currentstatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "current"
+  },
+  "Currentwarning": {
+    "base_measure": "Currentwarning",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "current"
+  },
+  "CurtailmentSummary": {
+    "base_measure": "CurtailmentSummary",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "curtailment"
+  },
+  "DailyCumulatedActiveEnergy": {
+    "base_measure": "DailyCumulatedActiveEnergy",
+    "entity_types": [
+      "GRID_STATION",
+      "INVERTER",
+      "INVERTER_BESS_PV",
+      "TRS_HIGH_VOLTAGE_FEEDER"
+    ],
+    "equipment_component": null,
+    "family": "energy",
+    "measure_type_csv": "ENERGY"
+  },
+  "DailyRainfall": {
+    "base_measure": "DailyRainfall",
+    "entity_types": [
+      "WEATHER_STATION"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "LENGTH"
+  },
+  "DcCurrent": {
+    "base_measure": "DcCurrent",
+    "entity_types": [
+      "ARRAY_BOX",
+      "BATTERY_BANK",
+      "INVERTER",
+      "INVERTER_BESS",
+      "INVERTER_BESS_PV",
+      "POWERBLOCK",
+      "RACK",
+      "STRING"
+    ],
+    "equipment_component": null,
+    "family": "current",
+    "measure_type_csv": "CURRENT"
+  },
+  "DcCurrentString": {
+    "base_measure": "DcCurrent",
+    "entity_types": [],
+    "equipment_component": "String",
+    "family": "current"
+  },
+  "DcPower": {
+    "base_measure": "DcPower",
+    "entity_types": [
+      "ARRAY_BOX",
+      "BATTERY_BANK",
+      "INVERTER",
+      "INVERTER_BESS",
+      "INVERTER_BESS_PV",
+      "POWERBLOCK",
+      "RACK",
+      "STRING"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "POWER"
+  },
+  "DcSwitchDisconnectorClosed": {
+    "base_measure": "DcSwitchDisconnectorClosed",
+    "entity_types": [
+      "POWERBLOCK"
+    ],
+    "equipment_component": null,
+    "family": "switching",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "DcVoltage": {
+    "base_measure": "DcVoltage",
+    "entity_types": [
+      "ARRAY_BOX",
+      "BATTERY_BANK",
+      "INVERTER",
+      "INVERTER_BESS",
+      "INVERTER_BESS_PV",
+      "POWERBLOCK",
+      "RACK",
+      "STRING"
+    ],
+    "equipment_component": null,
+    "family": "voltage",
+    "measure_type_csv": "TENSION"
+  },
+  "DcVoltagePwb1": {
+    "base_measure": "DcVoltage",
+    "entity_types": [],
+    "equipment_component": "Pwb1",
+    "family": "voltage"
+  },
+  "DcVoltagePwb2": {
+    "base_measure": "DcVoltage",
+    "entity_types": [],
+    "equipment_component": "Pwb2",
+    "family": "voltage"
+  },
+  "DcVoltagePwb3": {
+    "base_measure": "DcVoltage",
+    "entity_types": [],
+    "equipment_component": "Pwb3",
+    "family": "voltage"
+  },
+  "DcVoltagePwb4": {
+    "base_measure": "DcVoltage",
+    "entity_types": [],
+    "equipment_component": "Pwb4",
+    "family": "voltage"
+  },
+  "DefaultCode": {
+    "base_measure": "DefaultCode",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "DemandedReactiveEnergyCumulative": {
+    "base_measure": "DemandedReactiveEnergyCumulative",
+    "entity_types": [
+      "GRID_STATION",
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "energy",
+    "measure_type_csv": "ENERGY"
+  },
+  "DewTemperature": {
+    "base_measure": "DewTemperature",
+    "entity_types": [
+      "INVERTER",
+      "WEATHER_STATION"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "DiffuseHorizontalIrradiance": {
+    "base_measure": "DiffuseHorizontalIrradiance",
+    "entity_types": [
+      "PYRANOMETER"
+    ],
+    "equipment_component": null,
+    "family": "irradiance",
+    "measure_type_csv": "IRRAD"
+  },
+  "DirectNormalIrradiance": {
+    "base_measure": "DirectNormalIrradiance",
+    "entity_types": [
+      "PYRANOMETER"
+    ],
+    "equipment_component": null,
+    "family": "irradiance",
+    "measure_type_csv": "IRRAD"
+  },
+  "DischargingCapacity": {
+    "base_measure": "DischargingCapacity",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "ENERGY"
+  },
+  "DisconnectorOpened": {
+    "base_measure": "DisconnectorOpened",
+    "entity_types": [
+      "AUX_MV_SWITCHING_DEVICE_DISCONNECTOR",
+      "CAP_MV_SWITCHING_DEVICE_DISCONNECTOR",
+      "ETH_MV_SWITCHING_DEVICE_DISCONNECTOR",
+      "FD_MV_SWITCHING_DEVICE_DISCONNECTOR",
+      "FLTI_MV_SWITCHING_DEVICE_DISCONNECTOR",
+      "FLTO_MV_SWITCHING_DEVICE_DISCONNECTOR",
+      "GRID_MV_SWITCHING_DEVICE_DISCONNECTOR",
+      "LINE_EHV_SWITCHING_DEVICE_DISCONNECTOR",
+      "LINE_HV_SWITCHING_DEVICE_DISCONNECTOR",
+      "LINK_MV_SWITCHING_DEVICE_DISCONNECTOR",
+      "MTR_MV_SWITCHING_DEVICE_DISCONNECTOR",
+      "PRT_MV_SWITCHING_DEVICE_DISCONNECTOR",
+      "SPR_MV_SWITCHING_DEVICE_DISCONNECTOR",
+      "TRS_HV_SWITCHING_DEVICE_DISCONNECTOR",
+      "TRS_MV_SWITCHING_DEVICE_DISCONNECTOR"
+    ],
+    "equipment_component": null,
+    "family": "switching",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "DoubleDisconnectorOpened": {
+    "base_measure": "DoubleDisconnectorOpened",
+    "entity_types": [
+      "PRT_MV_SWITCHING_DEVICE_DOUBLE_DISCONNECTOR"
+    ],
+    "equipment_component": null,
+    "family": "switching",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "DownstreamWaterflow": {
+    "base_measure": "DownstreamWaterflow",
+    "entity_types": [
+      "PLANT_PENSTOCK"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "VOLUMETRIC_FLOW_RATE"
+  },
+  "DriveTrainOscillationZ": {
+    "base_measure": "DriveTrainOscillationZ",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "OSCILLATION"
+  },
+  "DropShadowStop": {
+    "base_measure": "DropShadowStop",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "EarthingSwitchClosed": {
+    "base_measure": "EarthingSwitchClosed",
+    "entity_types": [
+      "AUX_MV_SWITCHING_DEVICE_GROUND",
+      "CAP_MV_SWITCHING_DEVICE_GROUND",
+      "ETH_MV_SWITCHING_DEVICE_GROUND",
+      "FD_MV_SWITCHING_DEVICE_GROUND",
+      "FLTI_MV_SWITCHING_DEVICE_GROUND",
+      "FLTO_MV_SWITCHING_DEVICE_GROUND",
+      "GRID_MV_SWITCHING_DEVICE_GROUND",
+      "ITS",
+      "ITS_BESS_PV",
+      "LINE_EHV_SWITCHING_DEVICE_GROUND",
+      "LINE_HV_SWITCHING_DEVICE_GROUND",
+      "LINK_MV_SWITCHING_DEVICE_GROUND",
+      "MTR_MV_SWITCHING_DEVICE_GROUND",
+      "PRT_MV_SWITCHING_DEVICE_GROUND",
+      "SPR_MV_SWITCHING_DEVICE_GROUND",
+      "TRS_HV_SWITCHING_DEVICE_GROUND",
+      "TRS_MV_SWITCHING_DEVICE_GROUND"
+    ],
+    "equipment_component": null,
+    "family": "switching",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "EarthingSwitchOpen": {
+    "base_measure": "EarthingSwitchOpen",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "switching"
+  },
+  "EarthingSwitchOpened": {
+    "base_measure": "EarthingSwitchOpened",
+    "entity_types": [
+      "AUX_MV_SWITCHING_DEVICE_GROUND",
+      "CAP_MV_SWITCHING_DEVICE_GROUND",
+      "ETH_MV_SWITCHING_DEVICE_GROUND",
+      "FD_MV_SWITCHING_DEVICE_GROUND",
+      "FLTI_MV_SWITCHING_DEVICE_GROUND",
+      "FLTO_MV_SWITCHING_DEVICE_GROUND",
+      "GRID_MV_SWITCHING_DEVICE_GROUND",
+      "ITS",
+      "ITS_BESS_PV",
+      "LINE_EHV_SWITCHING_DEVICE_GROUND",
+      "LINE_HV_SWITCHING_DEVICE_GROUND",
+      "LINK_MV_SWITCHING_DEVICE_GROUND",
+      "MTR_MV_SWITCHING_DEVICE_GROUND",
+      "PRT_MV_SWITCHING_DEVICE_GROUND",
+      "SPR_MV_SWITCHING_DEVICE_GROUND",
+      "TRS_HV_SWITCHING_DEVICE_GROUND",
+      "TRS_MV_SWITCHING_DEVICE_GROUND",
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "switching",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "EdgeLifeWord": {
+    "base_measure": "EdgeLifeWord",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "ElectricalCabinetTemperatureAlarm": {
+    "base_measure": "ElectricalCabinetTemperatureAlarm",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "EmergencyStopDisconnectionStartStatus": {
+    "base_measure": "EmergencyStopDisconnectionStartStatus",
+    "entity_types": [
+      "REMOTE_TERMINAL_UNIT"
+    ],
+    "equipment_component": null,
+    "family": "status",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "EmergencyStopDisconnectionStopStatus": {
+    "base_measure": "EmergencyStopDisconnectionStopStatus",
+    "entity_types": [
+      "REMOTE_TERMINAL_UNIT"
+    ],
+    "equipment_component": null,
+    "family": "status",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "EmergencyStopExt": {
+    "base_measure": "EmergencyStopExt",
+    "entity_types": [
+      "PROTECTION"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "EmergencyStopInt": {
+    "base_measure": "EmergencyStopInt",
+    "entity_types": [
+      "PROTECTION"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "Error": {
+    "base_measure": "Error",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "ErrorAcGrid": {
+    "base_measure": "ErrorAcGrid",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "ErrorCode": {
+    "base_measure": "ErrorCode",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "ErrorDcRange": {
+    "base_measure": "ErrorDcRange",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "ErrorInverter": {
+    "base_measure": "ErrorInverter",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "ErrorUnknown": {
+    "base_measure": "ErrorUnknown",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "EstimatedStringFailuresStatus": {
+    "base_measure": "EstimatedStringFailuresStatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "ExternalLvRoomEmergencyStop": {
+    "base_measure": "ExternalLvRoomEmergencyStop",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "F20MvSwitchTrip": {
+    "base_measure": "F20MvSwitchTrip",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "switching"
+  },
+  "FallbackModeActivated": {
+    "base_measure": "FallbackModeActivated",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "FanSpeedLevel": {
+    "base_measure": "FanSpeedLevel",
+    "entity_types": [
+      "POWERBLOCK"
+    ],
+    "equipment_component": null,
+    "family": "speed",
+    "measure_type_csv": "PERCENTAGE"
+  },
+  "Fault": {
+    "base_measure": "Fault",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "FaultStatus": {
+    "base_measure": "FaultStatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "FaultWord1Status": {
+    "base_measure": "FaultWord1Status",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "FaultWord2Status": {
+    "base_measure": "FaultWord2Status",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "FillingLevel": {
+    "base_measure": "FillingLevel",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "level"
+  },
+  "FireAlarm": {
+    "base_measure": "FireAlarm",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "alarm"
+  },
+  "FireDetectionStatus": {
+    "base_measure": "FireDetectionStatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "FlashLightStatus": {
+    "base_measure": "FlashLightStatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "FlashLightStatus1": {
+    "base_measure": "FlashLightStatus1",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "FlashLightType": {
+    "base_measure": "FlashLightType",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "Frequency": {
+    "base_measure": "Frequency",
+    "entity_types": [
+      "AUX_MEDIUM_VOLTAGE_FEEDER",
+      "CAP_MEDIUM_VOLTAGE_FEEDER",
+      "ETH_MEDIUM_VOLTAGE_FEEDER",
+      "FD_MEDIUM_VOLTAGE_FEEDER",
+      "FLTI_MEDIUM_VOLTAGE_FEEDER",
+      "FLTO_MEDIUM_VOLTAGE_FEEDER",
+      "GRID_MEDIUM_VOLTAGE_FEEDER",
+      "INVERTER",
+      "INVERTER_BESS_PV",
+      "ITS",
+      "ITS_BESS_PV",
+      "LINE_EXTRA_HIGH_VOLTAGE_FEEDER",
+      "LINE_HIGH_VOLTAGE_FEEDER",
+      "LINK_MEDIUM_VOLTAGE_FEEDER",
+      "MTR_MEDIUM_VOLTAGE_FEEDER",
+      "POWERBLOCK",
+      "PROTECTION",
+      "SPR_MEDIUM_VOLTAGE_FEEDER",
+      "TRS_EXTRA_HIGH_VOLTAGE_FEEDER",
+      "TRS_HIGH_VOLTAGE_FEEDER",
+      "TRS_MEDIUM_VOLTAGE_FEEDER",
+      "UNIT_GENERATOR"
+    ],
+    "equipment_component": null,
+    "family": "frequency",
+    "measure_type_csv": "FREQUENCY"
+  },
+  "FrequencySetpoint": {
+    "base_measure": "FrequencySetpoint",
+    "entity_types": [
+      "GRID_STATION",
+      "UNIT_GENERATOR"
+    ],
+    "equipment_component": null,
+    "family": "frequency",
+    "measure_type_csv": "FREQUENCY"
+  },
+  "GasPressureTemperatureRelayGasStop": {
+    "base_measure": "GasPressureTemperatureRelayGasStop",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "GasPressureTemperatureRelayPressureStop": {
+    "base_measure": "GasPressureTemperatureRelayPressureStop",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "GasPressureTemperatureRelayTemperatureStop": {
+    "base_measure": "GasPressureTemperatureRelayTemperatureStop",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "GasPressureTemperatureRelayTemperatureWarning": {
+    "base_measure": "GasPressureTemperatureRelayTemperatureWarning",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "GearCoolantLevel": {
+    "base_measure": "GearCoolantLevel",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "level",
+    "measure_type_csv": "VOLUME"
+  },
+  "GearOilTemperature": {
+    "base_measure": "GearOilTemperature",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "GearboxOilInletPressure": {
+    "base_measure": "GearboxOilInletPressure",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "pressure",
+    "measure_type_csv": "PRESSURE"
+  },
+  "GearboxOilInletTemperature": {
+    "base_measure": "GearboxOilInletTemperature",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "GeneratorBearingDeTemperature": {
+    "base_measure": "GeneratorBearingDeTemperature",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "GeneratorBearingNdeTemperature": {
+    "base_measure": "GeneratorBearingNdeTemperature",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "GeneratorCoolantInletTemperature": {
+    "base_measure": "GeneratorCoolantInletTemperature",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "GeneratorCoolantLevel": {
+    "base_measure": "GeneratorCoolantLevel",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "level",
+    "measure_type_csv": "VOLUME"
+  },
+  "GeneratorCoolantOutletTemperature": {
+    "base_measure": "GeneratorCoolantOutletTemperature",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "GeneratorFan1CounterRuntime": {
+    "base_measure": "GeneratorFan1CounterRuntime",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "counter"
+  },
+  "GeneratorFan2CounterRuntime": {
+    "base_measure": "GeneratorFan2CounterRuntime",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "counter"
+  },
+  "GeneratorL1Temperature": {
+    "base_measure": "GeneratorL1Temperature",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "GeneratorL2Temperature": {
+    "base_measure": "GeneratorL2Temperature",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "GeneratorRotationSpeed": {
+    "base_measure": "GeneratorRotationSpeed",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "speed",
+    "measure_type_csv": "ROT"
+  },
+  "GeneratorRpmSetpoint1s": {
+    "base_measure": "GeneratorRpmSetpoint1s",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "speed"
+  },
+  "GeneratorSlipRingTemperature": {
+    "base_measure": "GeneratorSlipRingTemperature",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "GeneratorStatorTemperature": {
+    "base_measure": "GeneratorStatorTemperature",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "GeneratorWindingL1Temperature": {
+    "base_measure": "GeneratorWindingL1Temperature",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "GeneratorWindingL2Temperature": {
+    "base_measure": "GeneratorWindingL2Temperature",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "GeneratorWindingL3Temperature": {
+    "base_measure": "GeneratorWindingL3Temperature",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "GridFrequency": {
+    "base_measure": "GridFrequency",
+    "entity_types": [
+      "ELEC_SUBSTATION_ELECTRICAL_METER",
+      "GRID_STATION",
+      "SUBSTATION_ELECTRICAL_METER",
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "frequency",
+    "measure_type_csv": "FREQUENCY"
+  },
+  "GridMeterCommisCumulActiveEnergyInjected": {
+    "base_measure": "GridMeterCommisCumulActiveEnergyInjected",
+    "entity_types": [
+      "PROTECTION"
+    ],
+    "equipment_component": null,
+    "family": "energy",
+    "measure_type_csv": "ENERGY"
+  },
+  "GridMeterCommisCumulActiveEnergyWithdraw": {
+    "base_measure": "GridMeterCommisCumulActiveEnergyWithdraw",
+    "entity_types": [
+      "PROTECTION"
+    ],
+    "equipment_component": null,
+    "family": "energy",
+    "measure_type_csv": "ENERGY"
+  },
+  "GridMeterCommisCumulReactiveEnergyInjected": {
+    "base_measure": "GridMeterCommisCumulReactiveEnergyInjected",
+    "entity_types": [
+      "PROTECTION"
+    ],
+    "equipment_component": null,
+    "family": "energy",
+    "measure_type_csv": "ENERGY"
+  },
+  "GridMeterCommisCumulReactiveEnergyWithdraw": {
+    "base_measure": "GridMeterCommisCumulReactiveEnergyWithdraw",
+    "entity_types": [
+      "PROTECTION"
+    ],
+    "equipment_component": null,
+    "family": "energy",
+    "measure_type_csv": "ENERGY"
+  },
+  "GridMeterDailyCumulActiveEnergyInjected": {
+    "base_measure": "GridMeterDailyCumulActiveEnergyInjected",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "energy"
+  },
+  "GridMeterDailyCumulActiveEnergyWithdraw": {
+    "base_measure": "GridMeterDailyCumulActiveEnergyWithdraw",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "energy"
+  },
+  "GridMeterDailyCumulReactiveEnergyInjected": {
+    "base_measure": "GridMeterDailyCumulReactiveEnergyInjected",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "energy"
+  },
+  "GridMeterDailyCumulReactiveEnergyWithdraw": {
+    "base_measure": "GridMeterDailyCumulReactiveEnergyWithdraw",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "energy"
+  },
+  "GridOperationTime": {
+    "base_measure": "GridOperationTime",
+    "entity_types": [
+      "GRID_STATION",
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "DURATION"
+  },
+  "GridRtu": {
+    "base_measure": "GridRtu",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "GridRtuActivePowerLimitationCmd": {
+    "base_measure": "GridRtuActivePowerLimitationCmd",
+    "entity_types": [
+      "REMOTE_TERMINAL_UNIT"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "GridRtuActivePowerLimitationOff": {
+    "base_measure": "GridRtuActivePowerLimitationOff",
+    "entity_types": [
+      "GRID_STATION",
+      "REMOTE_TERMINAL_UNIT"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "GridRtuActivePowerLimitationOn": {
+    "base_measure": "GridRtuActivePowerLimitationOn",
+    "entity_types": [
+      "GRID_STATION",
+      "REMOTE_TERMINAL_UNIT"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "GridRtuActivePowerLimitationReqFromGU": {
+    "base_measure": "GridRtuActivePowerLimitationReqFromGU",
+    "entity_types": [
+      "REMOTE_TERMINAL_UNIT"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "GridRtuConnectAuthorizationOn": {
+    "base_measure": "GridRtuConnectAuthorizationOn",
+    "entity_types": [
+      "REMOTE_TERMINAL_UNIT"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "GridRtuConnectWaitingAuthorizationOn": {
+    "base_measure": "GridRtuConnectWaitingAuthorizationOn",
+    "entity_types": [
+      "REMOTE_TERMINAL_UNIT"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "GridRtuConnectionAuthorizationGridRequest": {
+    "base_measure": "GridRtuConnectionAuthorizationGridRequest",
+    "entity_types": [
+      "REMOTE_TERMINAL_UNIT"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "GridRtuDisconnectionStartCmdGridRequest": {
+    "base_measure": "GridRtuDisconnectionStartCmdGridRequest",
+    "entity_types": [
+      "REMOTE_TERMINAL_UNIT"
+    ],
+    "equipment_component": null,
+    "family": "command",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "GridRtuDisconnectionStopCmdGridRequest": {
+    "base_measure": "GridRtuDisconnectionStopCmdGridRequest",
+    "entity_types": [
+      "REMOTE_TERMINAL_UNIT"
+    ],
+    "equipment_component": null,
+    "family": "command",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "GridRtuEmergencyStartCmdGridRequest": {
+    "base_measure": "GridRtuEmergencyStartCmdGridRequest",
+    "entity_types": [
+      "REMOTE_TERMINAL_UNIT"
+    ],
+    "equipment_component": null,
+    "family": "command",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "GridRtuFarmConnectedToGrid": {
+    "base_measure": "GridRtuFarmConnectedToGrid",
+    "entity_types": [
+      "REMOTE_TERMINAL_UNIT"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "GridRtuFarmDisconnectedToGrid": {
+    "base_measure": "GridRtuFarmDisconnectedToGrid",
+    "entity_types": [
+      "REMOTE_TERMINAL_UNIT"
+    ],
+    "equipment_component": null,
+    "family": "switching",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "GridRtuFarmUnavailableToGrid": {
+    "base_measure": "GridRtuFarmUnavailableToGrid",
+    "entity_types": [
+      "REMOTE_TERMINAL_UNIT"
+    ],
+    "equipment_component": null,
+    "family": "availability",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "GridRtuGridDisconnectOff": {
+    "base_measure": "GridRtuGridDisconnectOff",
+    "entity_types": [
+      "REMOTE_TERMINAL_UNIT"
+    ],
+    "equipment_component": null,
+    "family": "switching",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "GridRtuGridDisconnectOn": {
+    "base_measure": "GridRtuGridDisconnectOn",
+    "entity_types": [
+      "REMOTE_TERMINAL_UNIT"
+    ],
+    "equipment_component": null,
+    "family": "switching",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "GridRtuReactivePowerLimitationCmd": {
+    "base_measure": "GridRtuReactivePowerLimitationCmd",
+    "entity_types": [
+      "REMOTE_TERMINAL_UNIT"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "GridRtuReactivePowerLimitationOff": {
+    "base_measure": "GridRtuReactivePowerLimitationOff",
+    "entity_types": [
+      "GRID_STATION",
+      "REMOTE_TERMINAL_UNIT"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "GridRtuReactivePowerLimitationOn": {
+    "base_measure": "GridRtuReactivePowerLimitationOn",
+    "entity_types": [
+      "GRID_STATION",
+      "REMOTE_TERMINAL_UNIT"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "GridRtuReactivePowerLimitationReqFromGU": {
+    "base_measure": "GridRtuReactivePowerLimitationReqFromGU",
+    "entity_types": [
+      "REMOTE_TERMINAL_UNIT"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "GridRtuWatchdog": {
+    "base_measure": "GridRtuWatchdog",
+    "entity_types": [
+      "REMOTE_TERMINAL_UNIT"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "GroundCurrent": {
+    "base_measure": "GroundCurrent",
+    "entity_types": [
+      "INVERTER",
+      "INVERTER_BESS_PV"
+    ],
+    "equipment_component": null,
+    "family": "current",
+    "measure_type_csv": "CURRENT"
+  },
+  "HorizontalIrradiance": {
+    "base_measure": "HorizontalIrradiance",
+    "entity_types": [
+      "ITS",
+      "ITS_BESS_PV",
+      "PYRANOMETER",
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "irradiance",
+    "measure_type_csv": "IRRAD"
+  },
+  "HorizontalIrradiance2": {
+    "base_measure": "HorizontalIrradiance2",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "irradiance"
+  },
+  "HourlyRainfall": {
+    "base_measure": "HourlyRainfall",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "HssGearBearingGenSideTemperature": {
+    "base_measure": "HssGearBearingGenSideTemperature",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "HssGearBearingGenSideTemperature2": {
+    "base_measure": "HssGearBearingGenSideTemperature2",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "HssGearBearingRotSideTemperature": {
+    "base_measure": "HssGearBearingRotSideTemperature",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "HubTemperature": {
+    "base_measure": "HubTemperature",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "Humidity": {
+    "base_measure": "Humidity",
+    "entity_types": [
+      "GRID_STATION",
+      "INVERTER",
+      "RACK",
+      "WEATHER_STATION"
+    ],
+    "equipment_component": null,
+    "family": "humidity",
+    "measure_type_csv": "HUMIDITY"
+  },
+  "HydaulicGroupAverageWaterflow": {
+    "base_measure": "HydaulicGroupAverageWaterflow",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "HydraulicOilTemperature": {
+    "base_measure": "HydraulicOilTemperature",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "HydraulicPressure": {
+    "base_measure": "HydraulicPressure",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "pressure",
+    "measure_type_csv": "PRESSURE"
+  },
+  "Hygrometry": {
+    "base_measure": "Hygrometry",
+    "entity_types": [
+      "WEATHER_STATION"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "HUMIDITY"
+  },
+  "IGBTTemperature": {
+    "base_measure": "IGBTTemperature",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "IceDetectionStatus": {
+    "base_measure": "IceDetectionStatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "ImsGearBearingRotSideTemperature": {
+    "base_measure": "ImsGearBearingRotSideTemperature",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "ImsGearBearingRotorSideTemperature": {
+    "base_measure": "ImsGearBearingRotorSideTemperature",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "InductorTemperature1": {
+    "base_measure": "InductorTemperature1",
+    "entity_types": [
+      "POWERBLOCK"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "InductorTemperature2": {
+    "base_measure": "InductorTemperature2",
+    "entity_types": [
+      "POWERBLOCK"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "InsulationMonitoringDeviceStop": {
+    "base_measure": "InsulationMonitoringDeviceStop",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InsulationMonitoringDeviceWarning": {
+    "base_measure": "InsulationMonitoringDeviceWarning",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InsulationResistance": {
+    "base_measure": "InsulationResistance",
+    "entity_types": [
+      "INVERTER",
+      "INVERTER_BESS_PV",
+      "RACK"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "RESISTANCE"
+  },
+  "InternalAvailability": {
+    "base_measure": "InternalAvailability",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "availability"
+  },
+  "InternalGridOperationTime1": {
+    "base_measure": "InternalGridOperationTime1",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InternalGridOperationTime2": {
+    "base_measure": "InternalGridOperationTime2",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InternalNbKOA": {
+    "base_measure": "InternalNbKOA",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InternalNbKOC": {
+    "base_measure": "InternalNbKOC",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InternalNbKOM": {
+    "base_measure": "InternalNbKOM",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InternalNbOK": {
+    "base_measure": "InternalNbOK",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InternalNbOKD": {
+    "base_measure": "InternalNbOKD",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InternalNbTotal": {
+    "base_measure": "InternalNbTotal",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InternalStatus": {
+    "base_measure": "InternalStatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "Intrusion": {
+    "base_measure": "Intrusion",
+    "entity_types": [
+      "ITS_BESS_PV"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "IntrusionStatus": {
+    "base_measure": "IntrusionStatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "InverterAl1": {
+    "base_measure": "InverterAl1",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InverterAl2": {
+    "base_measure": "InverterAl2",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InverterAl3": {
+    "base_measure": "InverterAl3",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InverterAl4": {
+    "base_measure": "InverterAl4",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InverterAlarm1": {
+    "base_measure": "InverterAlarm1",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "alarm"
+  },
+  "InverterAlarm2": {
+    "base_measure": "InverterAlarm2",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "alarm"
+  },
+  "InverterAlarm3": {
+    "base_measure": "InverterAlarm3",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "alarm"
+  },
+  "InverterCount": {
+    "base_measure": "InverterCount",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InverterCurrentFault": {
+    "base_measure": "InverterCurrentFault",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "current"
+  },
+  "InverterCurrentWarning": {
+    "base_measure": "InverterCurrentWarning",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "current"
+  },
+  "InverterDefaut": {
+    "base_measure": "InverterDefaut",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InverterDerating": {
+    "base_measure": "InverterDerating",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InverterFaulted": {
+    "base_measure": "InverterFaulted",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InverterIntrusion": {
+    "base_measure": "InverterIntrusion",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InverterInvMode": {
+    "base_measure": "InverterInvMode",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InverterInvStatus": {
+    "base_measure": "InverterInvStatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "InverterModbusCommError": {
+    "base_measure": "InverterModbusCommError",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InverterMode": {
+    "base_measure": "InverterMode",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InverterModuleState": {
+    "base_measure": "InverterModuleState",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "InverterOnOff": {
+    "base_measure": "InverterOnOff",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InverterOpeStSrcPwb1": {
+    "base_measure": "InverterOpeStSrc",
+    "entity_types": [],
+    "equipment_component": "Pwb1",
+    "family": "other"
+  },
+  "InverterOpeStSrcPwb2": {
+    "base_measure": "InverterOpeStSrc",
+    "entity_types": [],
+    "equipment_component": "Pwb2",
+    "family": "other"
+  },
+  "InverterOpeStSrcPwb3": {
+    "base_measure": "InverterOpeStSrc",
+    "entity_types": [],
+    "equipment_component": "Pwb3",
+    "family": "other"
+  },
+  "InverterOpeStSrcPwb4": {
+    "base_measure": "InverterOpeStSrc",
+    "entity_types": [],
+    "equipment_component": "Pwb4",
+    "family": "other"
+  },
+  "InverterOutput": {
+    "base_measure": "InverterOutput",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InverterOverallAlarmState": {
+    "base_measure": "InverterOverallAlarmState",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "alarm"
+  },
+  "InverterRunSt": {
+    "base_measure": "InverterRunSt",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InverterSleepMode": {
+    "base_measure": "InverterSleepMode",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InverterSt": {
+    "base_measure": "InverterSt",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InverterStartCmd": {
+    "base_measure": "InverterStartCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "command"
+  },
+  "InverterStateOEM": {
+    "base_measure": "InverterStateOEM",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "InverterStateOn": {
+    "base_measure": "InverterStateOn",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "InverterStatus": {
+    "base_measure": "InverterStatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "InverterStopCmd": {
+    "base_measure": "InverterStopCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "command"
+  },
+  "InverterW01B03": {
+    "base_measure": "InverterW01B03",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InverterW02B08": {
+    "base_measure": "InverterW02B08",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InverterWCodeDef": {
+    "base_measure": "InverterWCodeDef",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InverterWarn": {
+    "base_measure": "InverterWarn",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "InverterWarning": {
+    "base_measure": "InverterWarning",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "IrradianceExclusionActivated": {
+    "base_measure": "IrradianceExclusionActivated",
+    "entity_types": [
+      "PYRANOMETER"
+    ],
+    "equipment_component": null,
+    "family": "irradiance",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "KOC": {
+    "base_measure": "KOC",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "L1IGBT1Temperature": {
+    "base_measure": "L1IGBT1Temperature",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "L1IGBT2Temperature": {
+    "base_measure": "L1IGBT2Temperature",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "L1IGBT3Temperature": {
+    "base_measure": "L1IGBT3Temperature",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "L2IGBT1Temperature": {
+    "base_measure": "L2IGBT1Temperature",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "L2IGBT2Temperature": {
+    "base_measure": "L2IGBT2Temperature",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "L2IGBT3Temperature": {
+    "base_measure": "L2IGBT3Temperature",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "L3IGBT1Temperature": {
+    "base_measure": "L3IGBT1Temperature",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "L3IGBT2Temperature": {
+    "base_measure": "L3IGBT2Temperature",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "L3IGBT3Temperature": {
+    "base_measure": "L3IGBT3Temperature",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "LastUpdateTime": {
+    "base_measure": "LastUpdateTime",
+    "entity_types": [
+      "TRACKER"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "DURATION"
+  },
+  "LifeWord": {
+    "base_measure": "LifeWord",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "LocalControlActivated": {
+    "base_measure": "LocalControlActivated",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "LocalControlCmd": {
+    "base_measure": "LocalControlCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "command"
+  },
+  "LocalControlMode": {
+    "base_measure": "LocalControlMode",
+    "entity_types": [
+      "AUX_MEDIUM_VOLTAGE_FEEDER",
+      "CAP_MEDIUM_VOLTAGE_FEEDER",
+      "FD_MEDIUM_VOLTAGE_FEEDER",
+      "PROTECTION",
+      "TRS_HIGH_VOLTAGE_FEEDER",
+      "TRS_MEDIUM_VOLTAGE_FEEDER"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "LossSf6Alarm": {
+    "base_measure": "LossSf6Alarm",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "alarm"
+  },
+  "LvGridCurrentPhase1": {
+    "base_measure": "LvGridCurrentPhase1",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "current",
+    "measure_type_csv": "CURRENT"
+  },
+  "LvGridCurrentPhase2": {
+    "base_measure": "LvGridCurrentPhase2",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "current",
+    "measure_type_csv": "CURRENT"
+  },
+  "LvGridCurrentPhase3": {
+    "base_measure": "LvGridCurrentPhase3",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "current",
+    "measure_type_csv": "CURRENT"
+  },
+  "LvGridVoltagePhase1": {
+    "base_measure": "LvGridVoltagePhase1",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "voltage",
+    "measure_type_csv": "TENSION"
+  },
+  "LvGridVoltagePhase2": {
+    "base_measure": "LvGridVoltagePhase2",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "voltage",
+    "measure_type_csv": "TENSION"
+  },
+  "LvGridVoltagePhase3": {
+    "base_measure": "LvGridVoltagePhase3",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "voltage",
+    "measure_type_csv": "TENSION"
+  },
+  "LvRoomEmergencyStop": {
+    "base_measure": "LvRoomEmergencyStop",
+    "entity_types": [
+      "ITS",
+      "PROTECTION"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "LvRoomFireAlarm": {
+    "base_measure": "LvRoomFireAlarm",
+    "entity_types": [
+      "FIRE_PROTECTION_ROOM",
+      "ITS"
+    ],
+    "equipment_component": null,
+    "family": "alarm",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "LvRoomIntrusion": {
+    "base_measure": "LvRoomIntrusion",
+    "entity_types": [
+      "ELEC_SUBSTATION_DOOR",
+      "INVERTER",
+      "ITS"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "LvRoomTemperature": {
+    "base_measure": "LvRoomTemperature",
+    "entity_types": [
+      "ITS",
+      "VENTILATION_AIR_CONDITIONNING"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "MainBearingTemperatureNonRotorEnd": {
+    "base_measure": "MainBearingTemperatureNonRotorEnd",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "MainBearingTemperatureRotorEnd": {
+    "base_measure": "MainBearingTemperatureRotorEnd",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "MainCbProtectionRelayC13_100Trip": {
+    "base_measure": "MainCbProtectionRelayC13_100Trip",
+    "entity_types": [
+      "PROTECTION"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "MainCbProtectionRelayGteTooLong": {
+    "base_measure": "MainCbProtectionRelayGteTooLong",
+    "entity_types": [
+      "PROTECTION"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "MainCbProtectionRelayGteTrip": {
+    "base_measure": "MainCbProtectionRelayGteTrip",
+    "entity_types": [
+      "PROTECTION"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "MainCbProtectionRelayTrip": {
+    "base_measure": "MainCbProtectionRelayTrip",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "ManualModeActivated": {
+    "base_measure": "ManualModeActivated",
+    "entity_types": [
+      "INVERTER"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "MarginCapacityActivePower": {
+    "base_measure": "MarginCapacityActivePower",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "MaxCellTemperature": {
+    "base_measure": "MaxCellTemperature",
+    "entity_types": [
+      "BATTERY_BANK",
+      "RACK"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "MaxCellVoltage": {
+    "base_measure": "MaxCellVoltage",
+    "entity_types": [
+      "BATTERY_BANK",
+      "RACK"
+    ],
+    "equipment_component": null,
+    "family": "voltage",
+    "measure_type_csv": "TENSION"
+  },
+  "MaximumHeight": {
+    "base_measure": "MaximumHeight",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "MeanCurrent": {
+    "base_measure": "MeanCurrent",
+    "entity_types": [
+      "GRID_STATION",
+      "ITS",
+      "ITS_BESS_PV"
+    ],
+    "equipment_component": null,
+    "family": "current",
+    "measure_type_csv": "CURRENT"
+  },
+  "MeanVoltage": {
+    "base_measure": "MeanVoltage",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "voltage"
+  },
+  "MinCellTemperature": {
+    "base_measure": "MinCellTemperature",
+    "entity_types": [
+      "BATTERY_BANK",
+      "RACK"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "MinCellVoltage": {
+    "base_measure": "MinCellVoltage",
+    "entity_types": [
+      "BATTERY_BANK",
+      "RACK"
+    ],
+    "equipment_component": null,
+    "family": "voltage",
+    "measure_type_csv": "TENSION"
+  },
+  "MinimumHeight": {
+    "base_measure": "MinimumHeight",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "MismatchStatus": {
+    "base_measure": "MismatchStatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "ModbusCommError": {
+    "base_measure": "ModbusCommError",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "ModuleAlarmState": {
+    "base_measure": "ModuleAlarmState",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "alarm"
+  },
+  "ModuleFaultState": {
+    "base_measure": "ModuleFaultState",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "ModuleFaulted": {
+    "base_measure": "ModuleFaulted",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "ModuleNodeState": {
+    "base_measure": "ModuleNodeState",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "ModuleTemperature": {
+    "base_measure": "ModuleTemperature",
+    "entity_types": [
+      "GRID_STATION",
+      "ITS",
+      "ITS_BESS_PV",
+      "SOLARFARM",
+      "WEATHER_STATION"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "ModuleTemperatureAvg1": {
+    "base_measure": "ModuleTemperatureAvg1",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "ModuleTemperatureAvg2": {
+    "base_measure": "ModuleTemperatureAvg2",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "ModuleTemperatureAvg3": {
+    "base_measure": "ModuleTemperatureAvg3",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "ModuleWorkState": {
+    "base_measure": "ModuleWorkState",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "MvIntrusion": {
+    "base_measure": "MvIntrusion",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "MvRoomEmergencyStop": {
+    "base_measure": "MvRoomEmergencyStop",
+    "entity_types": [
+      "ITS"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "MvRoomFireAlarm": {
+    "base_measure": "MvRoomFireAlarm",
+    "entity_types": [
+      "FIRE_PROTECTION_ROOM",
+      "ITS"
+    ],
+    "equipment_component": null,
+    "family": "alarm",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "MvRoomIntrusion": {
+    "base_measure": "MvRoomIntrusion",
+    "entity_types": [
+      "ELEC_SUBSTATION_DOOR",
+      "ITS"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "MvRoomTemperature": {
+    "base_measure": "MvRoomTemperature",
+    "entity_types": [
+      "ITS",
+      "VENTILATION_AIR_CONDITIONNING"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "MvVacVoltageAbsence": {
+    "base_measure": "MvVacVoltageAbsence",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "voltage"
+  },
+  "MvWindingTemperatureAlarm": {
+    "base_measure": "MvWindingTemperatureAlarm",
+    "entity_types": [
+      "AUX_MV_DOUBLE_TRANSFORMER"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "NacelleAngle": {
+    "base_measure": "NacelleAngle",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "angle",
+    "measure_type_csv": "ANGLE"
+  },
+  "NacelleTemperature": {
+    "base_measure": "NacelleTemperature",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "NbStringOnArrayBox": {
+    "base_measure": "NbStringOnArrayBox",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "NbTotal": {
+    "base_measure": "NbTotal",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "NumberOfInvertersStarted": {
+    "base_measure": "NumberOfInvertersStarted",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "NumberOfInvertersStopped": {
+    "base_measure": "NumberOfInvertersStopped",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "NumberOfRacksConnected": {
+    "base_measure": "NumberOfRacksConnected",
+    "entity_types": [
+      "BATTERY_BANK"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "UNIT"
+  },
+  "OpTimeCounterForGridOk": {
+    "base_measure": "OpTimeCounterForGridOk",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "counter"
+  },
+  "OpeSt": {
+    "base_measure": "OpeSt",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "OpeStHigh1": {
+    "base_measure": "OpeStHigh1",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "OpeStHigh2": {
+    "base_measure": "OpeStHigh2",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "OpeStHigh3": {
+    "base_measure": "OpeStHigh3",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "OpeStHigh4": {
+    "base_measure": "OpeStHigh4",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "OpeStLow1": {
+    "base_measure": "OpeStLow1",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "OpeStLow2": {
+    "base_measure": "OpeStLow2",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "OpeStLow3": {
+    "base_measure": "OpeStLow3",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "OpeStLow4": {
+    "base_measure": "OpeStLow4",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "OperatingState": {
+    "base_measure": "OperatingState",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "OperatingStateUnknown": {
+    "base_measure": "OperatingStateUnknown",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "OperatingStateWaitForAcGrid": {
+    "base_measure": "OperatingStateWaitForAcGrid",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "OperatingStateWaitForElectricity": {
+    "base_measure": "OperatingStateWaitForElectricity",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "OperatingStateWaitForPvVoltage": {
+    "base_measure": "OperatingStateWaitForPvVoltage",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "voltage"
+  },
+  "OperatingStateWarning": {
+    "base_measure": "OperatingStateWarning",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "OperationState": {
+    "base_measure": "OperationState",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "OutsideTemperature": {
+    "base_measure": "OutsideTemperature",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "OverPowerTrip": {
+    "base_measure": "OverPowerTrip",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "OverallAlarmState": {
+    "base_measure": "OverallAlarmState",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "alarm"
+  },
+  "OverallWorkState": {
+    "base_measure": "OverallWorkState",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "OverfrequencyTrip": {
+    "base_measure": "OverfrequencyTrip",
+    "entity_types": [
+      "PROTECTION"
+    ],
+    "equipment_component": null,
+    "family": "frequency",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "OvervoltageTrip": {
+    "base_measure": "OvervoltageTrip",
+    "entity_types": [
+      "PROTECTION"
+    ],
+    "equipment_component": null,
+    "family": "voltage",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "OwnerMeterCommissioningCumulatedActiveEnergyInjected": {
+    "base_measure": "OwnerMeterCommissioningCumulatedActiveEnergyInjected",
+    "entity_types": [
+      "PROTECTION"
+    ],
+    "equipment_component": null,
+    "family": "energy",
+    "measure_type_csv": "POWER"
+  },
+  "OwnerMeterCommissioningCumulatedActiveEnergyWithdraw": {
+    "base_measure": "OwnerMeterCommissioningCumulatedActiveEnergyWithdraw",
+    "entity_types": [
+      "PROTECTION"
+    ],
+    "equipment_component": null,
+    "family": "energy",
+    "measure_type_csv": "POWER"
+  },
+  "OwnerMeterCommissioningCumulatedReactiveEnergyInjected": {
+    "base_measure": "OwnerMeterCommissioningCumulatedReactiveEnergyInjected",
+    "entity_types": [
+      "PROTECTION"
+    ],
+    "equipment_component": null,
+    "family": "energy",
+    "measure_type_csv": "REACTIVE_POWER"
+  },
+  "OwnerMeterCommissioningCumulatedReactiveEnergyWithdraw": {
+    "base_measure": "OwnerMeterCommissioningCumulatedReactiveEnergyWithdraw",
+    "entity_types": [
+      "PROTECTION"
+    ],
+    "equipment_component": null,
+    "family": "energy",
+    "measure_type_csv": "REACTIVE_POWER"
+  },
+  "PSFaultStatus": {
+    "base_measure": "PSFaultStatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "PitchAngleBlade1": {
+    "base_measure": "PitchAngle",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": "Blade1",
+    "family": "pitch",
+    "measure_type_csv": "ANGLE"
+  },
+  "PitchAngleBlade2": {
+    "base_measure": "PitchAngle",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": "Blade2",
+    "family": "pitch",
+    "measure_type_csv": "ANGLE"
+  },
+  "PitchAngleBlade3": {
+    "base_measure": "PitchAngle",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": "Blade3",
+    "family": "pitch",
+    "measure_type_csv": "ANGLE"
+  },
+  "PitchCylinderPressure1": {
+    "base_measure": "PitchCylinderPressure1",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "pressure",
+    "measure_type_csv": "PRESSURE"
+  },
+  "PitchCylinderPressure2": {
+    "base_measure": "PitchCylinderPressure2",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "pressure",
+    "measure_type_csv": "PRESSURE"
+  },
+  "PitchCylinderPressure3": {
+    "base_measure": "PitchCylinderPressure3",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "pressure",
+    "measure_type_csv": "PRESSURE"
+  },
+  "PowerBlock1DcCurrent": {
+    "base_measure": "DcCurrent",
+    "entity_types": [],
+    "equipment_component": "PowerBlock1",
+    "family": "current"
+  },
+  "PowerBlock1DcPower": {
+    "base_measure": "DcPower",
+    "entity_types": [],
+    "equipment_component": "PowerBlock1",
+    "family": "power"
+  },
+  "PowerBlock1DcVoltage": {
+    "base_measure": "DcVoltage",
+    "entity_types": [],
+    "equipment_component": "PowerBlock1",
+    "family": "voltage"
+  },
+  "PowerBlock1Status": {
+    "base_measure": "Status",
+    "entity_types": [],
+    "equipment_component": "PowerBlock1",
+    "family": "power"
+  },
+  "PowerBlock2DcCurrent": {
+    "base_measure": "DcCurrent",
+    "entity_types": [],
+    "equipment_component": "PowerBlock2",
+    "family": "current"
+  },
+  "PowerBlock2DcPower": {
+    "base_measure": "DcPower",
+    "entity_types": [],
+    "equipment_component": "PowerBlock2",
+    "family": "power"
+  },
+  "PowerBlock2DcVoltage": {
+    "base_measure": "DcVoltage",
+    "entity_types": [],
+    "equipment_component": "PowerBlock2",
+    "family": "voltage"
+  },
+  "PowerBlock2Status": {
+    "base_measure": "Status",
+    "entity_types": [],
+    "equipment_component": "PowerBlock2",
+    "family": "power"
+  },
+  "PowerFactor": {
+    "base_measure": "PowerFactor",
+    "entity_types": [
+      "INVERTER_BESS",
+      "INVERTER_BESS_PV",
+      "PROTECTION"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "UNIT"
+  },
+  "PowerPurchaseAgreementActivePower": {
+    "base_measure": "PowerPurchaseAgreementActivePower",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "PowerRatio": {
+    "base_measure": "PowerRatio",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "ProducedActiveEnergyCumulative": {
+    "base_measure": "ProducedActiveEnergyCumulative",
+    "entity_types": [
+      "GRID_STATION",
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "energy",
+    "measure_type_csv": "ENERGY"
+  },
+  "ProtectionRelayFault": {
+    "base_measure": "ProtectionRelayFault",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "PumpingWaterflow": {
+    "base_measure": "PumpingWaterflow",
+    "entity_types": [
+      "PLANT"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "VOLUMETRIC_FLOW_RATE"
+  },
+  "Rainfall": {
+    "base_measure": "Rainfall",
+    "entity_types": [
+      "WEATHER_STATION",
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "LENGTH"
+  },
+  "ReactivePower": {
+    "base_measure": "ReactivePower",
+    "entity_types": [
+      "AUX_MEDIUM_VOLTAGE_FEEDER",
+      "CAP_MEDIUM_VOLTAGE_FEEDER",
+      "ELEC_SUBSTATION_ELECTRICAL_METER",
+      "ETH_MEDIUM_VOLTAGE_FEEDER",
+      "FD_MEDIUM_VOLTAGE_FEEDER",
+      "FLTI_MEDIUM_VOLTAGE_FEEDER",
+      "FLTO_MEDIUM_VOLTAGE_FEEDER",
+      "GRID_MEDIUM_VOLTAGE_FEEDER",
+      "GRID_STATION",
+      "INVERTER",
+      "INVERTER_BESS",
+      "INVERTER_BESS_PV",
+      "ITS_BESS_PV",
+      "LINE_EXTRA_HIGH_VOLTAGE_FEEDER",
+      "LINE_HIGH_VOLTAGE_FEEDER",
+      "LINK_MEDIUM_VOLTAGE_FEEDER",
+      "MTR_MEDIUM_VOLTAGE_FEEDER",
+      "PLANT",
+      "POWERBLOCK",
+      "PROTECTION",
+      "SPR_MEDIUM_VOLTAGE_FEEDER",
+      "SUBSTATION_ELECTRICAL_METER",
+      "TRANSMISSION_LINE",
+      "TRS_EXTRA_HIGH_VOLTAGE_FEEDER",
+      "TRS_HIGH_VOLTAGE_FEEDER",
+      "TRS_MEDIUM_VOLTAGE_FEEDER",
+      "UNIT_GENERATOR",
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "REACTIVE_POWER"
+  },
+  "ReactivePower1Dep": {
+    "base_measure": "ReactivePower1Dep",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "ReactivePower2Dep": {
+    "base_measure": "ReactivePower2Dep",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "ReactivePower3Dep": {
+    "base_measure": "ReactivePower3Dep",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "ReactivePowerLimitationActivated": {
+    "base_measure": "ReactivePowerLimitationActivated",
+    "entity_types": [
+      "GRID_STATION",
+      "INVERTER",
+      "REMOTE_TERMINAL_UNIT",
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "ReactivePowerLimitationGridModeActivated": {
+    "base_measure": "ReactivePowerLimitationGridModeActivated",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "ReactivePowerLimitationGridModeCmd": {
+    "base_measure": "ReactivePowerLimitationGridModeCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "ReactivePowerLimitationLocalModeActivated": {
+    "base_measure": "ReactivePowerLimitationLocalModeActivated",
+    "entity_types": [
+      "GRID_STATION",
+      "INVERTER"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "ReactivePowerLimitationLocalModeCmd": {
+    "base_measure": "ReactivePowerLimitationLocalModeCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "ReactivePowerLimitationNightControlAutoModeActivated": {
+    "base_measure": "ReactivePowerLimitationNightControlAutoModeActivated",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "ReactivePowerLimitationNightControlAutoModeCmd": {
+    "base_measure": "ReactivePowerLimitationNightControlAutoModeCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "ReactivePowerLimitationNightControlManualModeActivated": {
+    "base_measure": "ReactivePowerLimitationNightControlManualModeActivated",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "ReactivePowerLimitationNightControlManualModeCmd": {
+    "base_measure": "ReactivePowerLimitationNightControlManualModeCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "ReactivePowerLimitationNightControlReset": {
+    "base_measure": "ReactivePowerLimitationNightControlReset",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "ReactivePowerLimitationNightControlResetCmd": {
+    "base_measure": "ReactivePowerLimitationNightControlResetCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "ReactivePowerLimitationNightControlStartCmd": {
+    "base_measure": "ReactivePowerLimitationNightControlStartCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "ReactivePowerLimitationNightControlStarted": {
+    "base_measure": "ReactivePowerLimitationNightControlStarted",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "ReactivePowerLimitationNightControlStopCmd": {
+    "base_measure": "ReactivePowerLimitationNightControlStopCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "ReactivePowerLimitationNightControlStopped": {
+    "base_measure": "ReactivePowerLimitationNightControlStopped",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "ReactivePowerLimitationRemoteCentreModeActivated": {
+    "base_measure": "ReactivePowerLimitationRemoteCentreModeActivated",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "ReactivePowerLimitationRemoteCentreModeCmd": {
+    "base_measure": "ReactivePowerLimitationRemoteCentreModeCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "ReactivePowerLimitationSetpoint": {
+    "base_measure": "ReactivePowerLimitationSetpoint",
+    "entity_types": [
+      "GRID_STATION",
+      "INVERTER",
+      "REMOTE_TERMINAL_UNIT",
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "PERCENTAGE"
+  },
+  "ReactivePowerLimitationSetpointGrid": {
+    "base_measure": "ReactivePowerLimitationSetpointGrid",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "REACTIVE_POWER"
+  },
+  "ReactivePowerLimitationSetpointLocal": {
+    "base_measure": "ReactivePowerLimitationSetpointLocal",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "REACTIVE_POWER"
+  },
+  "ReactivePowerLimitationSetpointRemoteCentre": {
+    "base_measure": "ReactivePowerLimitationSetpointRemoteCentre",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "REACTIVE_POWER"
+  },
+  "ReactivePowerLimitationSetpointRemoteCentreCmd": {
+    "base_measure": "ReactivePowerLimitationSetpointRemoteCentreCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "ReactivePowerModeCosPhiActivated": {
+    "base_measure": "ReactivePowerModeCosPhiActivated",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "ReactivePowerModeQActivated": {
+    "base_measure": "ReactivePowerModeQActivated",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "ReactivePowerModeVoltageActivated": {
+    "base_measure": "ReactivePowerModeVoltageActivated",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "voltage",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "ReactivePowerModesCmd": {
+    "base_measure": "ReactivePowerModesCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "ReactivePowerPwb1": {
+    "base_measure": "ReactivePower",
+    "entity_types": [],
+    "equipment_component": "Pwb1",
+    "family": "power"
+  },
+  "ReactivePowerPwb2": {
+    "base_measure": "ReactivePower",
+    "entity_types": [],
+    "equipment_component": "Pwb2",
+    "family": "power"
+  },
+  "ReactivePowerPwb3": {
+    "base_measure": "ReactivePower",
+    "entity_types": [],
+    "equipment_component": "Pwb3",
+    "family": "power"
+  },
+  "ReactivePowerPwb4": {
+    "base_measure": "ReactivePower",
+    "entity_types": [],
+    "equipment_component": "Pwb4",
+    "family": "power"
+  },
+  "ReactivePowerR": {
+    "base_measure": "ReactivePowerR",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "ReactivePowerS": {
+    "base_measure": "ReactivePowerS",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "ReactivePowerSetPoint": {
+    "base_measure": "ReactivePowerSetPoint",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "ReactivePowerT": {
+    "base_measure": "ReactivePowerT",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "RebootBoxEthernet": {
+    "base_measure": "RebootBoxEthernet",
+    "entity_types": [
+      "ELECTRICAL_SUBSTATION"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "RebootVpn": {
+    "base_measure": "RebootVpn",
+    "entity_types": [
+      "ELECTRICAL_SUBSTATION"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "RefCellIrradiance": {
+    "base_measure": "RefCellIrradiance",
+    "entity_types": [
+      "ITS",
+      "ITS_BESS_PV",
+      "WEATHER_STATION"
+    ],
+    "equipment_component": null,
+    "family": "irradiance",
+    "measure_type_csv": "IRRAD"
+  },
+  "RefCellIrradiance2": {
+    "base_measure": "RefCellIrradiance2",
+    "entity_types": [
+      "WEATHER_STATION"
+    ],
+    "equipment_component": null,
+    "family": "irradiance",
+    "measure_type_csv": "IRRAD"
+  },
+  "ReflectedHorizontalIrradiance": {
+    "base_measure": "ReflectedHorizontalIrradiance",
+    "entity_types": [
+      "PYRANOMETER"
+    ],
+    "equipment_component": null,
+    "family": "irradiance",
+    "measure_type_csv": "IRRAD"
+  },
+  "ReflectedTiltedIrradiance": {
+    "base_measure": "ReflectedTiltedIrradiance",
+    "entity_types": [
+      "PYRANOMETER"
+    ],
+    "equipment_component": null,
+    "family": "irradiance",
+    "measure_type_csv": "IRRAD"
+  },
+  "RemoteCentreControlActivated": {
+    "base_measure": "RemoteCentreControlActivated",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "RemoteCentreControlCmd": {
+    "base_measure": "RemoteCentreControlCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "command"
+  },
+  "RemoteIOCommFailStatus": {
+    "base_measure": "RemoteIOCommFailStatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "RotorCurrentElectricalPitchMotor1": {
+    "base_measure": "RotorCurrentElectricalPitchMotor1",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "current",
+    "measure_type_csv": "CURRENT"
+  },
+  "RotorCurrentElectricalPitchMotor2": {
+    "base_measure": "RotorCurrentElectricalPitchMotor2",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "current",
+    "measure_type_csv": "CURRENT"
+  },
+  "RotorCurrentElectricalPitchMotor3": {
+    "base_measure": "RotorCurrentElectricalPitchMotor3",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "current",
+    "measure_type_csv": "CURRENT"
+  },
+  "RotorRotationSpeed": {
+    "base_measure": "RotorRotationSpeed",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "speed",
+    "measure_type_csv": "ROT"
+  },
+  "RunSt": {
+    "base_measure": "RunSt",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "SelectorCcrCenaceActivated": {
+    "base_measure": "SelectorCcrCenaceActivated",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "SelectorCcrCenaceCmd": {
+    "base_measure": "SelectorCcrCenaceCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "command"
+  },
+  "SetpointPitchAxis11s": {
+    "base_measure": "SetpointPitchAxis11s",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "pitch"
+  },
+  "SetpointPitchAxis21s": {
+    "base_measure": "SetpointPitchAxis21s",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "pitch"
+  },
+  "SetpointPitchAxis31s": {
+    "base_measure": "SetpointPitchAxis31s",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "pitch"
+  },
+  "SnowHeight": {
+    "base_measure": "SnowHeight",
+    "entity_types": [
+      "TRACKER_CONTROLLER"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "LENGTH"
+  },
+  "SpecialOperatingModeOn": {
+    "base_measure": "SpecialOperatingModeOn",
+    "entity_types": [
+      "PROTECTION"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "SpillwayWaterflow": {
+    "base_measure": "SpillwayWaterflow",
+    "entity_types": [
+      "TAILRACE"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "VOLUMETRIC_FLOW_RATE"
+  },
+  "StackAmbientTemperature": {
+    "base_measure": "StackAmbientTemperature",
+    "entity_types": [
+      "INVERTER",
+      "INVERTER_BESS_PV"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "StartCmd": {
+    "base_measure": "StartCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "command"
+  },
+  "StartStatus": {
+    "base_measure": "StartStatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "State": {
+    "base_measure": "State",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "StateWarning": {
+    "base_measure": "StateWarning",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "Status": {
+    "base_measure": "Status",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "StatusAux48vFaultSynthesis": {
+    "base_measure": "StatusAux48vFaultSynthesis",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "StatusAux48vLowBattery": {
+    "base_measure": "StatusAux48vLowBattery",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "StatusAux48vVoltagePresence": {
+    "base_measure": "StatusAux48vVoltagePresence",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "voltage"
+  },
+  "StatusEmergencyStop": {
+    "base_measure": "StatusEmergencyStop",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "StatusFreezeStatus": {
+    "base_measure": "StatusFreezeStatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "StatusGridRtuActivePowerLimitationReqFromGU": {
+    "base_measure": "StatusGridRtuActivePowerLimitationReqFromGU",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "StatusGridRtuConnectAuthorizationReqFromGU": {
+    "base_measure": "StatusGridRtuConnectAuthorizationReqFromGU",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "StatusGridRtuConnectedToGrid": {
+    "base_measure": "StatusGridRtuConnectedToGrid",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "StatusGridRtuEmergencyErasingReqFromGU": {
+    "base_measure": "StatusGridRtuEmergencyErasingReqFromGU",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "StatusGridRtuGridDisconnectReqFromGU": {
+    "base_measure": "StatusGridRtuGridDisconnectReqFromGU",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "StatusGridRtuPlantUnavailable": {
+    "base_measure": "StatusGridRtuPlantUnavailable",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "StatusGridRtuReactivePowerLimitationReqFromGU": {
+    "base_measure": "StatusGridRtuReactivePowerLimitationReqFromGU",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "StatusGridRtuSpecialOperatingMode": {
+    "base_measure": "StatusGridRtuSpecialOperatingMode",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "StatusInvCircuitBreakerOpened": {
+    "base_measure": "StatusInvCircuitBreakerOpened",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "StatusMainCbProtectionRelayC13_100Trip": {
+    "base_measure": "StatusMainCbProtectionRelayC13_100Trip",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "StatusMainCbProtectionRelayGteTrip": {
+    "base_measure": "StatusMainCbProtectionRelayGteTrip",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "StatusMaintenanceStatus": {
+    "base_measure": "StatusMaintenanceStatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "StatusMvSgAuxFeedHvFuseBlow": {
+    "base_measure": "StatusMvSgAuxFeedHvFuseBlow",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "StatusRunStatus": {
+    "base_measure": "StatusRunStatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "StatusStandbyStatus": {
+    "base_measure": "StatusStandbyStatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "StatusState": {
+    "base_measure": "StatusState",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "StatusStopStatus": {
+    "base_measure": "StatusStopStatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "StatusSwitchDisconnectorOpened": {
+    "base_measure": "StatusSwitchDisconnectorOpened",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "StopCmd": {
+    "base_measure": "StopCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "command"
+  },
+  "StopStatus": {
+    "base_measure": "StopStatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "SuppliedActiveEnergyCumulative": {
+    "base_measure": "SuppliedActiveEnergyCumulative",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "energy"
+  },
+  "SuppliedReactiveEnergyCumulative": {
+    "base_measure": "SuppliedReactiveEnergyCumulative",
+    "entity_types": [
+      "GRID_STATION",
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "energy",
+    "measure_type_csv": "ENERGY"
+  },
+  "SurgeArrester": {
+    "base_measure": "SurgeArrester",
+    "entity_types": [
+      "ELECTRICAL_SUBSTATION"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "SwitchCommFailStatus": {
+    "base_measure": "SwitchCommFailStatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "SwitchDisconnectorClosed": {
+    "base_measure": "SwitchDisconnectorClosed",
+    "entity_types": [
+      "INVERTER",
+      "INVERTER_BESS_PV",
+      "ITS",
+      "ITS_BESS_PV",
+      "POWERBLOCK"
+    ],
+    "equipment_component": null,
+    "family": "switching",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "SwitchDisconnectorClosingCmd": {
+    "base_measure": "SwitchDisconnectorClosingCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "command"
+  },
+  "SwitchDisconnectorLocalMode": {
+    "base_measure": "SwitchDisconnectorLocalMode",
+    "entity_types": [
+      "ITS",
+      "ITS_BESS_PV"
+    ],
+    "equipment_component": null,
+    "family": "switching",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "SwitchDisconnectorOpened": {
+    "base_measure": "SwitchDisconnectorOpened",
+    "entity_types": [
+      "ITS",
+      "ITS_BESS_PV"
+    ],
+    "equipment_component": null,
+    "family": "switching",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "SwitchDisconnectorOpeningCmd": {
+    "base_measure": "SwitchDisconnectorOpeningCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "command"
+  },
+  "SwitchOpened": {
+    "base_measure": "SwitchOpened",
+    "entity_types": [
+      "AUX_MEDIUM_VOLTAGE_FEEDER",
+      "AUX_MV_SWITCHING_DEVICE_SWITCH",
+      "CAP_MEDIUM_VOLTAGE_FEEDER",
+      "CAP_MV_SWITCHING_DEVICE_SWITCH",
+      "FD_MEDIUM_VOLTAGE_FEEDER",
+      "FD_MV_SWITCHING_DEVICE_SWITCH",
+      "FLTI_MV_SWITCHING_DEVICE_SWITCH",
+      "FLTO_MV_SWITCHING_DEVICE_SWITCH",
+      "GRID_MV_SWITCHING_DEVICE_SWITCH",
+      "LINK_MV_SWITCHING_DEVICE_SWITCH",
+      "MTR_MV_SWITCHING_DEVICE_SWITCH",
+      "PRT_MV_SWITCHING_DEVICE_SWITCH",
+      "TRS_MEDIUM_VOLTAGE_FEEDER"
+    ],
+    "equipment_component": null,
+    "family": "switching",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "TanPhi": {
+    "base_measure": "TanPhi",
+    "entity_types": [
+      "INVERTER",
+      "INVERTER_BESS_PV",
+      "PROTECTION"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "COSPHI"
+  },
+  "TechnicalFault": {
+    "base_measure": "TechnicalFault",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "Temperature": {
+    "base_measure": "Temperature",
+    "entity_types": [
+      "BATTERY_BANK",
+      "ITS_BESS",
+      "ITS_BESS_PV",
+      "RACK"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "Temperature 1": {
+    "base_measure": "Temperature 1",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "Temperature1Avg": {
+    "base_measure": "Temperature1Avg",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "Temperature1Pwb1": {
+    "base_measure": "Temperature1",
+    "entity_types": [],
+    "equipment_component": "Pwb1",
+    "family": "temperature"
+  },
+  "Temperature1Pwb2": {
+    "base_measure": "Temperature1",
+    "entity_types": [],
+    "equipment_component": "Pwb2",
+    "family": "temperature"
+  },
+  "Temperature1Pwb3": {
+    "base_measure": "Temperature1",
+    "entity_types": [],
+    "equipment_component": "Pwb3",
+    "family": "temperature"
+  },
+  "Temperature1Pwb4": {
+    "base_measure": "Temperature1",
+    "entity_types": [],
+    "equipment_component": "Pwb4",
+    "family": "temperature"
+  },
+  "Temperature2Avg": {
+    "base_measure": "Temperature2Avg",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "Temperature2Pwb1": {
+    "base_measure": "Temperature2",
+    "entity_types": [],
+    "equipment_component": "Pwb1",
+    "family": "temperature"
+  },
+  "Temperature2Pwb2": {
+    "base_measure": "Temperature2",
+    "entity_types": [],
+    "equipment_component": "Pwb2",
+    "family": "temperature"
+  },
+  "Temperature2Pwb3": {
+    "base_measure": "Temperature2",
+    "entity_types": [],
+    "equipment_component": "Pwb3",
+    "family": "temperature"
+  },
+  "Temperature2Pwb4": {
+    "base_measure": "Temperature2",
+    "entity_types": [],
+    "equipment_component": "Pwb4",
+    "family": "temperature"
+  },
+  "Temperature3Avg": {
+    "base_measure": "Temperature3Avg",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "TemperatureElectricPitchMotor1": {
+    "base_measure": "TemperatureElectricPitchMotor1",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "TemperatureElectricPitchMotor2": {
+    "base_measure": "TemperatureElectricPitchMotor2",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "TemperatureElectricPitchMotor3": {
+    "base_measure": "TemperatureElectricPitchMotor3",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "TemperatureL1": {
+    "base_measure": "TemperatureL1",
+    "entity_types": [
+      "INVERTER",
+      "INVERTER_BESS_PV"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "TemperatureL2": {
+    "base_measure": "TemperatureL2",
+    "entity_types": [
+      "INVERTER",
+      "INVERTER_BESS_PV"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "TemperatureL3": {
+    "base_measure": "TemperatureL3",
+    "entity_types": [
+      "INVERTER",
+      "INVERTER_BESS_PV"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "TheoreticalActivePower": {
+    "base_measure": "TheoreticalActivePower",
+    "entity_types": [
+      "GRID_STATION",
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "power",
+    "measure_type_csv": "POWER"
+  },
+  "TiltedIrradiance": {
+    "base_measure": "TiltedIrradiance",
+    "entity_types": [
+      "GRID_STATION",
+      "ITS",
+      "ITS_BESS_PV",
+      "PYRANOMETER",
+      "SOLARFARM"
+    ],
+    "equipment_component": null,
+    "family": "irradiance",
+    "measure_type_csv": "IRRAD"
+  },
+  "TiltedIrradiance1Avg": {
+    "base_measure": "TiltedIrradiance1Avg",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "irradiance"
+  },
+  "TiltedIrradiance2": {
+    "base_measure": "TiltedIrradiance2",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "irradiance"
+  },
+  "TiltedIrradiance2Avg": {
+    "base_measure": "TiltedIrradiance2Avg",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "irradiance"
+  },
+  "TopBoxTemperature": {
+    "base_measure": "TopBoxTemperature",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "TotalLakeVolume": {
+    "base_measure": "TotalLakeVolume",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "TotalTimeCounter": {
+    "base_measure": "TotalTimeCounter",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "counter"
+  },
+  "TowerBaseBoxTemperature": {
+    "base_measure": "TowerBaseBoxTemperature",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "TowerOscillX1s": {
+    "base_measure": "TowerOscillX1s",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "TowerOscillationX": {
+    "base_measure": "TowerOscillationX",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "OSCILLATION"
+  },
+  "TowerOscillationY": {
+    "base_measure": "TowerOscillationY",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "OSCILLATION"
+  },
+  "TrackerAngle": {
+    "base_measure": "TrackerAngle",
+    "entity_types": [
+      "TRACKER"
+    ],
+    "equipment_component": null,
+    "family": "angle",
+    "measure_type_csv": "ANGLE"
+  },
+  "TrackerMotorCurrent": {
+    "base_measure": "TrackerMotorCurrent",
+    "entity_types": [
+      "TRACKER"
+    ],
+    "equipment_component": null,
+    "family": "current",
+    "measure_type_csv": "CURRENT"
+  },
+  "TrackerSetpointAngle": {
+    "base_measure": "TrackerSetpointAngle",
+    "entity_types": [
+      "TRACKER"
+    ],
+    "equipment_component": null,
+    "family": "command",
+    "measure_type_csv": "ANGLE"
+  },
+  "TransformerGasPressureTemperatureAlarm": {
+    "base_measure": "TransformerGasPressureTemperatureAlarm",
+    "entity_types": [
+      "ITS"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "TransformerLowOilAlarmStatus": {
+    "base_measure": "TransformerLowOilAlarmStatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "alarm"
+  },
+  "TransformerOilLevelError": {
+    "base_measure": "TransformerOilLevelError",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "oil"
+  },
+  "TransformerOilTemperature": {
+    "base_measure": "TransformerOilTemperature",
+    "entity_types": [
+      "GRID_STATION",
+      "ITS",
+      "ITS_BESS_PV",
+      "TRS_MEDIUM_VOLTAGE_FEEDER",
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "TransformerOverPressure": {
+    "base_measure": "TransformerOverPressure",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "pressure"
+  },
+  "TransformerOverPressureAlarmStatus": {
+    "base_measure": "TransformerOverPressureAlarmStatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "pressure"
+  },
+  "TransformerOverPressureTripStatus": {
+    "base_measure": "TransformerOverPressureTripStatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "pressure"
+  },
+  "TransformerOverTempAlarmStatus": {
+    "base_measure": "TransformerOverTempAlarmStatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "TransformerOverTempTripStatus": {
+    "base_measure": "TransformerOverTempTripStatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "TransformerOverTemperature": {
+    "base_measure": "TransformerOverTemperature",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "TransformerOverTemperatureAlarm": {
+    "base_measure": "TransformerOverTemperatureAlarm",
+    "entity_types": [
+      "ITS"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "TransformerRoomFireAlarm": {
+    "base_measure": "TransformerRoomFireAlarm",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "alarm"
+  },
+  "TransformerRoomIntrusion": {
+    "base_measure": "TransformerRoomIntrusion",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "TransformerTemperature1": {
+    "base_measure": "TransformerTemperature1",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "TransformerTemperature2": {
+    "base_measure": "TransformerTemperature2",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "TransformerTemperature3": {
+    "base_measure": "TransformerTemperature3",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "temperature"
+  },
+  "TransformerTemperaturePhase1": {
+    "base_measure": "TransformerTemperaturePhase1",
+    "entity_types": [
+      "GRID_STATION",
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "TransformerTemperaturePhase2": {
+    "base_measure": "TransformerTemperaturePhase2",
+    "entity_types": [
+      "GRID_STATION",
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "TransformerTemperaturePhase3": {
+    "base_measure": "TransformerTemperaturePhase3",
+    "entity_types": [
+      "GRID_STATION",
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "TransformerWindingTemperature": {
+    "base_measure": "TransformerWindingTemperature",
+    "entity_types": [
+      "ITS",
+      "ITS_BESS_PV",
+      "TRS_MEDIUM_VOLTAGE_FEEDER"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "TurbineRoomTemperature": {
+    "base_measure": "TurbineRoomTemperature",
+    "entity_types": [
+      "PLANT"
+    ],
+    "equipment_component": null,
+    "family": "temperature",
+    "measure_type_csv": "TEMP"
+  },
+  "UPSFaultStatus": {
+    "base_measure": "UPSFaultStatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "UnderfrequencyTrip": {
+    "base_measure": "UnderfrequencyTrip",
+    "entity_types": [
+      "PROTECTION"
+    ],
+    "equipment_component": null,
+    "family": "frequency",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "UndervoltageTrip": {
+    "base_measure": "UndervoltageTrip",
+    "entity_types": [
+      "PROTECTION"
+    ],
+    "equipment_component": null,
+    "family": "voltage",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "Ups1LowBattery": {
+    "base_measure": "Ups1LowBattery",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "battery"
+  },
+  "Ups1PowerOk": {
+    "base_measure": "Ups1PowerOk",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "Ups1ReadyOk": {
+    "base_measure": "Ups1ReadyOk",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "Ups230VacVoltageAbsence": {
+    "base_measure": "Ups230VacVoltageAbsence",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "voltage"
+  },
+  "Ups230VacVoltagePresence": {
+    "base_measure": "Ups230VacVoltagePresence",
+    "entity_types": [
+      "UNINTERRUPTIBLE_POWER_SUPPLY"
+    ],
+    "equipment_component": null,
+    "family": "voltage",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "Ups2PowerOk": {
+    "base_measure": "Ups2PowerOk",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "power"
+  },
+  "Ups2ReadyOk": {
+    "base_measure": "Ups2ReadyOk",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "Ups48VdcGeneralAlarm": {
+    "base_measure": "Ups48VdcGeneralAlarm",
+    "entity_types": [
+      "UNINTERRUPTIBLE_POWER_SUPPLY"
+    ],
+    "equipment_component": null,
+    "family": "alarm",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "Ups48VdcLowBattery": {
+    "base_measure": "Ups48VdcLowBattery",
+    "entity_types": [
+      "UNINTERRUPTIBLE_POWER_SUPPLY"
+    ],
+    "equipment_component": null,
+    "family": "battery",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "Ups48VdcRunningOnBattery": {
+    "base_measure": "Ups48VdcRunningOnBattery",
+    "entity_types": [
+      "UNINTERRUPTIBLE_POWER_SUPPLY"
+    ],
+    "equipment_component": null,
+    "family": "battery",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "Ups48VdcVoltagePresence": {
+    "base_measure": "Ups48VdcVoltagePresence",
+    "entity_types": [
+      "UNINTERRUPTIBLE_POWER_SUPPLY"
+    ],
+    "equipment_component": null,
+    "family": "voltage",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "UpsFailure": {
+    "base_measure": "UpsFailure",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "UpsRedundOk": {
+    "base_measure": "UpsRedundOk",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "ValueFreezeStatus": {
+    "base_measure": "ValueFreezeStatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "VoltageLimitationSetpoint": {
+    "base_measure": "VoltageLimitationSetpoint",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "voltage",
+    "measure_type_csv": "TENSION"
+  },
+  "VoltageLimitationSetpointRemoteCentre": {
+    "base_measure": "VoltageLimitationSetpointRemoteCentre",
+    "entity_types": [
+      "GRID_STATION"
+    ],
+    "equipment_component": null,
+    "family": "voltage",
+    "measure_type_csv": "TENSION"
+  },
+  "VoltageLimitationSetpointRemoteCentreCmd": {
+    "base_measure": "VoltageLimitationSetpointRemoteCentreCmd",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "voltage"
+  },
+  "VoltagePresence": {
+    "base_measure": "VoltagePresence",
+    "entity_types": [
+      "PROTECTION"
+    ],
+    "equipment_component": null,
+    "family": "voltage",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "Volume": {
+    "base_measure": "Volume",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "WarningWord1Status": {
+    "base_measure": "WarningWord1Status",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "WarningWord2Status": {
+    "base_measure": "WarningWord2Status",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "status"
+  },
+  "Watchdog": {
+    "base_measure": "Watchdog",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "other"
+  },
+  "WatchdogEthernetSwitch": {
+    "base_measure": "WatchdogEthernetSwitch",
+    "entity_types": [
+      "ELECTRICAL_SUBSTATION"
+    ],
+    "equipment_component": null,
+    "family": "switching",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "WatchdogEthernetSwitch2": {
+    "base_measure": "WatchdogEthernetSwitch2",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "switching"
+  },
+  "WaterLevel": {
+    "base_measure": "WaterLevel",
+    "entity_types": [
+      "DAM",
+      "FOREBAY",
+      "INTERMEDIATE_WATER_INTAKE",
+      "LOW_LEVEL_RESERVOIR",
+      "SURGE_TANK",
+      "TAILRACE",
+      "WATER_INTAKE",
+      "WATER_INTAKE_CHANNEL",
+      "WATER_INTAKE_DESANDER"
+    ],
+    "equipment_component": null,
+    "family": "level",
+    "measure_type_csv": "ALTITUDE"
+  },
+  "Waterflow": {
+    "base_measure": "Waterflow",
+    "entity_types": [
+      "FOREBAY",
+      "INTERMEDIATE_WATER_INTAKE",
+      "PLANT",
+      "SURGE_TANK",
+      "UNIT_GENERATOR",
+      "UPSTREAM_PLANT",
+      "UPSTREAM_PLANT_WATER_INTAKE_VALVE",
+      "WATER_INTAKE",
+      "WATER_INTAKE_PIT",
+      "WATER_INTAKE_VALVE"
+    ],
+    "equipment_component": null,
+    "family": "other",
+    "measure_type_csv": "VOLUMETRIC_FLOW_RATE"
+  },
+  "WindDirection": {
+    "base_measure": "WindDirection",
+    "entity_types": [
+      "WEATHER_STATION",
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "wind",
+    "measure_type_csv": "ANGLE"
+  },
+  "WindDirection10s": {
+    "base_measure": "WindDirection10s",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "wind"
+  },
+  "WindSpeed": {
+    "base_measure": "WindSpeed",
+    "entity_types": [
+      "TRACKER_CONTROLLER",
+      "WEATHER_STATION",
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "wind",
+    "measure_type_csv": "SPEED"
+  },
+  "WindSpeedAnemometer1": {
+    "base_measure": "WindSpeedAnemometer1",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "wind",
+    "measure_type_csv": "SPEED"
+  },
+  "WindSpeedAnemometer2": {
+    "base_measure": "WindSpeedAnemometer2",
+    "entity_types": [
+      "WIND_TURBINE"
+    ],
+    "equipment_component": null,
+    "family": "wind",
+    "measure_type_csv": "SPEED"
+  },
+  "YawStatus": {
+    "base_measure": "YawStatus",
+    "entity_types": [],
+    "equipment_component": null,
+    "family": "yaw"
+  },
+  "ZeroSeqCurrentTrip": {
+    "base_measure": "ZeroSeqCurrentTrip",
+    "entity_types": [
+      "PROTECTION"
+    ],
+    "equipment_component": null,
+    "family": "current",
+    "measure_type_csv": "BOOLEAN"
+  },
+  "ZeroSeqVoltageTrip": {
+    "base_measure": "ZeroSeqVoltageTrip",
+    "entity_types": [
+      "PROTECTION"
+    ],
+    "equipment_component": null,
+    "family": "voltage",
+    "measure_type_csv": "BOOLEAN"
+  }
+}

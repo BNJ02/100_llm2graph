@@ -1,0 +1,479 @@
+import os
+import re
+import math
+import gradio as gr
+from neo4j import GraphDatabase
+from openai import OpenAI
+
+# --- Configuration ---
+NEO4J_URI = os.getenv("NEO4J_URI", "bolt://192.168.80.211:7687")
+NEO4J_USER = os.getenv("NEO4J_USER", "neo4j")
+NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD", "darwin2026")
+VLLM_URL = os.getenv("VLLM_URL", "http://192.168.80.211:8100/v1")
+VLLM_MODEL = os.getenv("VLLM_MODEL", "/models/qwen25-0.5b-instruct")
+
+driver = GraphDatabase.driver(NEO4J_URI, auth=(NEO4J_USER, NEO4J_PASSWORD))
+llm = OpenAI(base_url=VLLM_URL, api_key="dummy")
+
+SYSTEM_PROMPT = """Tu es un assistant expert en Cypher pour interroger un graphe Neo4j
+de taxonomie SCADA Darwin (energies renouvelables).
+
+Schema du graphe :
+(:Farm {name, technology, n_tags, n_classes}) -[:HAS_TAG {n_tags}]-> (:DarwinClass)
+(:EntityType {name}) -[:HAS_CLASS {signal_type}]-> (:DarwinClass {name, signal_type, family})
+(:DarwinClass) -[:IS_TYPE]-> (:SignalType {name})
+(:DarwinClass) -[:EQUIVALENT {reason}]-> (:DarwinClass)
+
+788 fermes (452 WIND, 289 SOLAR, 28 HYDRO). Prefixes: WIF_=eolien, SOF_=solaire, GPH_=hydro.
+170 EntityTypes (WIND_TURBINE, INVERTER, GENERATOR...), 1007 DarwinClass, 14 SignalTypes.
+
+Genere UNIQUEMENT la requete Cypher, sans explication, sans balises markdown."""
+
+# Couleurs par signal type
+SIGNAL_COLORS = {
+    "temperature": "#e74c3c",
+    "voltage": "#f39c12",
+    "current": "#e67e22",
+    "power_active": "#27ae60",
+    "power_reactive": "#2ecc71",
+    "energy": "#16a085",
+    "status": "#3498db",
+    "alarm": "#c0392b",
+    "angle": "#9b59b6",
+    "wind_speed": "#1abc9c",
+    "wind_direction": "#17a589",
+    "frequency": "#2980b9",
+    "irradiance": "#f1c40f",
+    "other": "#95a5a6",
+}
+
+
+# --- Neo4j ---
+def run_cypher(query, params=None):
+    with driver.session() as session:
+        result = session.run(query, parameters=params or {})
+        return [dict(r) for r in result]
+
+
+def executer_cypher(cypher):
+    try:
+        records = run_cypher(cypher)
+        return records, None
+    except Exception as e:
+        return None, str(e)
+
+
+# --- LLM ---
+def request_llm(question):
+    try:
+        response = llm.chat.completions.create(
+            model=VLLM_MODEL,
+            messages=[
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": question},
+            ],
+            temperature=0,
+            max_tokens=512,
+        )
+        cypher = response.choices[0].message.content.strip()
+        if cypher.startswith("```"):
+            lines = cypher.split("\n")
+            lines = [l for l in lines if not l.strip().startswith("```")]
+            cypher = "\n".join(lines).strip()
+        return cypher, None
+    except Exception as e:
+        return None, str(e)
+
+
+# --- SVG Generation (interactive pan/zoom) ---
+def generate_equipment_svg(entity_or_farm):
+    """Generate an interactive SVG diagram with pan/zoom for an EntityType or Farm."""
+
+    is_farm = entity_or_farm.startswith(("WIF_", "SOF_", "GPH_", "BAF_", "HYF_"))
+
+    if is_farm:
+        records = run_cypher(
+            "MATCH (f:Farm {name: $name})-[r:HAS_TAG]->(d:DarwinClass)-[:IS_TYPE]->(s:SignalType) "
+            "RETURN s.name AS signal, d.name AS measure, r.n_tags AS n "
+            "ORDER BY s.name, d.name",
+            {"name": entity_or_farm},
+        )
+        meta = run_cypher(
+            "MATCH (f:Farm {name: $name}) RETURN f.technology AS tech, f.n_tags AS n",
+            {"name": entity_or_farm},
+        )
+        label = entity_or_farm
+        sublabel = f"{meta[0]['tech']} — {meta[0]['n']} tags" if meta else ""
+    else:
+        records = run_cypher(
+            "MATCH (e:EntityType {name: $name})-[:HAS_CLASS]->(d:DarwinClass)-[:IS_TYPE]->(s:SignalType) "
+            "RETURN s.name AS signal, d.name AS measure "
+            "ORDER BY s.name, d.name",
+            {"name": entity_or_farm},
+        )
+        label = entity_or_farm
+        sublabel = f"{len(records)} mesures"
+
+    if not records:
+        return ""
+
+    # Group by signal type
+    groups = {}
+    for r in records:
+        sig = r["signal"]
+        groups.setdefault(sig, []).append(r["measure"])
+
+    # Large SVG canvas
+    cx, cy = 800, 800
+    r_center = 90
+    r_group = 450
+    n_groups = len(groups)
+    vb_size = 1600
+
+    svg_parts = []
+
+    # Center node
+    svg_parts.append(f'<circle cx="{cx}" cy="{cy}" r="{r_center}" fill="#2c3e50" />')
+    svg_parts.append(f'<text x="{cx}" y="{cy-8}" text-anchor="middle" font-size="22" '
+                     f'fill="white" font-weight="bold">{label}</text>')
+    if sublabel:
+        svg_parts.append(f'<text x="{cx}" y="{cy+18}" text-anchor="middle" font-size="16" '
+                         f'fill="#bdc3c7">{sublabel}</text>')
+
+    # Signal type groups
+    for i, (sig, measures) in enumerate(sorted(groups.items(), key=lambda x: -len(x[1]))):
+        angle = (2 * math.pi * i / n_groups) - math.pi / 2
+        gx = cx + r_group * math.cos(angle)
+        gy = cy + r_group * math.sin(angle)
+        color = SIGNAL_COLORS.get(sig, "#95a5a6")
+
+        # Line center → group
+        svg_parts.append(f'<line x1="{cx}" y1="{cy}" x2="{gx}" y2="{gy}" '
+                         f'stroke="{color}" stroke-width="3" opacity="0.25" />')
+
+        # Group circle
+        gr_r = min(45 + len(measures) * 3, 80)
+        svg_parts.append(f'<circle cx="{gx}" cy="{gy}" r="{gr_r}" fill="{color}" opacity="0.9" />')
+        svg_parts.append(f'<text x="{gx}" y="{gy-8}" text-anchor="middle" font-size="16" '
+                         f'fill="white" font-weight="bold">{sig}</text>')
+        svg_parts.append(f'<text x="{gx}" y="{gy+14}" text-anchor="middle" font-size="14" '
+                         f'fill="white">{len(measures)} mesures</text>')
+
+        # All measures around the group
+        n_measures = len(measures)
+        spread = min(0.25, 1.5 / max(n_measures, 1))
+        for j, name in enumerate(measures):
+            m_angle = angle + (j - n_measures / 2 + 0.5) * spread
+            dist = r_group + gr_r + 40 + (j % 3) * 30
+            mx = cx + dist * math.cos(m_angle)
+            my = cy + dist * math.sin(m_angle)
+
+            # Line group → measure
+            lx = gx + gr_r * math.cos(m_angle)
+            ly_ = gy + gr_r * math.sin(m_angle)
+            svg_parts.append(f'<line x1="{lx}" y1="{ly_}" x2="{mx}" y2="{my}" '
+                             f'stroke="{color}" stroke-width="1" opacity="0.3" />')
+
+            # Measure dot + label
+            svg_parts.append(f'<circle cx="{mx}" cy="{my}" r="4" fill="{color}" opacity="0.6" />')
+            anchor = "start" if mx > cx else "end"
+            tx = mx + 8 if mx > cx else mx - 8
+            display_name = name if len(name) <= 35 else name[:32] + "..."
+            svg_parts.append(f'<text x="{tx}" y="{my+5}" text-anchor="{anchor}" '
+                             f'font-size="13" fill="#333">{display_name}</text>')
+
+    svg_content = "\n".join(svg_parts)
+
+    # Wrap in HTML with pan/zoom (vanilla JS)
+    html = f"""
+    <div id="svg-container" style="width:100%;height:700px;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#fafafa;cursor:grab;">
+      <svg id="darwin-svg" xmlns="http://www.w3.org/2000/svg"
+           viewBox="0 0 {vb_size} {vb_size}"
+           style="font-family:Arial,sans-serif;width:100%;height:100%;">
+        <g id="svg-group">
+          {svg_content}
+        </g>
+      </svg>
+    </div>
+    <div style="text-align:center;padding:8px;color:#999;font-size:13px;">
+      Molette = zoom &nbsp;|&nbsp; Clic + glisser = deplacer &nbsp;|&nbsp;
+      {n_groups} types de signaux, {len(records)} mesures
+    </div>
+    <script>
+    (function() {{
+      const container = document.getElementById('svg-container');
+      const svg = document.getElementById('darwin-svg');
+      if (!svg) return;
+      let viewBox = {{x: 0, y: 0, w: {vb_size}, h: {vb_size}}};
+      let isPanning = false;
+      let startPoint = {{x: 0, y: 0}};
+      let startViewBox = {{x: 0, y: 0}};
+
+      function updateViewBox() {{
+        svg.setAttribute('viewBox', viewBox.x + ' ' + viewBox.y + ' ' + viewBox.w + ' ' + viewBox.h);
+      }}
+
+      container.addEventListener('wheel', function(e) {{
+        e.preventDefault();
+        const scale = e.deltaY > 0 ? 1.1 : 0.9;
+        const rect = container.getBoundingClientRect();
+        const mx = (e.clientX - rect.left) / rect.width;
+        const my = (e.clientY - rect.top) / rect.height;
+        const newW = viewBox.w * scale;
+        const newH = viewBox.h * scale;
+        viewBox.x = viewBox.x + (viewBox.w - newW) * mx;
+        viewBox.y = viewBox.y + (viewBox.h - newH) * my;
+        viewBox.w = newW;
+        viewBox.h = newH;
+        updateViewBox();
+      }});
+
+      container.addEventListener('mousedown', function(e) {{
+        isPanning = true;
+        startPoint = {{x: e.clientX, y: e.clientY}};
+        startViewBox = {{x: viewBox.x, y: viewBox.y}};
+        container.style.cursor = 'grabbing';
+      }});
+
+      container.addEventListener('mousemove', function(e) {{
+        if (!isPanning) return;
+        const rect = container.getBoundingClientRect();
+        const dx = (e.clientX - startPoint.x) / rect.width * viewBox.w;
+        const dy = (e.clientY - startPoint.y) / rect.height * viewBox.h;
+        viewBox.x = startViewBox.x - dx;
+        viewBox.y = startViewBox.y - dy;
+        updateViewBox();
+      }});
+
+      container.addEventListener('mouseup', function() {{
+        isPanning = false;
+        container.style.cursor = 'grab';
+      }});
+
+      container.addEventListener('mouseleave', function() {{
+        isPanning = false;
+        container.style.cursor = 'grab';
+      }});
+
+      // Double-click to reset
+      container.addEventListener('dblclick', function() {{
+        viewBox = {{x: 0, y: 0, w: {vb_size}, h: {vb_size}}};
+        updateViewBox();
+      }});
+    }})();
+    </script>
+    """
+    return html
+
+
+def detect_entity_or_farm(question, cypher, records):
+    """Try to detect an EntityType or Farm name from the question/cypher/results."""
+    text = question + " " + (cypher or "")
+
+    # Farm pattern: WIF_XXXXX, SOF_XXXXX, etc.
+    farm_match = re.search(r'\b([A-Z]{2,3}_[A-Z]{3,})\b', text)
+    if farm_match:
+        name = farm_match.group(1)
+        check = run_cypher("MATCH (f:Farm {name: $n}) RETURN f.name", {"n": name})
+        if check:
+            return name
+
+    # EntityType in quotes
+    et_match = re.search(r'"([A-Z_]{3,})"', cypher or "")
+    if et_match:
+        name = et_match.group(1)
+        check = run_cypher("MATCH (e:EntityType {name: $n}) RETURN e.name", {"n": name})
+        if check:
+            return name
+
+    # Known entity types in question
+    for kw, et in [
+        ("eolienne", "WIND_TURBINE"), ("turbine", "TURBINE"),
+        ("onduleur", "INVERTER"), ("generateur", "GENERATOR"),
+        ("transformateur", "TRANSFORMER"), ("station meteo", "WEATHER_STATION"),
+        ("poste", "GRID_STATION"), ("batterie", "BATTERY_BANK"),
+    ]:
+        if kw in question.lower():
+            return et
+
+    return None
+
+
+# --- Fallback Cypher (quand le LLM est indisponible) ---
+def generate_fallback_cypher(question):
+    """Generate Cypher from question patterns when LLM is down."""
+    q = question.lower()
+    farm_match = re.search(r'\b([A-Z]{2,3}_[A-Z]{3,})\b', question)
+
+    entity_map = {
+        "eolienne": "WIND_TURBINE", "turbine": "TURBINE",
+        "onduleur": "INVERTER", "generateur": "GENERATOR",
+        "transformateur": "TRANSFORMER", "transfo": "TRANSFORMER",
+        "station meteo": "WEATHER_STATION", "meteo": "WEATHER_STATION",
+        "poste": "GRID_STATION", "batterie": "BATTERY_BANK",
+    }
+
+    signal_map = {
+        "temperature": "temperature", "temp": "temperature",
+        "alarme": "alarm", "alarm": "alarm",
+        "tension": "voltage", "voltage": "voltage",
+        "courant": "current", "current": "current",
+        "vibration": "other", "pression": "other",
+    }
+
+    # Detect entity
+    entity = None
+    for kw, et in entity_map.items():
+        if kw in q:
+            entity = et
+            break
+
+    # Detect signal
+    signal = None
+    for kw, st in signal_map.items():
+        if kw in q:
+            signal = st
+            break
+
+    # Farm + production issue
+    if farm_match and ("produit" in q or "production" in q or "panne" in q):
+        return (f'MATCH (f:Farm {{name: "{farm_match.group(1)}"}})-[r:HAS_TAG]->(d:DarwinClass)\n'
+                f'WHERE d.signal_type IN ["power_active", "power_reactive", "status", "alarm", "wind_speed"]\n'
+                f'RETURN d.name AS capteur, d.signal_type AS type, r.n_tags AS n_tags\n'
+                f'ORDER BY d.signal_type, d.name;')
+
+    # Farm + signal filter
+    if farm_match and signal:
+        return (f'MATCH (f:Farm {{name: "{farm_match.group(1)}"}})-[r:HAS_TAG]->(d:DarwinClass)'
+                f'-[:IS_TYPE]->(s:SignalType {{name: "{signal}"}})\n'
+                f'RETURN d.name AS mesure, r.n_tags AS n_tags ORDER BY d.name;')
+
+    # Farm generic
+    if farm_match:
+        return (f'MATCH (f:Farm {{name: "{farm_match.group(1)}"}})-[r:HAS_TAG]->(d:DarwinClass)\n'
+                f'RETURN d.name AS mesure, d.signal_type AS type, r.n_tags AS n_tags\n'
+                f'ORDER BY d.signal_type, d.name;')
+
+    # Entity + signal filter
+    if entity and signal:
+        return (f'MATCH (e:EntityType {{name: "{entity}"}})-[:HAS_CLASS]->(d:DarwinClass)'
+                f'-[:IS_TYPE]->(s:SignalType {{name: "{signal}"}})\n'
+                f'RETURN d.name AS mesure ORDER BY d.name;')
+
+    # Entity generic
+    if entity:
+        return (f'MATCH (e:EntityType {{name: "{entity}"}})-[:HAS_CLASS]->(d:DarwinClass)\n'
+                f'RETURN d.name AS mesure, d.signal_type AS type\n'
+                f'ORDER BY d.signal_type, d.name;')
+
+    # Fermes par technologie
+    if "ferme" in q and ("combien" in q or "technologie" in q or "liste" in q):
+        return ('MATCH (f:Farm)\n'
+                'RETURN f.technology AS technologie, count(f) AS nombre\n'
+                'ORDER BY nombre DESC;')
+
+    # Types d'equipements
+    if "equipement" in q or "type" in q:
+        return ('MATCH (e:EntityType)-[:HAS_CLASS]->(d:DarwinClass)\n'
+                'RETURN e.name AS equipement, count(d) AS nb_mesures\n'
+                'ORDER BY nb_mesures DESC LIMIT 20;')
+
+    return None
+
+
+# --- Pipeline ---
+def traiter_question(question):
+    if not question.strip():
+        return "", "Posez une question.", ""
+
+    # 1. Try LLM, fallback to pattern matching if unavailable
+    cypher, err = request_llm(question)
+    if err:
+        cypher = generate_fallback_cypher(question)
+        if not cypher:
+            entity = detect_entity_or_farm(question, "", None)
+            svg = generate_equipment_svg(entity) if entity else ""
+            return "-- LLM non disponible", "**LLM indisponible.** Essayez un des exemples.", svg
+
+    records, err = executer_cypher(cypher)
+    if err:
+        # Try to generate SVG anyway from the question
+        entity = detect_entity_or_farm(question, cypher, None)
+        svg = generate_equipment_svg(entity) if entity else ""
+        return cypher, f"**Erreur Neo4j :** {err}", svg
+
+    if not records:
+        entity = detect_entity_or_farm(question, cypher, None)
+        svg = generate_equipment_svg(entity) if entity else ""
+        return cypher, "Aucun resultat.", svg
+
+    # Format table
+    keys = list(records[0].keys())
+    header = "| " + " | ".join(keys) + " |"
+    sep = "| " + " | ".join(["---"] * len(keys)) + " |"
+    rows = []
+    for r in records[:50]:
+        row = "| " + " | ".join(str(r.get(k, "")) for k in keys) + " |"
+        rows.append(row)
+    table = header + "\n" + sep + "\n" + "\n".join(rows)
+    if len(records) > 50:
+        table += f"\n\n*... {len(records)} resultats au total*"
+
+    # Generate SVG
+    entity = detect_entity_or_farm(question, cypher, records)
+    svg = generate_equipment_svg(entity) if entity else ""
+
+    return cypher, table, svg
+
+
+# --- Examples ---
+EXAMPLES = [
+    "Quels capteurs de temperature sur le generateur ?",
+    "L'eolienne de la ferme WIF_CAPLA ne produit pas, quels capteurs verifier ?",
+    "Quelles mesures sur la ferme SOF_PEINT ?",
+]
+
+
+# --- Interface ---
+with gr.Blocks(title="Farm Inter Xpress") as app:
+
+    gr.Markdown("""
+    # Farm Inter Xpress
+    Interrogez la taxonomie Darwin en langage naturel.
+    """)
+
+    with gr.Row():
+        question = gr.Textbox(
+            placeholder="Ex: Quels capteurs de temperature sur la ferme WIF_CAPLA ?",
+            label="Question",
+            scale=4,
+        )
+        bouton = gr.Button("Rechercher", variant="primary", scale=1)
+
+    gr.Examples(
+        examples=EXAMPLES,
+        inputs=question,
+        label="Essayez",
+    )
+
+    with gr.Row():
+        with gr.Column():
+            gr.Markdown("### Requete Cypher")
+            cypher_output = gr.Code(language="sql")
+        with gr.Column():
+            gr.Markdown("### Resultats")
+            resultat_output = gr.Markdown()
+
+    gr.Markdown("### Diagramme equipement")
+    svg_output = gr.HTML()
+
+    bouton.click(
+        fn=traiter_question, inputs=question,
+        outputs=[cypher_output, resultat_output, svg_output],
+    )
+    question.submit(
+        fn=traiter_question, inputs=question,
+        outputs=[cypher_output, resultat_output, svg_output],
+    )
+
+app.launch(server_name="0.0.0.0", server_port=7860)

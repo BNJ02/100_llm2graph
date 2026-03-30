@@ -1,0 +1,11 @@
+{
+  "julien_pairs": 415,
+  "our_pairs_total": 806,
+  "overlap": 69,
+  "our_unique": 737,
+  "total_merged": 1152,
+  "train": 1036,
+  "test": 116,
+  "farm_in_test": 26,
+  "seed": 42
+}

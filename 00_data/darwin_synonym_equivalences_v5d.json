@@ -1,0 +1,312 @@
+{
+  "metadata": {
+    "description": "Darwin SCADA synonym equivalence table. Only cosmetic differences (typos, abbreviations, trailing 'ed') are counted as synonyms. Phase/position/block variants (I1/I2, Pwb1/Pwb2, Blade1/Blade2, L1/L2, Lv/Mv) are NOT synonyms.",
+    "source": "pipeline_0/data/darwin_hierarchy.json (653 classes)",
+    "generated": "2026-03-20"
+  },
+  "groups": [
+    {
+      "canonical": "CommissioningCumulatedActiveEnergy",
+      "aliases": [
+        "CommissioningCummulatedActiveEnergy"
+      ],
+      "family": "energy",
+      "reason": "typo: 'Cummulated' vs 'Cumulated' (double-m)"
+    },
+    {
+      "canonical": "EarthingSwitchOpened",
+      "aliases": [
+        "EarthingSwitchOpen"
+      ],
+      "family": "switching",
+      "reason": "trailing 'ed': Open vs Opened"
+    },
+    {
+      "canonical": "ImsGearBearingRotSideTemperature",
+      "aliases": [
+        "ImsGearBearingRotorSideTemperature"
+      ],
+      "family": "temperature",
+      "reason": "abbreviation: 'Rot' vs 'Rotor'"
+    },
+    {
+      "canonical": "OperationState",
+      "aliases": [
+        "OperatingState",
+        "ModuleWorkState"
+      ],
+      "family": "status",
+      "reason": "variant: 'Operating' vs 'Operation'"
+    },
+    {
+      "canonical": "InverterWarn",
+      "aliases": [
+        "InverterWarning"
+      ],
+      "family": "other",
+      "reason": "abbreviation: 'Warn' vs 'Warning'"
+    },
+    {
+      "canonical": "InverterStatus",
+      "aliases": [
+        "InverterInvStatus"
+      ],
+      "family": "status",
+      "reason": "redundant prefix: 'InverterInvStatus' vs 'InverterStatus'"
+    },
+    {
+      "canonical": "InverterMode",
+      "aliases": [
+        "InverterInvMode"
+      ],
+      "family": "other",
+      "reason": "redundant prefix: 'InverterInvMode' vs 'InverterMode'"
+    },
+    {
+      "canonical": "TransformerGasPressureTemperatureAlarm",
+      "aliases": [
+        "GasPressureTemperatureRelayGasStop"
+      ],
+      "family": "alarm",
+      "reason": "same DGPT2 relay alarm, different naming convention"
+    },
+    {
+      "canonical": "VoltagePresence",
+      "aliases": [
+        "MvVacVoltageAbsence",
+        "MvVacVoltagePresence"
+      ],
+      "family": "voltage",
+      "reason": "same HTA voltage monitoring, Presence/Absence annotation inconsistency"
+    },
+    {
+      "canonical": "Ups230VacVoltagePresence",
+      "aliases": [
+        "230VacVoltageAbsence",
+        "Ups230VacVoltageAbsence",
+        "VoltagePresence"
+      ],
+      "family": "voltage",
+      "reason": "same 230V AC voltage monitoring, generic VoltagePresence also acceptable"
+    },
+    {
+      "canonical": "Ups48VdcVoltagePresence",
+      "aliases": [
+        "48VdcVoltageAbsence",
+        "Ups48VdcVoltageAbsence",
+        "VoltagePresence"
+      ],
+      "family": "voltage",
+      "reason": "same 48V DC voltage monitoring, generic VoltagePresence also acceptable"
+    },
+    {
+      "canonical": "InsulationFault",
+      "aliases": [
+        "InsulationMonitoringDeviceWarning"
+      ],
+      "family": "alarm",
+      "reason": "same CPI insulation monitoring, Fault vs Warning granularity"
+    },
+    {
+      "canonical": "LocalControlMode",
+      "aliases": [
+        "LocalControlActivated"
+      ],
+      "family": "status",
+      "reason": "same local control state, Mode vs Activated naming"
+    },
+    {
+      "canonical": "TransformerOverTemperatureAlarm",
+      "aliases": [
+        "MvWindingTemperatureAlarm"
+      ],
+      "family": "temperature",
+      "reason": "same transformer temperature alarm, different specificity level"
+    },
+    {
+      "canonical": "ActivePowerLimitationSetpointRemoteCentre",
+      "aliases": [
+        "ActivePowerLimitationSetpointRemoteCentreCmd"
+      ],
+      "family": "power",
+      "reason": "same setpoint, with/without Cmd suffix"
+    },
+    {
+      "canonical": "InverterStopCmd",
+      "aliases": [
+        "Control.StopCmd"
+      ],
+      "family": "command",
+      "reason": "same stop command, Inverter prefix vs Control prefix"
+    },
+    {
+      "canonical": "InverterStartCmd",
+      "aliases": [
+        "Control.StartCmd"
+      ],
+      "family": "command",
+      "reason": "same start command, Inverter prefix vs Control prefix"
+    },
+    {
+      "canonical": "ExternalLvRoomEmergencyStop",
+      "aliases": [
+        "ExternalEmergencyStop",
+        "EmergencyStopExt"
+      ],
+      "family": "alarm",
+      "reason": "same external emergency stop, with/without LvRoom specificity"
+    },
+    {
+      "canonical": "LocalControlMode",
+      "aliases": [
+        "LocalControlActivated",
+        "LocalModeStatus"
+      ],
+      "family": "status",
+      "reason": "same local control state, different naming. NOTE: SwitchDisconnectorLocalMode excluded — specific to disconnector equipment."
+    },
+    {
+      "canonical": "CircuitBreakerOpened",
+      "aliases": [
+        "AuxMainCbCircuitBreakerOpened"
+      ],
+      "family": "switching",
+      "reason": "same CB opened, with/without AuxMainCb prefix"
+    },
+    {
+      "canonical": "Ups48VdcGeneralAlarm",
+      "aliases": [
+        "Aux48vFaultSynthesis"
+      ],
+      "family": "alarm",
+      "reason": "same 48V fault/alarm, Aux vs Ups naming"
+    },
+    {
+      "canonical": "DisconnectorOpened",
+      "aliases": [
+        "SwitchDisconnectorOpened",
+        "DoubleDisconnectorOpened"
+      ],
+      "family": "switching",
+      "reason": "same disconnector opened state, different naming. NOTE: EarthingSwitchOpen is NOT included — different equipment (safety grounding vs generic disconnector). SwitchOpened also excluded — too generic."
+    },
+    {
+      "canonical": "Ups48VdcRunningOnBattery",
+      "aliases": [
+        "Aux48vRunningOnBattery"
+      ],
+      "family": "status",
+      "reason": "same 48V battery status, Aux vs Ups prefix"
+    },
+    {
+      "canonical": "MvVacVoltageAbsence",
+      "aliases": [
+        "MvNetworkPresence",
+        "VoltagePresence",
+        "MvVacVoltagePresence"
+      ],
+      "family": "voltage",
+      "reason": "same MV voltage monitoring, Presence/Absence/Network variants"
+    },
+    {
+      "canonical": "ElectricalCabinetTemperatureAlarm",
+      "aliases": [
+        "LvSwitchboardOverTemperatureAlarm"
+      ],
+      "family": "temperature",
+      "reason": "same LV cabinet temperature alarm, different naming"
+    },
+    {
+      "canonical": "WatchdogEthernetSwitch",
+      "aliases": [
+        "AuxEthernetSwitch1Alarm"
+      ],
+      "family": "alarm",
+      "reason": "same ethernet switch watchdog/alarm"
+    },
+    {
+      "canonical": "KOC",
+      "aliases": [
+        "CommunicationStatus"
+      ],
+      "family": "status",
+      "reason": "v5d: CommunicationStatus -> KOC (canonical name in Darwin)"
+    },
+    {
+      "canonical": "SwitchDisconnectorClosed",
+      "aliases": [
+        "SwitchDisconnectorClosedMemory"
+      ],
+      "family": "switching",
+      "reason": "v5d: Memory variant is same state"
+    },
+    {
+      "canonical": "TrackerSetpointAngle",
+      "aliases": [
+        "SunPositionAngle"
+      ],
+      "family": "angle",
+      "reason": "v5d: SunPositionAngle is tracker setpoint expressed differently"
+    },
+    {
+      "canonical": "LastUpdateTime",
+      "aliases": [
+        "LastAcquisitionDate"
+      ],
+      "family": "other",
+      "reason": "v5d: LastAcquisitionDate -> LastUpdateTime (same concept)"
+    },
+    {
+      "canonical": "DcCurrent",
+      "aliases": [
+        "DcStringCurrent"
+      ],
+      "family": "current",
+      "reason": "v5d: DcStringCurrent -> DcCurrent (string-level DC current)"
+    },
+    {
+      "canonical": "StopStatus",
+      "aliases": [
+        "StatusStopStatus"
+      ],
+      "family": "status",
+      "reason": "v5d: StatusStopStatus -> StopStatus (redundant Status prefix)"
+    },
+    {
+      "canonical": "CosPhi",
+      "aliases": [
+        "PowerFactor"
+      ],
+      "family": "other",
+      "reason": "v5d: PowerFactor -> CosPhi (same electrical measurement)"
+    }
+  ],
+  "lookup": {
+    "CommissioningCummulatedActiveEnergy": "CommissioningCumulatedActiveEnergy",
+    "EarthingSwitchOpen": "EarthingSwitchOpened",
+    "ImsGearBearingRotorSideTemperature": "ImsGearBearingRotSideTemperature",
+    "OperatingState": "OperationState",
+    "InverterWarning": "InverterWarn",
+    "InverterInvStatus": "InverterStatus",
+    "InverterInvMode": "InverterMode",
+    "GasPressureTemperatureRelayGasStop": "TransformerGasPressureTemperatureAlarm",
+    "MvVacVoltageAbsence": "VoltagePresence",
+    "MvVacVoltagePresence": "VoltagePresence",
+    "230VacVoltageAbsence": "Ups230VacVoltagePresence",
+    "Ups230VacVoltageAbsence": "Ups230VacVoltagePresence",
+    "48VdcVoltageAbsence": "Ups48VdcVoltagePresence",
+    "Ups48VdcVoltageAbsence": "Ups48VdcVoltagePresence",
+    "InsulationMonitoringDeviceWarning": "InsulationFault",
+    "LocalControlActivated": "LocalControlMode",
+    "MvWindingTemperatureAlarm": "TransformerOverTemperatureAlarm",
+    "ActivePowerLimitationSetpointRemoteCentreCmd": "ActivePowerLimitationSetpointRemoteCentre",
+    "CommunicationStatus": "KOC",
+    "SwitchDisconnectorClosedMemory": "SwitchDisconnectorClosed",
+    "SunPositionAngle": "TrackerSetpointAngle",
+    "LastAcquisitionDate": "LastUpdateTime",
+    "DcStringCurrent": "DcCurrent",
+    "ModuleWorkState": "OperationState",
+    "StatusStopStatus": "StopStatus",
+    "PowerFactor": "CosPhi"
+  }
+}

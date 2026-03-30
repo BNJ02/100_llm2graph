@@ -1,0 +1,6 @@
+{
+  "version": "v4_json",
+  "base": "v3",
+  "format": "JSON structured (cypher + answer + entities)",
+  "system_prompt": "v4 with JSON output instructions"
+}

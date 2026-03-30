@@ -1,0 +1,21 @@
+services:
+  vllm:
+    image: vllm/vllm-openai:latest
+    container_name: vllm-darwin
+    runtime: nvidia
+    shm_size: "4g"
+    ports:
+      - "8100:8000"
+    volumes:
+      - /srv/engie_ext/100_llm2graph/90_models:/models:ro
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=1
+    command: >
+      --model /models/qwen25-0.5b-instruct
+      --dtype auto
+      --gpu-memory-utilization 0.80
+      --max-model-len 2048
+      --max-num-seqs 32
+      --port 8000
+      --trust-remote-code
+    restart: unless-stopped

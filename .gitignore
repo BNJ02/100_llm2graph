@@ -1,0 +1,38 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Models (too large for git)
+90_models/
+
+# Gradio cache
+.gradio/
+
+# Large binary files
+*.safetensors
+*.bin
+*.gguf
+*.onnx
+*.pt
+*.h5
+
+# Archives
+*.zip
+*.tar
+*.tar.gz
+
+# Certificates
+*.pem
+
+# Logs
+*.log
+
+# Data artifacts
+*.parquet
