@@ -146,6 +146,143 @@ def run_agent(user_message: str, on_status=None) -> str:
             pass
 
 
+def run_agent_with_trace(user_message: str, on_status=None) -> tuple[str, list[dict]]:
+    """Lance claude -p avec --verbose --output-format json.
+
+    Retourne (reponse_text, trace) où trace est une liste de dicts :
+      [{"type": "tool_call", "name": ..., "input": ...},
+       {"type": "tool_result", "summary": ...},
+       {"type": "thinking", "text": ...}, ...]
+    """
+
+    def status(msg):
+        logger.info(msg)
+        if on_status:
+            on_status(msg)
+
+    system_prompt = load_system_prompt()
+    status("Lancement de l'agent Claude...")
+
+    mcp_config = _build_mcp_config()
+    config_fd, config_path = tempfile.mkstemp(suffix=".json", prefix="mcp_planning_")
+    try:
+        with os.fdopen(config_fd, "w") as f:
+            json.dump(mcp_config, f)
+
+        cmd = [
+            "claude", "-p",
+            "--model", CLAUDE_MODEL,
+            "--system-prompt", system_prompt,
+            "--mcp-config", config_path,
+            "--allowedTools", ALLOWED_TOOLS,
+            "--max-turns", "15",
+            "--output-format", "json",
+            "--verbose",
+        ]
+
+        status("Agent en cours d'exécution...")
+
+        result = subprocess.run(
+            cmd,
+            input=user_message,
+            capture_output=True,
+            text=True,
+            timeout=CLAUDE_TIMEOUT,
+        )
+
+        if result.returncode != 0:
+            err = result.stderr.strip()
+            return json.dumps({"error": f"claude -p erreur (code {result.returncode}): {err}"}), []
+
+        # Parse les événements JSON verbose
+        events = json.loads(result.stdout)
+        trace = []
+        final_text = ""
+
+        for evt in events:
+            evt_type = evt.get("type", "")
+
+            if evt_type == "assistant":
+                msg = evt.get("message", {})
+                for block in msg.get("content", []):
+                    if not isinstance(block, dict):
+                        continue
+                    if block.get("type") == "tool_use":
+                        trace.append({
+                            "type": "tool_call",
+                            "name": block.get("name", "?"),
+                            "input": block.get("input", {}),
+                        })
+                    elif block.get("type") == "text":
+                        text = block.get("text", "").strip()
+                        if text:
+                            trace.append({"type": "thinking", "text": text})
+
+            elif evt_type == "user":
+                msg = evt.get("message", {})
+                for block in msg.get("content", []):
+                    if not isinstance(block, dict):
+                        continue
+                    if block.get("type") == "tool_result":
+                        content = block.get("content", "")
+                        summary = _summarize_tool_result(content)
+                        trace.append({"type": "tool_result", "summary": summary})
+
+            elif evt_type == "result":
+                final_text = evt.get("result", "")
+                trace.append({
+                    "type": "result",
+                    "num_turns": evt.get("num_turns", 0),
+                    "duration_ms": evt.get("duration_ms", 0),
+                    "cost_usd": evt.get("total_cost_usd", 0),
+                })
+
+        status("Réponse reçue.")
+        return final_text, trace
+
+    except subprocess.TimeoutExpired:
+        return json.dumps({"error": f"Timeout ({CLAUDE_TIMEOUT}s)"}), []
+    except FileNotFoundError:
+        return json.dumps({"error": "claude CLI non trouvé"}), []
+    except Exception as e:
+        return json.dumps({"error": str(e)}), []
+    finally:
+        try:
+            os.unlink(config_path)
+        except OSError:
+            pass
+
+
+def _summarize_tool_result(content) -> str:
+    """Résumé court d'un résultat de tool pour la trace."""
+    if not isinstance(content, str) or not content:
+        return "(vide)"
+    try:
+        p = json.loads(content)
+        if "queries" in p:
+            parts = []
+            for q in p["queries"]:
+                cypher = q.get("cypher", "")[:80]
+                nr = len(q.get("results", []))
+                err = q.get("error", "")
+                if err:
+                    parts.append(f"Cypher: {cypher} → ERREUR: {err[:60]}")
+                else:
+                    parts.append(f"Cypher: {cypher} → {nr} résultats")
+            return " | ".join(parts) if parts else p.get("answer", "")[:100]
+        if "commune" in p:
+            return f"Localisation: {p['commune']}, {p.get('departement', '')}"
+        if "matrix" in p:
+            return f"Matrice distances: {len(p['matrix'])} paires"
+        if "legs" in p:
+            return f"Itinéraire: {len(p['legs'])} étapes, {p.get('total_distance_km', '?')} km"
+        if "error" in p:
+            return f"Erreur: {p['error']}"
+        return content[:100]
+    except (json.JSONDecodeError, KeyError):
+        return content[:100]
+
+
 def cleanup():
     """Noop — les ressources sont gérées par le serveur MCP."""
     pass

@@ -585,7 +585,7 @@ EXAMPLES = [
 
 
 # --- Planning tab import ---
-from gradio_planning import create_planning_tab, run_planning_sync, EXAMPLES as PLANNING_EXAMPLES
+from gradio_planning import run_planning_sync, get_history_html, EXAMPLES as PLANNING_EXAMPLES
 
 # --- Interface ---
 with gr.Blocks(title="Darwin Explorer") as app:
@@ -640,10 +640,10 @@ with gr.Blocks(title="Darwin Explorer") as app:
         with gr.Tab("Planification Tournee"):
             gr.HTML("""
             <div style="padding:20px 0 10px;">
-              <h2 style="margin:0;font-size:22px;font-weight:500;color:var(--color-text-primary);">
+              <h2 style="margin:0;font-size:22px;font-weight:500;color:#1a1a1a;">
                 Planification de tournee terrain
               </h2>
-              <p style="margin:6px 0 0;font-size:14px;color:var(--color-text-secondary);">
+              <p style="margin:6px 0 0;font-size:14px;color:#666;">
                 Agent Claude Opus 4.6 + taxonomie Darwin SCADA + Google Maps
               </p>
             </div>
@@ -667,7 +667,7 @@ with gr.Blocks(title="Darwin Explorer") as app:
 
                 with gr.Column(scale=2):
                     planning_output = gr.HTML(
-                        value='<div style="padding:40px;text-align:center;color:var(--color-text-secondary);'
+                        value='<div style="padding:40px;text-align:center;color:#666;'
                               'font-size:14px;">Le plan de journee apparaitra ici.</div>'
                     )
 
@@ -685,17 +685,46 @@ with gr.Blocks(title="Darwin Explorer") as app:
                 ],
             )
 
-            planning_btn.click(
-                fn=run_planning_sync,
-                inputs=[planning_input],
-                outputs=[planning_output],
-                show_progress="full",
+            with gr.Accordion("Trace de reflexion de l'agent", open=False):
+                planning_trace = gr.HTML(
+                    value='<div style="padding:16px;color:#666;font-size:14px;">'
+                          'La trace apparaitra ici apres une requete.</div>'
+                )
+
+        with gr.Tab("Historique Planification"):
+            gr.HTML("""
+            <div style="padding:20px 0 10px;">
+              <h2 style="margin:0;font-size:22px;font-weight:500;color:#1a1a1a;">
+                Historique des planifications
+              </h2>
+              <p style="margin:6px 0 0;font-size:14px;color:#666;">
+                Prompts, traces MCP et resultats des requetes precedentes
+              </p>
+            </div>
+            """)
+            history_refresh_btn = gr.Button("Rafraichir", variant="secondary", size="sm")
+            history_output = gr.HTML(
+                value='<div style="padding:40px;text-align:center;color:#666;'
+                      'font-size:14px;">Aucune requete pour le moment.</div>'
             )
-            planning_input.submit(
-                fn=run_planning_sync,
-                inputs=[planning_input],
-                outputs=[planning_output],
-                show_progress="full",
+            history_refresh_btn.click(
+                fn=get_history_html,
+                inputs=[],
+                outputs=[history_output],
             )
+
+    # Events (apres creation de tous les composants)
+    planning_btn.click(
+        fn=run_planning_sync,
+        inputs=[planning_input],
+        outputs=[planning_output, planning_trace, history_output],
+        show_progress="full",
+    )
+    planning_input.submit(
+        fn=run_planning_sync,
+        inputs=[planning_input],
+        outputs=[planning_output, planning_trace, history_output],
+        show_progress="full",
+    )
 
 app.launch(server_name="0.0.0.0", server_port=int(os.getenv("GRADIO_SERVER_PORT", "7860")))
