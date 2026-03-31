@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-Strategy E — Qwen3-4B LoRA Fine-Tuning on v4 JSON dataset
-==========================================================
-Method  : LoRA r=16, alpha=32 (changed from full FT due to OOM on RTX 3090)
-Model   : Qwen/Qwen3-4B
+Strategy G v7 — Qwen3-4B-Instruct-2507 LoRA Fine-Tuning on v7 Tool-Calling dataset
+=====================================================================================
+Method  : LoRA r=16, alpha=32
+Model   : Qwen/Qwen3-4B-Instruct-2507 (non-thinking instruct model)
 GPU     : GPU 0 (RTX 3090 24GB)
-Dataset : v4 JSON (1202 train / 116 test) — JSON structured output
-Format  : {"cypher": [...], "answer": "...", "entities": [...]}
-Est.    : ~25 min for 3 epochs
+Dataset : v7 tool-calling (multi-turn: question -> tool_call -> tool_response -> answer)
+Format  : Qwen3 native tool calling (<tool_call>/<tool_response> tags)
+Est.    : ~50 min for 3 epochs (longer sequences)
 """
 
 import os
@@ -19,11 +19,13 @@ from peft import LoraConfig, get_peft_model, TaskType
 from trl import SFTTrainer, SFTConfig
 
 # ── Config ─────────────────────────────────────────────────────────────────────
-MODEL_NAME = "Qwen/Qwen3-4B"
+MODEL_NAME = "Qwen/Qwen3-4B-Instruct-2507"
 DATASET_DIR = "/srv/engie_ext/100_llm2graph/00_data"
-OUTPUT_DIR = "/srv/engie_ext/92-models-gp/darwin_text2cypher_E_qwen3_4b_lora_v4"
-RUN_NAME = "strategy_E_qwen3_4b_lora_r16_v4_json"
-STRATEGY = "E_v4"
+OUTPUT_DIR = (
+    "/srv/engie_ext/92-models-gp/darwin_text2cypher_G_qwen3_4b_instruct_lora_v7"
+)
+RUN_NAME = "strategy_G_qwen3_4b_instruct_2507_lora_r16_v7_toolcall"
+STRATEGY = "G_v7"
 GPU_ID = 0
 
 LORA_R = 16
@@ -42,6 +44,7 @@ LORA_TARGET = [
 os.environ["CUDA_VISIBLE_DEVICES"] = str(GPU_ID)
 os.environ["TOKENIZERS_PARALLELISM"] = "false"
 os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
+os.environ["HF_HOME"] = "/srv/engie_ext/92-models-gp/hf_cache"
 
 # ── MLflow ─────────────────────────────────────────────────────────────────────
 MLFLOW_URI = os.environ.get("MLFLOW_TRACKING_URI", "sqlite:////home/dataia25/mlflow.db")
@@ -49,18 +52,19 @@ mlflow.set_tracking_uri(MLFLOW_URI)
 mlflow.set_experiment("darwin-text-to-cypher-sft")
 
 # ── Load dataset ───────────────────────────────────────────────────────────────
-print(f"[E v4] Loading JSON structured dataset from {DATASET_DIR}...")
+print(f"[G v7] Loading v7 tool-calling dataset from {DATASET_DIR}...")
 dataset = load_dataset(
     "json",
     data_files={
-        "train": f"{DATASET_DIR}/sft_train_v4_json.jsonl",
-        "test": f"{DATASET_DIR}/sft_test_v4_json.jsonl",
+        "train": f"{DATASET_DIR}/sft_train_v7_toolcall.jsonl",
+        "test": f"{DATASET_DIR}/sft_test_v7_toolcall.jsonl",
     },
 )
 print(f"    Train: {len(dataset['train'])}  |  Test: {len(dataset['test'])}")
 
 # ── Load model & tokenizer ─────────────────────────────────────────────────────
-print(f"[E v4] Loading {MODEL_NAME}...")
+print(f"[G v7] Loading {MODEL_NAME}...")
+print("    (This may download ~7.6 GB on first run)")
 tokenizer = AutoTokenizer.from_pretrained(
     MODEL_NAME,
     trust_remote_code=True,
@@ -92,7 +96,8 @@ model.print_trainable_parameters()
 trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
 total = sum(p.numel() for p in model.parameters())
 print(
-    f"    Trainable: {trainable / 1e6:.1f}M / {total / 1e6:.0f}M ({100 * trainable / total:.2f}%)"
+    f"    Trainable: {trainable / 1e6:.1f}M / {total / 1e6:.0f}M"
+    f" ({100 * trainable / total:.2f}%)"
 )
 
 # ── Training arguments ─────────────────────────────────────────────────────────
@@ -101,8 +106,8 @@ training_args = SFTConfig(
     run_name=RUN_NAME,
     # Training
     num_train_epochs=3,
-    per_device_train_batch_size=2,
-    gradient_accumulation_steps=4,
+    per_device_train_batch_size=1,  # Reduced: longer sequences
+    gradient_accumulation_steps=8,  # Effective batch = 8
     gradient_checkpointing=True,
     # Optimizer
     learning_rate=2e-4,
@@ -120,7 +125,7 @@ training_args = SFTConfig(
     load_best_model_at_end=True,
     metric_for_best_model="eval_loss",
     # SFT
-    max_length=768,
+    max_length=1536,  # v7 multi-turn: median=1074, P95=1401
     # Reporting
     report_to="mlflow",
 )
@@ -135,7 +140,11 @@ trainer = SFTTrainer(
 )
 
 # ── Train ──────────────────────────────────────────────────────────────────────
-print(f"\n[E v4] Starting LoRA fine-tuning of {MODEL_NAME} on v4 JSON dataset...")
+print(f"\n[G v7] Starting LoRA fine-tuning of {MODEL_NAME} on v7 tool-calling dataset...")
+print(
+    "    Model: Qwen3-4B-Instruct-2507 (non-thinking, improved instruction following)"
+)
+print("    Dataset: v7 tool-calling (multi-turn with real Neo4j results)")
 with mlflow.start_run(run_name=RUN_NAME) as run:
     mlflow.log_params(
         {
@@ -147,12 +156,13 @@ with mlflow.start_run(run_name=RUN_NAME) as run:
             "lora_dropout": LORA_DROPOUT,
             "lora_targets": ",".join(LORA_TARGET),
             "epochs": 3,
-            "batch_size": 2,
-            "grad_accum": 4,
+            "batch_size": 1,
+            "grad_accum": 8,
             "lr": 2e-4,
-            "max_length": 768,
-            "dataset_version": "v4_json",
-            "output_format": "JSON structured (cypher+answer+entities)",
+            "max_length": 1536,
+            "dataset_version": "v7_toolcall_multiturn_real_neo4j",
+            "base_model_variant": "Instruct-2507 (non-thinking)",
+            "output_format": "tool_call + natural language answer",
             "train_size": len(dataset["train"]),
             "test_size": len(dataset["test"]),
             "gpu": f"RTX_3090_GPU{GPU_ID}",
@@ -169,11 +179,10 @@ with mlflow.start_run(run_name=RUN_NAME) as run:
             "train_samples_per_sec": train_result.metrics["train_samples_per_second"],
         }
     )
-    print(f"\n[E v4] Run ID: {run.info.run_id}")
+    print(f"\n[G v7] Run ID: {run.info.run_id}")
 
 # ── Save LoRA adapter ──────────────────────────────────────────────────────────
-print(f"[E v4] Saving LoRA adapter to {OUTPUT_DIR}...")
+print(f"[G v7] Saving LoRA adapter to {OUTPUT_DIR}...")
 model.save_pretrained(OUTPUT_DIR)
 tokenizer.save_pretrained(OUTPUT_DIR)
-print(f"[E v4] Done! LoRA adapter saved to {OUTPUT_DIR}")
-print(f"    Next: run merge_lora_E_v4.py to create merged model for vLLM")
+print(f"[G v7] Done! LoRA adapter saved to {OUTPUT_DIR}")

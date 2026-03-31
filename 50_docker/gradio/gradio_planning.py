@@ -324,65 +324,59 @@ EXAMPLES = [
 ]
 
 
-def create_planning_tab() -> gr.Blocks:
-    """Cree l'onglet Gradio pour la planification de tournee."""
+def create_planning_tab():
+    """Construit les composants de l'onglet planification (pas de gr.Blocks imbriqué)."""
 
-    with gr.Blocks(
-        title="Planification Tournee Terrain",
-        theme=gr.themes.Soft(primary_hue="blue", secondary_hue="orange")
-    ) as planning_tab:
+    gr.HTML("""
+    <div style="padding:20px 0 10px;">
+      <h2 style="margin:0;font-size:22px;font-weight:500;color:var(--color-text-primary);">
+        Planification de tournee terrain
+      </h2>
+      <p style="margin:6px 0 0;font-size:14px;color:var(--color-text-secondary);">
+        Agent Claude Opus 4.6 + taxonomie Darwin SCADA + Google Maps
+      </p>
+    </div>
+    """)
 
-        gr.HTML("""
-        <div style="padding:20px 0 10px;">
-          <h2 style="margin:0;font-size:22px;font-weight:500;color:var(--color-text-primary);">
-            Planification de tournee terrain
-          </h2>
-          <p style="margin:6px 0 0;font-size:14px;color:var(--color-text-secondary);">
-            Agent Claude Opus 4.6 + taxonomie Darwin SCADA + Google Maps
-          </p>
-        </div>
-        """)
+    with gr.Row():
+        with gr.Column(scale=1):
+            input_text = gr.Textbox(
+                label="Description des interventions",
+                placeholder=(
+                    "Exemple :\n"
+                    "Aujourd'hui je dois intervenir sur :\n"
+                    "- WIF_CAPLA (Capla, Aude) : pas de production\n"
+                    "- SOF_PEINT (Peintres, Drome) : alarme onduleur\n"
+                    "Mon point de depart : Toulouse"
+                ),
+                lines=8,
+                max_lines=15
+            )
+            submit_btn = gr.Button("Planifier la tournee", variant="primary", size="lg")
 
-        with gr.Row():
-            with gr.Column(scale=1):
-                input_text = gr.Textbox(
-                    label="Description des interventions",
-                    placeholder=(
-                        "Exemple :\n"
-                        "Aujourd'hui je dois intervenir sur :\n"
-                        "- WIF_CAPLA (Capla, Aude) : pas de production\n"
-                        "- SOF_PEINT (Peintres, Drome) : alarme onduleur\n"
-                        "Mon point de depart : Toulouse"
-                    ),
-                    lines=8,
-                    max_lines=15
-                )
-                submit_btn = gr.Button("Planifier la tournee", variant="primary", size="lg")
+            gr.Examples(examples=EXAMPLES, inputs=input_text, label="Exemples de scenarios")
 
-                gr.Examples(examples=EXAMPLES, inputs=input_text, label="Exemples")
+        with gr.Column(scale=2):
+            output_html = gr.HTML(
+                value='<div style="padding:40px;text-align:center;color:var(--color-text-secondary);font-size:14px;">'
+                      'Le plan de journee apparaitra ici.</div>'
+            )
 
-            with gr.Column(scale=2):
-                output_html = gr.HTML(
-                    value='<div style="padding:40px;text-align:center;color:var(--color-text-secondary);font-size:14px;">'
-                          'Le plan de journee apparaitra ici.</div>'
-                )
-
-        submit_btn.click(
-            fn=run_planning_sync,
-            inputs=[input_text],
-            outputs=[output_html],
-            show_progress="full"
-        )
-        input_text.submit(
-            fn=run_planning_sync,
-            inputs=[input_text],
-            outputs=[output_html],
-            show_progress="full"
-        )
-
-    return planning_tab
+    submit_btn.click(
+        fn=run_planning_sync,
+        inputs=[input_text],
+        outputs=[output_html],
+        show_progress="full"
+    )
+    input_text.submit(
+        fn=run_planning_sync,
+        inputs=[input_text],
+        outputs=[output_html],
+        show_progress="full"
+    )
 
 
 if __name__ == "__main__":
-    tab = create_planning_tab()
-    tab.launch(server_name="0.0.0.0", server_port=7861, share=False)
+    with gr.Blocks() as demo:
+        create_planning_tab()
+    demo.launch(server_name="0.0.0.0", server_port=7861, share=False)

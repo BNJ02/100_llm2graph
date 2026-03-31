@@ -42,7 +42,7 @@ NEO4J_URI = os.environ.get("NEO4J_URI", "bolt://192.168.80.211:7687")
 NEO4J_USER = os.environ.get("NEO4J_USER", "neo4j")
 NEO4J_PASSWORD = os.environ.get("NEO4J_PASSWORD", "darwin2026")
 
-VLLM_BASE_URL = os.environ.get("VLLM_BASE_URL", "http://192.168.80.211:8100/v1")
+VLLM_BASE_URL = os.environ.get("VLLM_BASE_URL", "http://192.168.80.211:8200/v1")
 VLLM_MODEL = os.environ.get("VLLM_MODEL", "/models/darwin_text2cypher_D_qwen3_8b_merged_v5")
 
 GOOGLE_MAPS_API_KEY = os.environ.get("GOOGLE_MAPS_API_KEY", "")

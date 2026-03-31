@@ -581,12 +581,11 @@ EXAMPLES = [
     "Quelles mesures de vibration sur la turbine ?",
     "Quelles fermes solaires ont le plus de tags ?",
     "Quels capteurs de courant sur le transformateur ?",
-    "Y a-t-il des equivalences entre capteurs de temperature ?",
 ]
 
 
 # --- Planning tab import ---
-from gradio_planning import create_planning_tab
+from gradio_planning import create_planning_tab, run_planning_sync, EXAMPLES as PLANNING_EXAMPLES
 
 # --- Interface ---
 with gr.Blocks(title="Darwin Explorer") as app:
@@ -639,6 +638,64 @@ with gr.Blocks(title="Darwin Explorer") as app:
             )
 
         with gr.Tab("Planification Tournee"):
-            create_planning_tab()
+            gr.HTML("""
+            <div style="padding:20px 0 10px;">
+              <h2 style="margin:0;font-size:22px;font-weight:500;color:var(--color-text-primary);">
+                Planification de tournee terrain
+              </h2>
+              <p style="margin:6px 0 0;font-size:14px;color:var(--color-text-secondary);">
+                Agent Claude Opus 4.6 + taxonomie Darwin SCADA + Google Maps
+              </p>
+            </div>
+            """)
+
+            with gr.Row():
+                with gr.Column(scale=1):
+                    planning_input = gr.Textbox(
+                        label="Description des interventions",
+                        placeholder=(
+                            "Exemple :\n"
+                            "Aujourd'hui je dois intervenir sur :\n"
+                            "- WIF_CAPLA (Capla, Aude) : pas de production\n"
+                            "- SOF_PEINT (Peintres, Drome) : alarme onduleur\n"
+                            "Mon point de depart : Toulouse"
+                        ),
+                        lines=8,
+                        max_lines=15,
+                    )
+                    planning_btn = gr.Button("Planifier la tournee", variant="primary", size="lg")
+
+                with gr.Column(scale=2):
+                    planning_output = gr.HTML(
+                        value='<div style="padding:40px;text-align:center;color:var(--color-text-secondary);'
+                              'font-size:14px;">Le plan de journee apparaitra ici.</div>'
+                    )
+
+            gr.Examples(
+                examples=PLANNING_EXAMPLES,
+                inputs=planning_input,
+                label="Scenarios de test (cliquez pour remplir)",
+                example_labels=[
+                    "3 fermes mixtes — Toulouse",
+                    "2 fermes priorite — Montpellier",
+                    "Urgence arret total — Carcassonne",
+                    "Solaire rendement — Valence",
+                    "Eolien vibrations — Lyon",
+                    "Tournee longue — Bordeaux",
+                ],
+            )
+
+            planning_btn.click(
+                fn=run_planning_sync,
+                inputs=[planning_input],
+                outputs=[planning_output],
+                show_progress="full",
+            )
+            planning_input.submit(
+                fn=run_planning_sync,
+                inputs=[planning_input],
+                outputs=[planning_output],
+                show_progress="full",
+            )
 
 app.launch(server_name="0.0.0.0", server_port=int(os.getenv("GRADIO_SERVER_PORT", "7860")))

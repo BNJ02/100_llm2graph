@@ -226,6 +226,107 @@ MATCH (e:EntityType) WHERE e.name STARTS WITH "WIND"
 RETURN e.name;
 ```
 
+### 10.bis Partir d'une DarwinClass et tout remonter
+```cypher
+-- Version parametree : remonter le contexte complet d'une DarwinClass
+MATCH (d:DarwinClass {name: $darwin_class_name})
+
+CALL {
+  WITH d
+  OPTIONAL MATCH (e:EntityType)-[:HAS_CLASS]->(d)
+  WHERE e IS NOT NULL
+  RETURN collect(DISTINCT e.name) AS entity_types
+}
+
+CALL {
+  WITH d
+  OPTIONAL MATCH (d)-[:IS_TYPE]->(s:SignalType)
+  WHERE s IS NOT NULL
+  RETURN collect(DISTINCT s.name) AS signal_types
+}
+
+CALL {
+  WITH d
+  OPTIONAL MATCH (f:Farm)-[r:HAS_TAG]->(d)
+  WHERE f IS NOT NULL
+  RETURN collect(DISTINCT {
+    farm: f.name,
+    technology: f.technology,
+    n_tags: r.n_tags
+  }) AS farms
+}
+
+CALL {
+  WITH d
+  OPTIONAL MATCH (d)-[r:EQUIVALENT]-(d2:DarwinClass)
+  WHERE d2 IS NOT NULL
+  RETURN collect(DISTINCT {
+    darwin_class: d2.name,
+    reason: r.reason
+  }) AS equivalents
+}
+
+RETURN d.name AS darwin_class,
+       d.family AS family,
+       d.signal_type AS signal_type_property,
+       signal_types,
+       entity_types,
+       farms,
+       equivalents;
+
+-- Exemple direct
+MATCH (d:DarwinClass {name: "ActivePower"})
+
+CALL {
+  WITH d
+  OPTIONAL MATCH (e:EntityType)-[:HAS_CLASS]->(d)
+  WHERE e IS NOT NULL
+  RETURN collect(DISTINCT e.name) AS entity_types
+}
+
+CALL {
+  WITH d
+  OPTIONAL MATCH (d)-[:IS_TYPE]->(s:SignalType)
+  WHERE s IS NOT NULL
+  RETURN collect(DISTINCT s.name) AS signal_types
+}
+
+CALL {
+  WITH d
+  OPTIONAL MATCH (f:Farm)-[r:HAS_TAG]->(d)
+  WHERE f IS NOT NULL
+  RETURN collect(DISTINCT {
+    farm: f.name,
+    technology: f.technology,
+    n_tags: r.n_tags
+  })[0..20] AS farms_sample
+}
+
+RETURN d.name AS darwin_class,
+       d.family AS family,
+       d.signal_type AS signal_type_property,
+       signal_types,
+       entity_types,
+       farms_sample;
+```
+
+Si tu veux une vue tabulaire plutot qu'un gros objet JSON-like :
+
+```cypher
+MATCH (d:DarwinClass {name: $darwin_class_name})
+OPTIONAL MATCH (e:EntityType)-[:HAS_CLASS]->(d)
+OPTIONAL MATCH (d)-[:IS_TYPE]->(s:SignalType)
+OPTIONAL MATCH (f:Farm)-[r:HAS_TAG]->(d)
+RETURN d.name AS darwin_class,
+       e.name AS entity_type,
+       s.name AS signal_type,
+       d.family AS family,
+       f.name AS farm,
+       f.technology AS farm_technology,
+       r.n_tags AS n_tags
+ORDER BY entity_type, farm;
+```
+
 ---
 
 ## Requetes sur les fermes
