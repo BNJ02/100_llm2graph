@@ -8,14 +8,17 @@ services:
       - "8100:8000"
     volumes:
       - /srv/engie_ext/100_llm2graph/90_models:/models:ro
+      - /srv/engie_ext/92-models-gp/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507:/hf_model_root:ro
     environment:
       - NVIDIA_VISIBLE_DEVICES=1
     command: >
-      --model /models/darwin_text2cypher_D_qwen3_8b_merged_v5
+      --model /hf_model_root/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554
       --dtype auto
       --gpu-memory-utilization 0.90
-      --max-model-len 2048
+      --max-model-len 4096
       --max-num-seqs 32
       --port 8000
       --trust-remote-code
+      --enable-auto-tool-choice
+      --tool-call-parser hermes
     restart: unless-stopped

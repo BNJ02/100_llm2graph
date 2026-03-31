@@ -11,7 +11,7 @@ from openai import OpenAI
 NEO4J_URI = os.getenv("NEO4J_URI", "bolt://192.168.80.211:7687")
 NEO4J_USER = os.getenv("NEO4J_USER", "neo4j")
 NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD", "darwin2026")
-VLLM_URL = os.getenv("VLLM_URL", "http://192.168.80.211:8100/v1")
+VLLM_URL = os.getenv("VLLM_URL", "http://192.168.80.211:8200/v1")
 VLLM_MODEL = os.getenv("VLLM_MODEL", "/models/darwin_text2cypher_D_qwen3_8b_merged_v5")
 
 driver = GraphDatabase.driver(NEO4J_URI, auth=(NEO4J_USER, NEO4J_PASSWORD))
@@ -137,6 +137,48 @@ def parse_llm_json(raw):
             pass
 
     return None
+
+
+def reformuler_resultats(question, records, cypher_used):
+    """2eme appel LLM : reformule les resultats Neo4j en reponse naturelle."""
+    import httpx
+
+    if not records:
+        return "Aucun resultat trouve pour cette question."
+
+    # Formater les resultats pour le LLM (max 30 lignes pour pas exploser le contexte)
+    sample = records[:30]
+    results_text = json.dumps(sample, ensure_ascii=False, indent=2, default=str)
+    if len(records) > 30:
+        results_text += f"\n... ({len(records)} resultats au total)"
+
+    prompt = (
+        f"Tu es un assistant technique pour des techniciens terrain en energies renouvelables.\n\n"
+        f"Le technicien a pose cette question :\n\"{question}\"\n\n"
+        f"La requete Cypher executee :\n{cypher_used}\n\n"
+        f"Resultats bruts de la base Neo4j :\n{results_text}\n\n"
+        f"Donne une reponse claire, concise et utile en francais. "
+        f"Resume les resultats de facon pratique pour un technicien terrain. "
+        f"Mentionne les chiffres cles et les noms importants. "
+        f"Ne dis pas 'Executez la requete Cypher'."
+    )
+
+    try:
+        response = llm.chat.completions.create(
+            model=VLLM_MODEL,
+            messages=[{"role": "user", "content": prompt}],
+            temperature=0.3,
+            max_tokens=512,
+            extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+        )
+        raw = response.choices[0].message.content.strip()
+        # Nettoyer les thinking tokens si presents
+        think_match = re.search(r"</think>\s*(.*)", raw, re.DOTALL)
+        if think_match:
+            raw = think_match.group(1).strip()
+        return raw if raw else None
+    except Exception:
+        return None
 
 
 def request_llm(question):
@@ -487,11 +529,14 @@ def traiter_question(question):
         if records:
             all_records.extend(records)
 
-    # 4. Reponse en langage naturel (depuis le JSON du LLM)
+    # 4. Reponse en langage naturel (2eme appel LLM avec les resultats)
+    cypher_display = "\n\n".join(cypher_list) if cypher_list else first_cypher
     if all_records:
-        natural = answer if answer else f"**{len(all_records)} resultats trouves.**"
+        natural = reformuler_resultats(question, all_records, cypher_display)
+        if not natural:
+            natural = f"**{len(all_records)} resultats trouves.**"
     else:
-        natural = answer if answer else "Aucun resultat. Essayez de reformuler."
+        natural = "Aucun resultat. Essayez de reformuler."
 
     # 5. SVG — utiliser les entites du JSON, sinon fallback
     svg = ""
@@ -530,8 +575,18 @@ EXAMPLES = [
     "Quels capteurs de temperature sur le generateur ?",
     "L'eolienne de la ferme WIF_CAPLA ne produit pas, quels capteurs verifier ?",
     "Quelles mesures sur la ferme SOF_PEINT ?",
+    "Combien de fermes eoliennes existent ?",
+    "Quelles alarmes sont disponibles sur l'onduleur ?",
+    "Quels types d'equipements existent dans la taxonomie ?",
+    "Quelles mesures de vibration sur la turbine ?",
+    "Quelles fermes solaires ont le plus de tags ?",
+    "Quels capteurs de courant sur le transformateur ?",
+    "Y a-t-il des equivalences entre capteurs de temperature ?",
 ]
 
+
+# --- Planning tab import ---
+from gradio_planning import create_planning_tab
 
 # --- Interface ---
 with gr.Blocks(title="Darwin Explorer") as app:
@@ -541,44 +596,49 @@ with gr.Blocks(title="Darwin Explorer") as app:
     Interrogez la taxonomie SCADA Darwin en langage naturel.
     """)
 
-    with gr.Row():
-        question = gr.Textbox(
-            placeholder="Ex: Quels capteurs de temperature sur le generateur ?",
-            label="Question",
-            scale=4,
-        )
-        bouton = gr.Button("Rechercher", variant="primary", scale=1)
+    with gr.Tabs():
+        with gr.Tab("Text-to-Cypher"):
+            with gr.Row():
+                question = gr.Textbox(
+                    placeholder="Ex: Quels capteurs de temperature sur le generateur ?",
+                    label="Question",
+                    scale=4,
+                )
+                bouton = gr.Button("Rechercher", variant="primary", scale=1)
 
-    gr.Examples(
-        examples=EXAMPLES,
-        inputs=question,
-        label="Essayez",
-    )
+            gr.Examples(
+                examples=EXAMPLES,
+                inputs=question,
+                label="Essayez",
+            )
 
-    # Reponse en langage naturel (zone principale)
-    gr.Markdown("### Reponse")
-    reponse_output = gr.Markdown()
+            # Reponse en langage naturel (zone principale)
+            gr.Markdown("### Reponse")
+            reponse_output = gr.Markdown()
 
-    # SVG diagramme equipement
-    svg_output = gr.HTML()
+            # SVG diagramme equipement
+            svg_output = gr.HTML()
 
-    # Details techniques (caches par defaut)
-    with gr.Accordion("Voir les details techniques", open=False):
-        with gr.Row():
-            with gr.Column():
-                gr.Markdown("#### Requete Cypher")
-                cypher_output = gr.Code(language="sql")
-            with gr.Column():
-                gr.Markdown("#### Donnees brutes")
-                table_output = gr.Markdown()
+            # Details techniques (caches par defaut)
+            with gr.Accordion("Voir les details techniques", open=False):
+                with gr.Row():
+                    with gr.Column():
+                        gr.Markdown("#### Requete Cypher")
+                        cypher_output = gr.Code(language="sql")
+                    with gr.Column():
+                        gr.Markdown("#### Donnees brutes")
+                        table_output = gr.Markdown()
 
-    bouton.click(
-        fn=traiter_question, inputs=question,
-        outputs=[reponse_output, svg_output, cypher_output, table_output],
-    )
-    question.submit(
-        fn=traiter_question, inputs=question,
-        outputs=[reponse_output, svg_output, cypher_output, table_output],
-    )
+            bouton.click(
+                fn=traiter_question, inputs=question,
+                outputs=[reponse_output, svg_output, cypher_output, table_output],
+            )
+            question.submit(
+                fn=traiter_question, inputs=question,
+                outputs=[reponse_output, svg_output, cypher_output, table_output],
+            )
 
-app.launch(server_name="0.0.0.0", server_port=7860)
+        with gr.Tab("Planification Tournee"):
+            create_planning_tab()
+
+app.launch(server_name="0.0.0.0", server_port=int(os.getenv("GRADIO_SERVER_PORT", "7860")))

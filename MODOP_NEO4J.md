@@ -56,6 +56,51 @@ docker exec -it neo4j-darwin cypher-shell -u neo4j -p darwin2026
 (:DarwinClass)-[:EQUIVALENT {reason}]->(:DarwinClass)   ~24 edges (synonymes)
 ```
 
+### Vue ASCII simple
+
+```text
+                         +----------------------+
+                         |  SignalType          |
+                         |  ex: temperature     |
+                         |      voltage         |
+                         +----------^-----------+
+                                    |
+                               [:IS_TYPE]
+                                    |
++----------------------+     +------+-------------------------------+     +----------------------+
+|  Farm                |     |  DarwinClass                         |     |  EntityType          |
+|  ex: WIF_CAPLA       |---->|  ex: ActivePower                     |<----|  ex: WIND_TURBINE   |
+|      SOF_PEINT       |     |      GearOilTemperature              |     |      GENERATOR      |
+|      GPH_BRCAB       |     |      BearingShellTemperature         |     |      INVERTER       |
++----------+-----------+     +------------------+-------------------+     +----------+-----------+
+           |                                     ^                                |
+           |                                     |                                |
+     [:HAS_TAG]                           [:EQUIVALENT]                     [:HAS_CLASS]
+           |                                     |                                |
+           v                                     |                                v
+   la ferme observe                    synonyme / typo                 l'equipement peut
+   cette mesure                        entre 2 classes                 porter cette mesure
+```
+
+Lecture rapide :
+- `Farm -> HAS_TAG -> DarwinClass` : cette ferme possede des tags/capteurs de cette mesure.
+- `EntityType -> HAS_CLASS -> DarwinClass` : ce type d'equipement est cense exposer cette mesure.
+- `DarwinClass -> IS_TYPE -> SignalType` : cette mesure appartient a une categorie physique.
+- `DarwinClass -> EQUIVALENT -> DarwinClass` : ces deux noms designent la meme idee metier.
+
+Exemple concret :
+
+```text
+(Farm:WIF_CAPLA) --------[:HAS_TAG]--------> (DarwinClass:ActivePower)
+(EntityType:INVERTER) ---[:HAS_CLASS]------> (DarwinClass:ActivePower)
+(DarwinClass:ActivePower)-[:IS_TYPE]-------> (SignalType:power_active)
+
+Interpretation :
+- la ferme WIF_CAPLA remonte la mesure ActivePower
+- un INVERTER fait partie des equipements qui peuvent porter cette mesure
+- ActivePower est une mesure de type power_active
+```
+
 En resume :
 - Une Farm (ferme/site de production) possede des DarwinClass via HAS_TAG
 - Un EntityType (type d'equipement) possede des DarwinClass (mesures SCADA)

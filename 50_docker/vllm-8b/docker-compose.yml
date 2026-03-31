@@ -1,0 +1,21 @@
+services:
+  vllm-8b:
+    image: vllm/vllm-openai:latest
+    container_name: vllm-darwin-8b
+    runtime: nvidia
+    shm_size: "4g"
+    ports:
+      - "8200:8000"
+    volumes:
+      - /srv/engie_ext/100_llm2graph/90_models:/models:ro
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=1
+    command: >
+      --model /models/darwin_text2cypher_D_qwen3_8b_merged_v5
+      --dtype auto
+      --gpu-memory-utilization 0.90
+      --max-model-len 2048
+      --max-num-seqs 32
+      --port 8000
+      --trust-remote-code
+    restart: unless-stopped
