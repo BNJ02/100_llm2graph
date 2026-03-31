@@ -154,27 +154,55 @@ def run_agent_stream(user_message: str):
         proc.stdin.write(user_message)
         proc.stdin.close()
 
+        import select
+        import time
+
         trace = []
         final_text = None
+        buffer = ""
+        HEARTBEAT_INTERVAL = 5  # yield un heartbeat toutes les 5s même sans événement
+        last_yield = time.time()
 
-        # Lire stdout ligne par ligne (stream-json = 1 JSON par ligne)
-        for line in proc.stdout:
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                evt = json.loads(line)
-            except json.JSONDecodeError:
-                continue
+        # Rendre stdout non-bloquant via select
+        stdout_fd = proc.stdout.fileno()
 
-            entries = _parse_event(evt)
-            for entry in entries:
-                trace.append(entry)
-                if entry.get("type") == "result":
-                    final_text = entry.get("text", "")
+        while True:
+            # Attendre des données avec timeout pour pouvoir envoyer des heartbeats
+            ready, _, _ = select.select([stdout_fd], [], [], HEARTBEAT_INTERVAL)
 
-            if entries:
-                yield trace, final_text
+            if ready:
+                chunk = os.read(stdout_fd, 8192)
+                if not chunk:
+                    # EOF — process terminé
+                    break
+                buffer += chunk.decode("utf-8", errors="replace")
+
+                # Traiter toutes les lignes complètes dans le buffer
+                while "\n" in buffer:
+                    line, buffer = buffer.split("\n", 1)
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        evt = json.loads(line)
+                    except json.JSONDecodeError:
+                        continue
+
+                    entries = _parse_event(evt)
+                    for entry in entries:
+                        trace.append(entry)
+                        if entry.get("type") == "result":
+                            final_text = entry.get("text", "")
+
+                    if entries:
+                        yield trace, final_text
+                        last_yield = time.time()
+            else:
+                # Timeout select → heartbeat (yield la trace inchangée pour garder la connexion)
+                if proc.poll() is not None:
+                    break  # process terminé
+                yield trace, None
+                last_yield = time.time()
 
         proc.wait(timeout=10)
 

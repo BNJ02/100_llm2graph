@@ -14,6 +14,8 @@ Le tout est rendu depuis le JSON structuré retourné par l'agent Claude Opus 4.
 import gradio as gr
 import json
 import logging
+import base64
+import time
 from datetime import datetime
 from pathlib import Path
 from agent_planification import run_agent_stream
@@ -537,18 +539,13 @@ def render_trace(trace: list[dict]) -> str:
                 f'</div>'
             )
 
-    # id unique pour que le JS scroll toujours vers l'ancre en bas
-    import random
-    uid = random.randint(1000, 9999)
+    # Ordre inversé : le plus récent en haut → pas besoin de scroll
+    items.reverse()
+
     return (
         f'<div style="font-size:14px;font-weight:500;margin-bottom:10px;color:var(--color-text-primary);">'
-        f'  Trace de reflexion de l\'agent</div>'
-        f'<div id="trace-scroll-{uid}" style="max-height:600px;overflow-y:auto;padding:8px;">'
-        f'  {"".join(items)}'
-        f'  <div id="trace-bottom-{uid}"></div>'
-        f'</div>'
-        f'<script>document.getElementById("trace-scroll-{uid}").scrollTop='
-        f'document.getElementById("trace-scroll-{uid}").scrollHeight;</script>'
+        f'  Trace de reflexion de l\'agent ({step} appel{"s" if step > 1 else ""})</div>'
+        f'<div style="max-height:600px;overflow-y:auto;padding:8px;">{"".join(items)}</div>'
     )
 
 
@@ -641,15 +638,32 @@ def run_planning_sync(user_input: str):
         yield empty, empty_trace, get_history_html()
         return
 
-    import time
     t0 = time.time()
 
-    # Afficher un état initial "en cours"
-    loading = (
-        '<div style="padding:40px;text-align:center;color:var(--color-text-secondary);font-size:14px;">'
-        '&#9203; Agent en cours de reflexion... 0s</div>'
-    )
-    yield loading, empty_trace, get_history_html()
+    def _timer_html(n_tools=0):
+        """Iframe autonome avec un compteur JS qui tourne chaque seconde."""
+        elapsed = int(time.time() - t0)
+        # Le JS dans l'iframe prend le relais et incrémente chaque seconde
+        timer_page = f"""<!DOCTYPE html><html><head><style>
+        body{{margin:0;display:flex;align-items:center;justify-content:center;height:100%;
+             font-family:system-ui;background:transparent;color:#666;font-size:14px;}}
+        </style></head><body><div id="t"></div><script>
+        var s={elapsed};
+        function u(){{var m=Math.floor(s/60),r=s%60;
+        document.getElementById('t').innerHTML=
+        '&#9203; Agent en cours... {n_tools} outil(s) appele(s) — '+(m?m+'m'+String(r).padStart(2,'0')+'s':r+'s');
+        s++;}}u();setInterval(u,1000);
+        </script></body></html>"""
+        b64 = base64.b64encode(timer_page.encode()).decode()
+        return (
+            f'<div style="text-align:center;">'
+            f'  <iframe src="data:text/html;base64,{b64}" '
+            f'    style="width:100%;height:40px;border:none;background:transparent;" '
+            f'    sandbox="allow-scripts"></iframe>'
+            f'</div>'
+        )
+
+    yield _timer_html(0), empty_trace, get_history_html()
 
     final_text = None
     final_trace = []
@@ -657,22 +671,12 @@ def run_planning_sync(user_input: str):
     try:
         for trace, text in run_agent_stream(user_input):
             final_trace = trace
-            elapsed = int(time.time() - t0)
-            mins, secs = divmod(elapsed, 60)
-            chrono = f"{mins}m{secs:02d}s" if mins else f"{secs}s"
-            # Mettre à jour la trace en temps réel
             trace_html = render_trace(trace)
             if text is not None:
-                # Terminé
                 final_text = text
             else:
-                # Encore en cours
                 n_tools = sum(1 for t in trace if t.get("type") == "tool_call")
-                loading_msg = (
-                    f'<div style="padding:40px;text-align:center;color:var(--color-text-secondary);font-size:14px;">'
-                    f'&#9203; Agent en cours... {n_tools} outil(s) appele(s) — {chrono}</div>'
-                )
-                yield loading_msg, trace_html, get_history_html()
+                yield _timer_html(n_tools), trace_html, get_history_html()
     except Exception as e:
         err_html = f'<div style="padding:20px;color:#c0392b;">Erreur agent : {str(e)}</div>'
         yield err_html, render_trace(final_trace), get_history_html()

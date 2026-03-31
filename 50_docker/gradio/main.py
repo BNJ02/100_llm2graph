@@ -795,23 +795,13 @@ with gr.Blocks(title="Darwin Explorer") as app:
 
     with gr.Tabs():
         with gr.Tab("Text-to-Cypher"):
-            with gr.Row():
-                question = gr.Textbox(
-                    placeholder="Ex: Quels capteurs de temperature sur le generateur ?",
-                    label="Question",
-                    scale=4,
-                    elem_id="darwin-question",
-                )
-                bouton = gr.Button("Rechercher", variant="primary", scale=1, elem_id="darwin-search-btn")
-
-            # Robot mascot (iframe pour que les scripts fonctionnent)
             robot_html = """<!DOCTYPE html>
 <html><head>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
 <style>
   *{margin:0;padding:0;}
   body{background:transparent;display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden;}
-  #robot{width:80px;height:80px;}
+  #robot{width:60px;height:60px;}
 </style>
 </head><body>
 <div id="robot"></div>
@@ -826,11 +816,20 @@ with gr.Blocks(title="Darwin Explorer") as app:
 </script>
 </body></html>"""
             robot_b64 = base64.b64encode(robot_html.encode()).decode()
-            gr.HTML(
-                f'<iframe src="data:text/html;base64,{robot_b64}" '
-                f'style="width:100%;max-width:120px;height:100px;border:none;display:block;margin:8px auto 0;" '
-                f'sandbox="allow-scripts allow-same-origin"></iframe>'
-            )
+            with gr.Row():
+                question = gr.Textbox(
+                    placeholder="Ex: Quels capteurs de temperature sur le generateur ?",
+                    label="Question",
+                    scale=4,
+                    elem_id="darwin-question",
+                )
+                with gr.Column(scale=1):
+                    bouton = gr.Button("Rechercher", variant="primary", elem_id="darwin-search-btn")
+                    gr.HTML(
+                        f'<iframe src="data:text/html;base64,{robot_b64}" '
+                        f'style="width:60px;height:60px;border:none;display:block;margin:4px auto 0;" '
+                        f'sandbox="allow-scripts allow-same-origin"></iframe>'
+                    )
 
             gr.Examples(
                 examples=EXAMPLES,
@@ -874,7 +873,7 @@ with gr.Blocks(title="Darwin Explorer") as app:
                 with gr.Row():
                     with gr.Column():
                         gr.Markdown("#### Requete Cypher")
-                        cypher_output = gr.Code(language="sql")
+                        cypher_output = gr.Code(language="sql", elem_id="darwin-cypher-code")
                     with gr.Column():
                         gr.Markdown("#### Donnees brutes")
                         table_output = gr.Markdown()
