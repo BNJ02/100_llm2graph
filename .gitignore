@@ -41,3 +41,8 @@ wheels/
 .env
 .env.*
 .claude/
+
+# Donnees proprietaires Darwin (taxonomie, datasets, resultats)
+00_data/*.json
+00_data/*.jsonl
+00_data/eval_results/
