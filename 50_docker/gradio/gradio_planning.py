@@ -77,35 +77,57 @@ def render_plan(plan: dict) -> str:
     timeline = plan.get("timeline", [])
     if timeline:
         tl_items = []
+        # Icones par type
+        icons = {
+            "depart": "&#128205;",      # pin
+            "route": "&#128663;",        # voiture
+            "intervention": "&#128295;", # cle a molette
+            "pause": "&#9749;",          # cafe
+            "fin": "&#9989;",            # check
+            "retour": "&#127968;",       # maison
+        }
+        colors = {
+            "depart": ("#185FA5", "#E6F1FB"),
+            "intervention": ("#0F6E56", "#E1F5EE"),
+            "route": ("#5F5E5A", "#F1EFE8"),
+            "pause": ("#854F0B", "#FAEEDA"),
+            "fin": ("#0F6E56", "#E1F5EE"),
+            "retour": ("#185FA5", "#E6F1FB"),
+        }
         for evt in timeline:
             heure = evt.get("heure", "")
             label = evt.get("label", "")
+            desc = evt.get("description", "")
             typ = evt.get("type", "")
-
-            # Couleurs par type
-            colors = {
-                "depart": ("#185FA5", "#E6F1FB"),
-                "intervention": ("#0F6E56", "#E1F5EE"),
-                "route": ("#5F5E5A", "#F1EFE8"),
-                "pause": ("#854F0B", "#FAEEDA"),
-                "fin": ("#0F6E56", "#E1F5EE"),
-                "retour": ("#185FA5", "#E6F1FB"),
-            }
+            icon = icons.get(typ, "&#9679;")
             txt_c, bg_c = colors.get(typ, ("#5F5E5A", "#F1EFE8"))
 
+            desc_html = ""
+            if desc:
+                desc_html = (
+                    f'<div style="font-size:12px;color:#666;margin-top:4px;line-height:1.4;">{desc}</div>'
+                )
+
             tl_items.append(
-                f'<div style="display:flex;align-items:center;gap:12px;padding:8px 0;">'
-                f'  <div style="min-width:55px;font-weight:500;font-size:14px;color:{txt_c};">{heure}</div>'
-                f'  <div style="width:10px;height:10px;border-radius:50%;background:{txt_c};flex-shrink:0;"></div>'
-                f'  <div style="flex:1;padding:8px 14px;border-radius:8px;background:{bg_c};'
-                f'        font-size:14px;color:var(--color-text-primary);">{label}</div>'
+                f'<div style="display:flex;align-items:flex-start;gap:12px;padding:10px 0;'
+                f'     border-bottom:1px solid rgba(0,0,0,0.06);">'
+                f'  <div style="min-width:90px;font-weight:600;font-size:13px;color:{txt_c};'
+                f'       padding-top:2px;font-family:monospace;">{heure}</div>'
+                f'  <div style="width:28px;height:28px;border-radius:50%;background:{bg_c};'
+                f'       display:flex;align-items:center;justify-content:center;flex-shrink:0;'
+                f'       font-size:14px;border:2px solid {txt_c};">{icon}</div>'
+                f'  <div style="flex:1;padding:6px 14px;border-radius:8px;background:{bg_c};">'
+                f'    <div style="font-size:14px;font-weight:500;color:var(--color-text-primary);">{label}</div>'
+                f'    {desc_html}'
+                f'  </div>'
                 f'</div>'
             )
 
         html_parts.append(
-            f'<div style="margin-bottom:20px;">'
-            f'  <div style="font-size:16px;font-weight:500;margin-bottom:10px;color:var(--color-text-primary);">Timeline de la journee</div>'
-            f'  <div style="border-left:2px solid var(--color-border-tertiary);margin-left:80px;padding-left:0;">'
+            f'<div style="margin-bottom:24px;">'
+            f'  <div style="font-size:16px;font-weight:500;margin-bottom:12px;color:var(--color-text-primary);">'
+            f'    Timeline de la journee</div>'
+            f'  <div style="border-left:3px solid var(--color-border-tertiary);margin-left:52px;padding-left:0;">'
             f'    {"".join(tl_items)}'
             f'  </div>'
             f'</div>'
@@ -178,19 +200,83 @@ def render_plan(plan: dict) -> str:
             }
             pc, pbg = prio_colors.get(priorite, ("#5F5E5A", "#F1EFE8"))
 
-            # Capteurs
+            # Capteurs à vérifier
             capteurs = interv.get("capteurs", [])
             capteurs_rows = ""
             for cap in capteurs:
                 cprio = cap.get("priorite", "")
-                cprio_icon = {"haute": "&#128308;", "moyenne": "&#128992;", "basse": "&#128994;"}.get(cprio, "&#9898;")
+                cprio_icon = {"haute": "&#128308;", "moyenne": "&#128992;", "basse": "&#128994;",
+                              "critique": "&#128308;"}.get(cprio, "&#9898;")
+                # Seuils
+                val_norm = cap.get("valeur_normale", "")
+                seuil_al = cap.get("seuil_alarme", "")
+                seuils_html = ""
+                if val_norm or seuil_al:
+                    parts = []
+                    if val_norm:
+                        parts.append(f'<span style="color:#0F6E56;">{val_norm}</span>')
+                    if seuil_al:
+                        parts.append(f'<span style="color:#A32D2D;">{seuil_al}</span>')
+                    seuils_html = " / ".join(parts)
+                # Synonymes
+                synonymes = cap.get("synonymes", [])
+                syn_html = ""
+                if synonymes:
+                    syn_list = ", ".join(f'<code style="font-size:11px;background:var(--color-background-secondary);'
+                                         f'padding:1px 5px;border-radius:3px;">{s}</code>' for s in synonymes)
+                    syn_html = f'<div style="font-size:11px;color:#888;margin-top:3px;">Synonymes : {syn_list}</div>'
+
                 capteurs_rows += (
                     f'<tr>'
-                    f'  <td style="padding:8px 12px;border-bottom:1px solid var(--color-border-tertiary);font-size:13px;font-family:monospace;">{cap.get("nom","")}</td>'
-                    f'  <td style="padding:8px 12px;border-bottom:1px solid var(--color-border-tertiary);font-size:13px;">{cap.get("signal_type","")}</td>'
-                    f'  <td style="padding:8px 12px;border-bottom:1px solid var(--color-border-tertiary);font-size:13px;">{cprio_icon} {cprio}</td>'
-                    f'  <td style="padding:8px 12px;border-bottom:1px solid var(--color-border-tertiary);font-size:13px;color:var(--color-text-secondary);">{cap.get("raison","")}</td>'
+                    f'  <td style="padding:8px 12px;border-bottom:1px solid var(--color-border-tertiary);'
+                    f'      font-size:13px;font-family:monospace;vertical-align:top;">'
+                    f'    {cap.get("nom","")}{syn_html}</td>'
+                    f'  <td style="padding:8px 12px;border-bottom:1px solid var(--color-border-tertiary);'
+                    f'      font-size:13px;vertical-align:top;">{cap.get("signal_type","")}</td>'
+                    f'  <td style="padding:8px 12px;border-bottom:1px solid var(--color-border-tertiary);'
+                    f'      font-size:13px;vertical-align:top;white-space:nowrap;">{cprio_icon} {cprio}</td>'
+                    f'  <td style="padding:8px 12px;border-bottom:1px solid var(--color-border-tertiary);'
+                    f'      font-size:13px;vertical-align:top;">'
+                    f'    <div style="color:var(--color-text-secondary);">{cap.get("raison","")}</div>'
+                    f'    {"<div style=&quot;margin-top:4px;font-size:12px;&quot;>Seuils : " + seuils_html + "</div>" if seuils_html else ""}'
+                    f'  </td>'
                     f'</tr>'
+                )
+
+            # Taxonomie du site
+            taxo = interv.get("taxonomie_site", {})
+            taxo_html = ""
+            if taxo:
+                n_cap = taxo.get("n_capteurs", "?")
+                sig_types = taxo.get("signal_types", {})
+                # Signal type badges
+                sig_badges = []
+                sig_colors = {
+                    "temperature": "#e74c3c", "voltage": "#f39c12", "current": "#e67e22",
+                    "power": "#27ae60", "speed": "#2980b9", "frequency": "#3498db",
+                    "vibration": "#8e44ad", "pressure": "#16a085", "angle": "#9b59b6",
+                    "alarm": "#c0392b", "status": "#2c3e50", "energy": "#1abc9c",
+                    "wind": "#17a589", "irradiance": "#f1c40f",
+                }
+                for st, capteurs_list in sorted(sig_types.items(), key=lambda x: -len(x[1])):
+                    color = sig_colors.get(st, "#95a5a6")
+                    names = ", ".join(f'<code style="font-size:11px;">{c}</code>' for c in capteurs_list)
+                    sig_badges.append(
+                        f'<div style="margin-bottom:6px;">'
+                        f'  <span style="display:inline-block;padding:2px 8px;border-radius:4px;'
+                        f'    font-size:11px;font-weight:600;color:white;background:{color};'
+                        f'    margin-right:6px;">{st} ({len(capteurs_list)})</span>'
+                        f'  <span style="font-size:12px;color:var(--color-text-secondary);">{names}</span>'
+                        f'</div>'
+                    )
+                taxo_html = (
+                    f'<details style="margin-bottom:16px;border:1px solid var(--color-border-tertiary);'
+                    f'  border-radius:8px;overflow:hidden;">'
+                    f'  <summary style="padding:10px 14px;cursor:pointer;background:var(--color-background-secondary);'
+                    f'    font-size:13px;font-weight:500;color:var(--color-text-primary);">'
+                    f'    &#128202; Taxonomie du site — {n_cap} capteurs disponibles</summary>'
+                    f'  <div style="padding:12px 14px;">{"".join(sig_badges)}</div>'
+                    f'</details>'
                 )
 
             # Recommandations
@@ -203,7 +289,7 @@ def render_plan(plan: dict) -> str:
             )
 
             html_parts.append(f"""
-            <details style="margin-bottom:12px;border:1px solid var(--color-border-tertiary);border-radius:12px;overflow:hidden;">
+            <details style="margin-bottom:12px;border:1px solid var(--color-border-tertiary);border-radius:12px;overflow:hidden;" open>
               <summary style="padding:16px;cursor:pointer;background:var(--color-background-secondary);
                              display:flex;align-items:center;gap:12px;font-size:15px;">
                 <span style="font-weight:500;color:var(--color-text-primary);">
@@ -214,11 +300,14 @@ def render_plan(plan: dict) -> str:
                 <span style="margin-left:auto;font-size:13px;color:var(--color-text-secondary);">{h_arr} — {duree}</span>
               </summary>
               <div style="padding:16px;">
-                <div style="font-size:14px;color:var(--color-text-secondary);margin-bottom:12px;">
+                <div style="font-size:14px;color:var(--color-text-secondary);margin-bottom:14px;">
                   <strong style="color:var(--color-text-primary);">Probleme :</strong> {probleme}
                 </div>
 
-                <div style="font-size:14px;font-weight:500;margin-bottom:8px;color:var(--color-text-primary);">Capteurs a verifier</div>
+                {taxo_html}
+
+                <div style="font-size:14px;font-weight:500;margin-bottom:8px;color:var(--color-text-primary);">
+                  &#128269; Capteurs a verifier pour ce probleme</div>
                 <table style="width:100%;border-collapse:collapse;margin-bottom:16px;
                               border:1px solid var(--color-border-tertiary);border-radius:8px;overflow:hidden;">
                   <thead>
@@ -226,13 +315,14 @@ def render_plan(plan: dict) -> str:
                       <th style="padding:8px 12px;text-align:left;font-size:12px;color:var(--color-text-secondary);font-weight:500;">Capteur</th>
                       <th style="padding:8px 12px;text-align:left;font-size:12px;color:var(--color-text-secondary);font-weight:500;">Signal</th>
                       <th style="padding:8px 12px;text-align:left;font-size:12px;color:var(--color-text-secondary);font-weight:500;">Priorite</th>
-                      <th style="padding:8px 12px;text-align:left;font-size:12px;color:var(--color-text-secondary);font-weight:500;">Raison</th>
+                      <th style="padding:8px 12px;text-align:left;font-size:12px;color:var(--color-text-secondary);font-weight:500;">Raison / Seuils</th>
                     </tr>
                   </thead>
                   <tbody>{capteurs_rows}</tbody>
                 </table>
 
-                <div style="font-size:14px;font-weight:500;margin-bottom:8px;color:var(--color-text-primary);">Recommandations terrain</div>
+                <div style="font-size:14px;font-weight:500;margin-bottom:8px;color:var(--color-text-primary);">
+                  &#128221; Recommandations terrain</div>
                 <div style="padding:12px;border-radius:8px;background:var(--color-background-secondary);">
                   {recos_html}
                 </div>

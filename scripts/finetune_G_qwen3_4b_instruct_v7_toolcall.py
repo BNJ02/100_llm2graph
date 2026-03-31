@@ -125,7 +125,7 @@ training_args = SFTConfig(
     load_best_model_at_end=True,
     metric_for_best_model="eval_loss",
     # SFT
-    max_length=1536,  # v7 multi-turn: median=1074, P95=1401
+    max_length=1280,  # Reduced from 1536 (OOM at step 170)  # v7 multi-turn: median=1074, P95=1401
     # Reporting
     report_to="mlflow",
 )
@@ -159,7 +159,7 @@ with mlflow.start_run(run_name=RUN_NAME) as run:
             "batch_size": 1,
             "grad_accum": 8,
             "lr": 2e-4,
-            "max_length": 1536,
+            "max_length": 1280,
             "dataset_version": "v7_toolcall_multiturn_real_neo4j",
             "base_model_variant": "Instruct-2507 (non-thinking)",
             "output_format": "tool_call + natural language answer",

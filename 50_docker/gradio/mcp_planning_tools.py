@@ -147,8 +147,10 @@ async def query_darwin_neo4j(question: str) -> str:
     Args:
         question: Question en français sur la taxonomie Darwin.
     """
+    log.info(">>> query_darwin_neo4j appelé avec: %s", question)
     try:
         vllm_resp = await _text_to_cypher(question)
+        log.info("<<< vLLM a répondu: cypher=%s", vllm_resp.get("cypher", "?"))
     except httpx.ConnectError:
         return json.dumps({"error": f"vLLM inaccessible à {VLLM_BASE_URL}"}, ensure_ascii=False)
     except httpx.TimeoutException:
@@ -190,8 +192,10 @@ async def get_farm_location(farm_code: str, location_hint: str = "") -> str:
         farm_code: Code ferme Darwin (ex: WIF_CAPLA, SOF_PEINT).
         location_hint: Indication optionnelle du technicien (ex: "Capla, Aude").
     """
+    log.info(">>> get_farm_location appelé: %s (hint=%s)", farm_code, location_hint)
     code = farm_code.upper()
     if code in FARM_LOCATIONS:
+        log.info("<<< Ferme trouvée: %s", FARM_LOCATIONS[code]["commune"])
         return json.dumps(FARM_LOCATIONS[code], ensure_ascii=False)
 
     if location_hint:

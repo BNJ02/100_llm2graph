@@ -113,9 +113,14 @@ def run_agent(user_message: str, on_status=None) -> str:
             timeout=CLAUDE_TIMEOUT,
         )
 
+        # Log stderr (contient les logs MCP : appels tools, vLLM, Neo4j)
+        if result.stderr:
+            for line in result.stderr.strip().splitlines():
+                logger.info("[claude-p] %s", line)
+
         if result.returncode != 0:
             stderr = result.stderr.strip()
-            logger.error("claude -p stderr: %s", stderr)
+            logger.error("claude -p erreur (code %d)", result.returncode)
             return json.dumps({"error": f"claude -p erreur (code {result.returncode}): {stderr}"})
 
         output = result.stdout.strip()
