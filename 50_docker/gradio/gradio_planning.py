@@ -40,24 +40,24 @@ def render_plan(plan: dict) -> str:
     html_parts.append(f"""
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;">
       <div style="flex:1;min-width:140px;padding:16px;border-radius:12px;
-                  background:#f5f5f5;border:1px solid #e0e0e0;">
-        <div style="font-size:28px;font-weight:500;color:#1a1a1a;">{nb}</div>
-        <div style="font-size:13px;color:#666;">interventions</div>
+                  background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary);">
+        <div style="font-size:28px;font-weight:500;color:var(--color-text-primary);">{nb}</div>
+        <div style="font-size:13px;color:var(--color-text-secondary);">interventions</div>
       </div>
       <div style="flex:1;min-width:140px;padding:16px;border-radius:12px;
-                  background:#f5f5f5;border:1px solid #e0e0e0;">
-        <div style="font-size:28px;font-weight:500;color:#1a1a1a;">{dist} km</div>
-        <div style="font-size:13px;color:#666;">distance totale</div>
+                  background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary);">
+        <div style="font-size:28px;font-weight:500;color:var(--color-text-primary);">{dist} km</div>
+        <div style="font-size:13px;color:var(--color-text-secondary);">distance totale</div>
       </div>
       <div style="flex:1;min-width:140px;padding:16px;border-radius:12px;
-                  background:#f5f5f5;border:1px solid #e0e0e0;">
-        <div style="font-size:28px;font-weight:500;color:#1a1a1a;">{temps_r}</div>
-        <div style="font-size:13px;color:#666;">temps de route</div>
+                  background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary);">
+        <div style="font-size:28px;font-weight:500;color:var(--color-text-primary);">{temps_r}</div>
+        <div style="font-size:13px;color:var(--color-text-secondary);">temps de route</div>
       </div>
       <div style="flex:1;min-width:140px;padding:16px;border-radius:12px;
-                  background:#f5f5f5;border:1px solid #e0e0e0;">
-        <div style="font-size:28px;font-weight:500;color:#1a1a1a;">{retour}</div>
-        <div style="font-size:13px;color:#666;">retour estime</div>
+                  background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary);">
+        <div style="font-size:28px;font-weight:500;color:var(--color-text-primary);">{retour}</div>
+        <div style="font-size:13px;color:var(--color-text-secondary);">retour estime</div>
       </div>
     </div>
     """)
@@ -144,25 +144,25 @@ def render_plan(plan: dict) -> str:
         for i, leg in enumerate(legs):
             rows += (
                 f'<tr>'
-                f'  <td style="padding:10px 14px;border-bottom:1px solid #e0e0e0;font-size:13px;">{i+1}</td>'
-                f'  <td style="padding:10px 14px;border-bottom:1px solid #e0e0e0;font-size:13px;">{leg.get("de","")}</td>'
-                f'  <td style="padding:10px 14px;border-bottom:1px solid #e0e0e0;font-size:13px;">{leg.get("vers","")}</td>'
-                f'  <td style="padding:10px 14px;border-bottom:1px solid #e0e0e0;font-size:13px;text-align:right;">{leg.get("distance_km","")} km</td>'
-                f'  <td style="padding:10px 14px;border-bottom:1px solid #e0e0e0;font-size:13px;text-align:right;">{leg.get("duree","")}</td>'
+                f'  <td style="padding:10px 14px;border-bottom:1px solid var(--color-border-tertiary);font-size:13px;">{i+1}</td>'
+                f'  <td style="padding:10px 14px;border-bottom:1px solid var(--color-border-tertiary);font-size:13px;">{leg.get("de","")}</td>'
+                f'  <td style="padding:10px 14px;border-bottom:1px solid var(--color-border-tertiary);font-size:13px;">{leg.get("vers","")}</td>'
+                f'  <td style="padding:10px 14px;border-bottom:1px solid var(--color-border-tertiary);font-size:13px;text-align:right;">{leg.get("distance_km","")} km</td>'
+                f'  <td style="padding:10px 14px;border-bottom:1px solid var(--color-border-tertiary);font-size:13px;text-align:right;">{leg.get("duree","")}</td>'
                 f'</tr>'
             )
         html_parts.append(f"""
         <div style="margin-bottom:20px;">
-          <div style="font-size:16px;font-weight:500;margin-bottom:10px;color:#1a1a1a;">Itineraire optimise</div>
+          <div style="font-size:16px;font-weight:500;margin-bottom:10px;color:var(--color-text-primary);">Itineraire optimise</div>
           <table style="width:100%;border-collapse:collapse;border-radius:8px;overflow:hidden;
-                        border:1px solid #e0e0e0;">
+                        border:1px solid var(--color-border-tertiary);">
             <thead>
-              <tr style="background:#f5f5f5;">
-                <th style="padding:10px 14px;text-align:left;font-size:12px;color:#666;font-weight:500;">#</th>
-                <th style="padding:10px 14px;text-align:left;font-size:12px;color:#666;font-weight:500;">De</th>
-                <th style="padding:10px 14px;text-align:left;font-size:12px;color:#666;font-weight:500;">Vers</th>
-                <th style="padding:10px 14px;text-align:right;font-size:12px;color:#666;font-weight:500;">Distance</th>
-                <th style="padding:10px 14px;text-align:right;font-size:12px;color:#666;font-weight:500;">Duree</th>
+              <tr style="background:var(--color-background-secondary);">
+                <th style="padding:10px 14px;text-align:left;font-size:12px;color:var(--color-text-secondary);font-weight:500;">#</th>
+                <th style="padding:10px 14px;text-align:left;font-size:12px;color:var(--color-text-secondary);font-weight:500;">De</th>
+                <th style="padding:10px 14px;text-align:left;font-size:12px;color:var(--color-text-secondary);font-weight:500;">Vers</th>
+                <th style="padding:10px 14px;text-align:right;font-size:12px;color:var(--color-text-secondary);font-weight:500;">Distance</th>
+                <th style="padding:10px 14px;text-align:right;font-size:12px;color:var(--color-text-secondary);font-weight:500;">Duree</th>
               </tr>
             </thead>
             <tbody>{rows}</tbody>
@@ -174,7 +174,7 @@ def render_plan(plan: dict) -> str:
     interventions = plan.get("interventions", [])
     if interventions:
         html_parts.append(
-            '<div style="font-size:16px;font-weight:500;margin-bottom:10px;color:#1a1a1a;">Detail des interventions</div>'
+            '<div style="font-size:16px;font-weight:500;margin-bottom:10px;color:var(--color-text-primary);">Detail des interventions</div>'
         )
         for interv in interventions:
             ordre = interv.get("ordre", "")
@@ -225,22 +225,22 @@ def render_plan(plan: dict) -> str:
                 synonymes = cap.get("synonymes", [])
                 syn_html = ""
                 if synonymes:
-                    syn_list = ", ".join(f'<code style="font-size:11px;background:#f5f5f5;'
+                    syn_list = ", ".join(f'<code style="font-size:11px;background:var(--color-background-secondary);'
                                          f'padding:1px 5px;border-radius:3px;">{s}</code>' for s in synonymes)
                     syn_html = f'<div style="font-size:11px;color:#888;margin-top:3px;">Synonymes : {syn_list}</div>'
 
                 capteurs_rows += (
                     f'<tr>'
-                    f'  <td style="padding:8px 12px;border-bottom:1px solid #e0e0e0;'
+                    f'  <td style="padding:8px 12px;border-bottom:1px solid var(--color-border-tertiary);'
                     f'      font-size:13px;font-family:monospace;vertical-align:top;">'
                     f'    {cap.get("nom","")}{syn_html}</td>'
-                    f'  <td style="padding:8px 12px;border-bottom:1px solid #e0e0e0;'
+                    f'  <td style="padding:8px 12px;border-bottom:1px solid var(--color-border-tertiary);'
                     f'      font-size:13px;vertical-align:top;">{cap.get("signal_type","")}</td>'
-                    f'  <td style="padding:8px 12px;border-bottom:1px solid #e0e0e0;'
+                    f'  <td style="padding:8px 12px;border-bottom:1px solid var(--color-border-tertiary);'
                     f'      font-size:13px;vertical-align:top;white-space:nowrap;">{cprio_icon} {cprio}</td>'
-                    f'  <td style="padding:8px 12px;border-bottom:1px solid #e0e0e0;'
+                    f'  <td style="padding:8px 12px;border-bottom:1px solid var(--color-border-tertiary);'
                     f'      font-size:13px;vertical-align:top;">'
-                    f'    <div style="color:#666;">{cap.get("raison","")}</div>'
+                    f'    <div style="color:var(--color-text-secondary);">{cap.get("raison","")}</div>'
                     f'    {"<div style=&quot;margin-top:4px;font-size:12px;&quot;>Seuils : " + seuils_html + "</div>" if seuils_html else ""}'
                     f'  </td>'
                     f'</tr>'
@@ -269,14 +269,14 @@ def render_plan(plan: dict) -> str:
                         f'  <span style="display:inline-block;padding:2px 8px;border-radius:4px;'
                         f'    font-size:11px;font-weight:600;color:white;background:{color};'
                         f'    margin-right:6px;">{st} ({len(capteurs_list)})</span>'
-                        f'  <span style="font-size:12px;color:#666;">{names}</span>'
+                        f'  <span style="font-size:12px;color:var(--color-text-secondary);">{names}</span>'
                         f'</div>'
                     )
                 taxo_html = (
-                    f'<details style="margin-bottom:16px;border:1px solid #e0e0e0;'
+                    f'<details style="margin-bottom:16px;border:1px solid var(--color-border-tertiary);'
                     f'  border-radius:8px;overflow:hidden;">'
-                    f'  <summary style="padding:10px 14px;cursor:pointer;background:#f5f5f5;'
-                    f'    font-size:13px;font-weight:500;color:#1a1a1a;">'
+                    f'  <summary style="padding:10px 14px;cursor:pointer;background:var(--color-background-secondary);'
+                    f'    font-size:13px;font-weight:500;color:var(--color-text-primary);">'
                     f'    &#128202; Taxonomie du site — {n_cap} capteurs disponibles</summary>'
                     f'  <div style="padding:12px 14px;">{"".join(sig_badges)}</div>'
                     f'</details>'
@@ -285,48 +285,48 @@ def render_plan(plan: dict) -> str:
             # Recommandations
             recos = interv.get("recommandations", [])
             recos_html = "".join(
-                f'<div style="padding:6px 0;font-size:13px;color:#1a1a1a;">'
-                f'  <span style="color:#666;margin-right:6px;">{i+1}.</span> {r}'
+                f'<div style="padding:6px 0;font-size:13px;color:var(--color-text-primary);">'
+                f'  <span style="color:var(--color-text-secondary);margin-right:6px;">{i+1}.</span> {r}'
                 f'</div>'
                 for i, r in enumerate(recos)
             )
 
             html_parts.append(f"""
-            <details style="margin-bottom:12px;border:1px solid #e0e0e0;border-radius:12px;overflow:hidden;" open>
-              <summary style="padding:16px;cursor:pointer;background:#f5f5f5;
+            <details style="margin-bottom:12px;border:1px solid var(--color-border-tertiary);border-radius:12px;overflow:hidden;" open>
+              <summary style="padding:16px;cursor:pointer;background:var(--color-background-secondary);
                              display:flex;align-items:center;gap:12px;font-size:15px;">
-                <span style="font-weight:500;color:#1a1a1a;">
+                <span style="font-weight:500;color:var(--color-text-primary);">
                   #{ordre} — {farm} ({farm_name})
                 </span>
                 <span style="padding:2px 8px;border-radius:6px;font-size:11px;background:{tbg};color:{tc};">{techno}</span>
                 <span style="padding:2px 8px;border-radius:6px;font-size:11px;background:{pbg};color:{pc};">priorite {priorite}</span>
-                <span style="margin-left:auto;font-size:13px;color:#666;">{h_arr} — {duree}</span>
+                <span style="margin-left:auto;font-size:13px;color:var(--color-text-secondary);">{h_arr} — {duree}</span>
               </summary>
               <div style="padding:16px;">
-                <div style="font-size:14px;color:#666;margin-bottom:14px;">
-                  <strong style="color:#1a1a1a;">Probleme :</strong> {probleme}
+                <div style="font-size:14px;color:var(--color-text-secondary);margin-bottom:14px;">
+                  <strong style="color:var(--color-text-primary);">Probleme :</strong> {probleme}
                 </div>
 
                 {taxo_html}
 
-                <div style="font-size:14px;font-weight:500;margin-bottom:8px;color:#1a1a1a;">
+                <div style="font-size:14px;font-weight:500;margin-bottom:8px;color:var(--color-text-primary);">
                   &#128269; Capteurs a verifier pour ce probleme</div>
                 <table style="width:100%;border-collapse:collapse;margin-bottom:16px;
-                              border:1px solid #e0e0e0;border-radius:8px;overflow:hidden;">
+                              border:1px solid var(--color-border-tertiary);border-radius:8px;overflow:hidden;">
                   <thead>
-                    <tr style="background:#f5f5f5;">
-                      <th style="padding:8px 12px;text-align:left;font-size:12px;color:#666;font-weight:500;">Capteur</th>
-                      <th style="padding:8px 12px;text-align:left;font-size:12px;color:#666;font-weight:500;">Signal</th>
-                      <th style="padding:8px 12px;text-align:left;font-size:12px;color:#666;font-weight:500;">Priorite</th>
-                      <th style="padding:8px 12px;text-align:left;font-size:12px;color:#666;font-weight:500;">Raison / Seuils</th>
+                    <tr style="background:var(--color-background-secondary);">
+                      <th style="padding:8px 12px;text-align:left;font-size:12px;color:var(--color-text-secondary);font-weight:500;">Capteur</th>
+                      <th style="padding:8px 12px;text-align:left;font-size:12px;color:var(--color-text-secondary);font-weight:500;">Signal</th>
+                      <th style="padding:8px 12px;text-align:left;font-size:12px;color:var(--color-text-secondary);font-weight:500;">Priorite</th>
+                      <th style="padding:8px 12px;text-align:left;font-size:12px;color:var(--color-text-secondary);font-weight:500;">Raison / Seuils</th>
                     </tr>
                   </thead>
                   <tbody>{capteurs_rows}</tbody>
                 </table>
 
-                <div style="font-size:14px;font-weight:500;margin-bottom:8px;color:#1a1a1a;">
+                <div style="font-size:14px;font-weight:500;margin-bottom:8px;color:var(--color-text-primary);">
                   &#128221; Recommandations terrain</div>
-                <div style="padding:12px;border-radius:8px;background:#f5f5f5;">
+                <div style="padding:12px;border-radius:8px;background:var(--color-background-secondary);">
                   {recos_html}
                 </div>
               </div>
@@ -341,7 +341,7 @@ def render_plan(plan: dict) -> str:
 def render_trace(trace: list[dict]) -> str:
     """Convertit la trace des tool calls en HTML."""
     if not trace:
-        return '<div style="padding:16px;color:#666;">Aucune trace disponible.</div>'
+        return '<div style="padding:16px;color:var(--color-text-secondary);">Aucune trace disponible.</div>'
 
     items = []
     step = 0
@@ -428,7 +428,7 @@ def render_trace(trace: list[dict]) -> str:
             )
 
     return (
-        f'<div style="font-size:14px;font-weight:500;margin-bottom:10px;color:#1a1a1a;">'
+        f'<div style="font-size:14px;font-weight:500;margin-bottom:10px;color:var(--color-text-primary);">'
         f'  Trace de reflexion de l\'agent</div>'
         f'<div style="max-height:600px;overflow-y:auto;padding:8px;">{"".join(items)}</div>'
     )
@@ -464,7 +464,7 @@ def get_history_html() -> str:
     """Genere le HTML de l'historique."""
     _history = _load_history()
     if not _history:
-        return '<div style="padding:40px;text-align:center;color:#666;font-size:14px;">Aucune requete pour le moment.</div>'
+        return '<div style="padding:40px;text-align:center;color:var(--color-text-secondary);font-size:14px;">Aucune requete pour le moment.</div>'
 
     items = []
     for i, entry in enumerate(reversed(_history)):
@@ -484,28 +484,28 @@ def get_history_html() -> str:
         )
 
         items.append(f"""
-        <details style="margin-bottom:8px;border:1px solid #e0e0e0;border-radius:10px;overflow:hidden;">
-          <summary style="padding:12px 16px;cursor:pointer;background:#f5f5f5;
+        <details style="margin-bottom:8px;border:1px solid var(--color-border-tertiary);border-radius:10px;overflow:hidden;">
+          <summary style="padding:12px 16px;cursor:pointer;background:var(--color-background-secondary);
                          display:flex;align-items:center;gap:10px;font-size:14px;">
-            <span style="font-weight:600;color:#1a1a1a;">#{idx}</span>
-            <span style="font-size:12px;color:#666;">{ts}</span>
+            <span style="font-weight:600;color:var(--color-text-primary);">#{idx}</span>
+            <span style="font-size:12px;color:var(--color-text-secondary);">{ts}</span>
             {status_badge}
-            <span style="font-size:12px;color:#666;">{n_tools} tools, {n_interv} interventions, {duration:.0f}s, ${cost:.4f}</span>
-            <span style="margin-left:auto;font-size:12px;color:#666;max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{prompt}</span>
+            <span style="font-size:12px;color:var(--color-text-secondary);">{n_tools} tools, {n_interv} interventions, {duration:.0f}s, ${cost:.4f}</span>
+            <span style="margin-left:auto;font-size:12px;color:var(--color-text-secondary);max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{prompt}</span>
           </summary>
           <div style="padding:16px;">
-            <div style="font-size:13px;font-weight:500;margin-bottom:8px;color:#1a1a1a;">Prompt</div>
-            <div style="padding:10px;border-radius:8px;background:#f5f5f5;font-size:13px;white-space:pre-wrap;margin-bottom:12px;">{entry.get("prompt", "")}</div>
-            <div style="font-size:13px;font-weight:500;margin-bottom:8px;color:#1a1a1a;">Trace ({n_tools} appels MCP)</div>
+            <div style="font-size:13px;font-weight:500;margin-bottom:8px;color:var(--color-text-primary);">Prompt</div>
+            <div style="padding:10px;border-radius:8px;background:var(--color-background-secondary);font-size:13px;white-space:pre-wrap;margin-bottom:12px;">{entry.get("prompt", "")}</div>
+            <div style="font-size:13px;font-weight:500;margin-bottom:8px;color:var(--color-text-primary);">Trace ({n_tools} appels MCP)</div>
             {render_trace(entry.get("trace", []))}
-            <div style="font-size:13px;font-weight:500;margin:12px 0 8px;color:#1a1a1a;">Resultat</div>
+            <div style="font-size:13px;font-weight:500;margin:12px 0 8px;color:var(--color-text-primary);">Resultat</div>
             {entry.get("result_html", "")}
           </div>
         </details>
         """)
 
     return (
-        f'<div style="font-size:13px;color:#666;margin-bottom:12px;">'
+        f'<div style="font-size:13px;color:var(--color-text-secondary);margin-bottom:12px;">'
         f'  {len(_history)} requete(s) en historique</div>'
         + "".join(items)
     )
@@ -516,8 +516,8 @@ def get_history_html() -> str:
 def run_planning_sync(user_input: str, progress=gr.Progress()):
     """Execute l'agent claude -p, rend le resultat + trace + historique."""
 
-    empty = '<div style="padding:20px;color:#666;">Decrivez vos interventions pour commencer.</div>'
-    empty_trace = '<div style="padding:16px;color:#666;">La trace apparaitra ici apres une requete.</div>'
+    empty = '<div style="padding:20px;color:var(--color-text-secondary);">Decrivez vos interventions pour commencer.</div>'
+    empty_trace = '<div style="padding:16px;color:var(--color-text-secondary);">La trace apparaitra ici apres une requete.</div>'
 
     if not user_input.strip():
         return empty, empty_trace, get_history_html()
@@ -547,9 +547,9 @@ def run_planning_sync(user_input: str, progress=gr.Progress()):
             n_interventions = plan.get("nombre_interventions", 0)
             result_html = render_plan(plan)
         else:
-            result_html = f'<div style="padding:16px;white-space:pre-wrap;font-size:14px;color:#1a1a1a;">{raw_result}</div>'
+            result_html = f'<div style="padding:16px;white-space:pre-wrap;font-size:14px;color:var(--color-text-primary);">{raw_result}</div>'
     except json.JSONDecodeError:
-        result_html = f'<div style="padding:16px;white-space:pre-wrap;font-size:14px;color:#1a1a1a;">{raw_result}</div>'
+        result_html = f'<div style="padding:16px;white-space:pre-wrap;font-size:14px;color:var(--color-text-primary);">{raw_result}</div>'
 
     # Rendre la trace
     trace_html = render_trace(trace)
@@ -632,10 +632,10 @@ def create_planning_tab():
 
     gr.HTML("""
     <div style="padding:20px 0 10px;">
-      <h2 style="margin:0;font-size:22px;font-weight:500;color:#1a1a1a;">
+      <h2 style="margin:0;font-size:22px;font-weight:500;color:var(--color-text-primary);">
         Planification de tournee terrain
       </h2>
-      <p style="margin:6px 0 0;font-size:14px;color:#666;">
+      <p style="margin:6px 0 0;font-size:14px;color:var(--color-text-secondary);">
         Agent Claude Opus 4.6 + taxonomie Darwin SCADA + Google Maps
       </p>
     </div>
@@ -661,7 +661,7 @@ def create_planning_tab():
 
         with gr.Column(scale=2):
             output_html = gr.HTML(
-                value='<div style="padding:40px;text-align:center;color:#666;font-size:14px;">'
+                value='<div style="padding:40px;text-align:center;color:var(--color-text-secondary);font-size:14px;">'
                       'Le plan de journee apparaitra ici.</div>'
             )
 

@@ -640,10 +640,10 @@ with gr.Blocks(title="Darwin Explorer") as app:
         with gr.Tab("Planification Tournee"):
             gr.HTML("""
             <div style="padding:20px 0 10px;">
-              <h2 style="margin:0;font-size:22px;font-weight:500;color:#1a1a1a;">
+              <h2 style="margin:0;font-size:22px;font-weight:500;color:var(--color-text-primary);">
                 Planification de tournee terrain
               </h2>
-              <p style="margin:6px 0 0;font-size:14px;color:#666;">
+              <p style="margin:6px 0 0;font-size:14px;color:var(--color-text-secondary);">
                 Agent Claude Opus 4.6 + taxonomie Darwin SCADA + Google Maps
               </p>
             </div>
@@ -667,7 +667,7 @@ with gr.Blocks(title="Darwin Explorer") as app:
 
                 with gr.Column(scale=2):
                     planning_output = gr.HTML(
-                        value='<div style="padding:40px;text-align:center;color:#666;'
+                        value='<div style="padding:40px;text-align:center;color:var(--color-text-secondary);'
                               'font-size:14px;">Le plan de journee apparaitra ici.</div>'
                     )
 
@@ -687,24 +687,24 @@ with gr.Blocks(title="Darwin Explorer") as app:
 
             with gr.Accordion("Trace de reflexion de l'agent", open=False):
                 planning_trace = gr.HTML(
-                    value='<div style="padding:16px;color:#666;font-size:14px;">'
+                    value='<div style="padding:16px;color:var(--color-text-secondary);font-size:14px;">'
                           'La trace apparaitra ici apres une requete.</div>'
                 )
 
         with gr.Tab("Historique Planification"):
             gr.HTML("""
             <div style="padding:20px 0 10px;">
-              <h2 style="margin:0;font-size:22px;font-weight:500;color:#1a1a1a;">
+              <h2 style="margin:0;font-size:22px;font-weight:500;color:var(--color-text-primary);">
                 Historique des planifications
               </h2>
-              <p style="margin:6px 0 0;font-size:14px;color:#666;">
+              <p style="margin:6px 0 0;font-size:14px;color:var(--color-text-secondary);">
                 Prompts, traces MCP et resultats des requetes precedentes
               </p>
             </div>
             """)
             history_refresh_btn = gr.Button("Rafraichir", variant="secondary", size="sm")
             history_output = gr.HTML(
-                value='<div style="padding:40px;text-align:center;color:#666;'
+                value='<div style="padding:40px;text-align:center;color:var(--color-text-secondary);'
                       'font-size:14px;">Aucune requete pour le moment.</div>'
             )
             history_refresh_btn.click(
