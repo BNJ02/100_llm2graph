@@ -19,6 +19,111 @@ from pathlib import Path
 from agent_planification import run_agent_with_trace
 
 
+# ─────────────────────── Coordonnées GPS connues ───────────────────────
+
+COORDS = {
+    # Fermes Darwin
+    "WIF_CAPLA":  (43.0833, 2.1167),
+    "SOF_PEINT":  (44.7333, 5.0167),
+    "WIF_LHERM":  (43.0167, 1.5833),
+    # Villes de départ courantes
+    "toulouse":    (43.6047, 1.4442),
+    "montpellier": (43.6108, 3.8767),
+    "lyon":        (45.7640, 4.8357),
+    "carcassonne": (43.2130, 2.3491),
+    "bordeaux":    (44.8378, -0.5792),
+    "valence":     (44.9334, 4.8924),
+    "paris":       (48.8566, 2.3522),
+    "marseille":   (43.2965, 5.3698),
+    "nantes":      (47.2184, -1.5536),
+    "perpignan":   (42.6887, 2.8948),
+}
+
+
+def _resolve_coords(name: str):
+    """Résout un nom de lieu en (lat, lon) ou None."""
+    # Essai direct (code ferme)
+    if name.upper() in COORDS:
+        return COORDS[name.upper()]
+    # Essai en minuscule (ville)
+    key = name.lower().split(",")[0].strip()
+    if key in COORDS:
+        return COORDS[key]
+    return None
+
+
+def render_map(plan: dict) -> str:
+    """Génère une carte Google Maps Embed avec le trajet."""
+    import os
+    from urllib.parse import quote
+
+    api_key = os.environ.get("GOOGLE_MAPS_API_KEY", "")
+    if not api_key:
+        return ""
+
+    depart = plan.get("depart", "")
+    if not depart:
+        return ""
+
+    itin = plan.get("itineraire", {})
+    ordre = itin.get("ordre_optimise", [])
+    interventions = {iv.get("farm_code"): iv for iv in plan.get("interventions", [])}
+
+    # Construire les waypoints en coordonnées GPS (les noms de fermes ne sont pas des lieux Google)
+    waypoint_coords = []
+    waypoint_labels = []
+    for farm_code in ordre:
+        coords = _resolve_coords(farm_code)
+        if coords:
+            waypoint_coords.append(f"{coords[0]},{coords[1]}")
+            iv = interventions.get(farm_code, {})
+            waypoint_labels.append(iv.get("farm_name", farm_code).split(",")[0])
+
+    if not waypoint_coords:
+        return ""
+
+    # Origin/destination en coordonnées aussi si possible, sinon nom de ville
+    dep_coords = _resolve_coords(depart)
+    origin = f"{dep_coords[0]},{dep_coords[1]}" if dep_coords else f"{depart}, France"
+    destination = origin
+
+    embed_url = (
+        f"https://www.google.com/maps/embed/v1/directions"
+        f"?key={api_key}"
+        f"&origin={quote(origin)}"
+        f"&destination={quote(destination)}"
+        f"&waypoints={quote('|'.join(waypoint_coords))}"
+        f"&mode=driving"
+        f"&language=fr"
+    )
+
+    # Lien pour ouvrir en plein écran (avec coordonnées)
+    all_stops = [origin] + waypoint_coords + [destination]
+    dir_path = "/".join(quote(s) for s in all_stops)
+    maps_url = f"https://www.google.com/maps/dir/{dir_path}"
+
+    route_text = " → ".join([depart] + waypoint_labels + [depart])
+
+    return (
+        f'<div style="margin-bottom:20px;">'
+        f'  <div style="border-radius:12px;overflow:hidden;border:1px solid var(--color-border-tertiary);">'
+        f'    <iframe src="{embed_url}" '
+        f'      style="width:100%;height:420px;border:none;" '
+        f'      allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">'
+        f'    </iframe>'
+        f'  </div>'
+        f'  <div style="display:flex;align-items:center;justify-content:space-between;'
+        f'       margin-top:8px;padding:0 4px;">'
+        f'    <span style="font-size:12px;color:var(--color-text-secondary);">'
+        f'      {route_text}</span>'
+        f'    <a href="{maps_url}" target="_blank" '
+        f'       style="font-size:12px;color:#185FA5;text-decoration:none;font-weight:500;">'
+        f'      Ouvrir dans Google Maps &#8599;</a>'
+        f'  </div>'
+        f'</div>'
+    )
+
+
 # ─────────────────────── Rendu HTML depuis le JSON structuré ───────────────────────
 
 def render_plan(plan: dict) -> str:
@@ -75,6 +180,11 @@ def render_plan(plan: dict) -> str:
             for a in alertes
         )
         html_parts.append(f'<div style="margin-bottom:16px;">{alertes_html}</div>')
+
+    # —— Carte interactive ——
+    map_html = render_map(plan)
+    if map_html:
+        html_parts.append(map_html)
 
     # —— Timeline ——
     timeline = plan.get("timeline", [])
@@ -537,15 +647,16 @@ def run_planning_sync(user_input: str, progress=gr.Progress()):
     result_html = ""
     has_error = False
     n_interventions = 0
+    plan_data = None
     try:
         json_start = raw_result.find("{")
         json_end = raw_result.rfind("}") + 1
         if json_start >= 0 and json_end > json_start:
-            plan = json.loads(raw_result[json_start:json_end])
-            if "error" in plan:
+            plan_data = json.loads(raw_result[json_start:json_end])
+            if "error" in plan_data:
                 has_error = True
-            n_interventions = plan.get("nombre_interventions", 0)
-            result_html = render_plan(plan)
+            n_interventions = plan_data.get("nombre_interventions", 0)
+            result_html = render_plan(plan_data)
         else:
             result_html = f'<div style="padding:16px;white-space:pre-wrap;font-size:14px;color:var(--color-text-primary);">{raw_result}</div>'
     except json.JSONDecodeError:
@@ -566,6 +677,7 @@ def run_planning_sync(user_input: str, progress=gr.Progress()):
         "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "prompt": user_input,
         "trace": trace,
+        "plan_data": plan_data,
         "result_html": result_html,
         "n_tool_calls": n_tool_calls,
         "n_interventions": n_interventions,

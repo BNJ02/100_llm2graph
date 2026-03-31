@@ -1,0 +1,23 @@
+services:
+  vllm-g-v7:
+    image: vllm/vllm-openai:latest
+    container_name: vllm-darwin-G-v7
+    runtime: nvidia
+    shm_size: "4g"
+    ports:
+      - "8100:8000"
+    volumes:
+      - /srv/engie_ext/100_llm2graph/90_models:/models:ro
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=0
+    command: >
+      --model /models/darwin_text2cypher_G_qwen3_4b_instruct_merged_v7
+      --dtype auto
+      --gpu-memory-utilization 0.90
+      --max-model-len 4096
+      --max-num-seqs 32
+      --port 8000
+      --trust-remote-code
+      --enable-auto-tool-choice
+      --tool-call-parser hermes
+    restart: unless-stopped

@@ -1,0 +1,21 @@
+services:
+  vllm-e-v5:
+    image: vllm/vllm-openai:latest
+    container_name: vllm-darwin-E-v5
+    runtime: nvidia
+    shm_size: "4g"
+    ports:
+      - "8100:8000"
+    volumes:
+      - /srv/engie_ext/100_llm2graph/90_models:/models:ro
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=0
+    command: >
+      --model /models/darwin_text2cypher_E_qwen3_4b_merged_v5
+      --dtype auto
+      --gpu-memory-utilization 0.90
+      --max-model-len 4096
+      --max-num-seqs 32
+      --port 8000
+      --trust-remote-code
+    restart: unless-stopped

@@ -11,8 +11,8 @@ from openai import OpenAI
 NEO4J_URI = os.getenv("NEO4J_URI", "bolt://192.168.80.211:7687")
 NEO4J_USER = os.getenv("NEO4J_USER", "neo4j")
 NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD", "darwin2026")
-VLLM_URL = os.getenv("VLLM_URL", "http://192.168.80.211:8200/v1")
-VLLM_MODEL = os.getenv("VLLM_MODEL", "/models/darwin_text2cypher_D_qwen3_8b_merged_v5")
+VLLM_URL = os.getenv("VLLM_URL", "http://192.168.80.211:8100/v1")
+VLLM_MODEL = os.getenv("VLLM_MODEL", "/models/darwin_text2cypher_G_qwen3_4b_instruct_merged_v7")
 
 driver = GraphDatabase.driver(NEO4J_URI, auth=(NEO4J_USER, NEO4J_PASSWORD))
 llm = OpenAI(base_url=VLLM_URL, api_key="dummy")
@@ -248,8 +248,9 @@ def request_llm(question):
     return None, "**Le LLM n'a pas genere de reponse valide.** Essayez de reformuler."
 
 
-# --- SVG Generation (interactive pan/zoom) ---
+# --- ECharts Graph Visualization ---
 def generate_equipment_svg(entity_or_farm):
+    """Generate an interactive ECharts force-directed graph for an entity or farm."""
     is_farm = entity_or_farm.startswith(("WIF_", "SOF_", "GPH_", "BAF_", "HYF_"))
 
     if is_farm:
@@ -281,94 +282,193 @@ def generate_equipment_svg(entity_or_farm):
     groups = {}
     for r in records:
         sig = r["signal"]
-        groups.setdefault(sig, []).append(r["measure"])
+        groups.setdefault(sig, []).append(r)
 
-    cx, cy = 800, 800
-    r_center = 90
-    r_group = 450
-    n_groups = len(groups)
-    vb_size = 1600
+    # Build ECharts nodes and links
+    nodes = []
+    links = []
 
-    svg_parts = []
+    # Central node
+    nodes.append({
+        "name": label,
+        "symbolSize": 70,
+        "category": 0,
+        "itemStyle": {"color": "#1a1a2e", "shadowBlur": 20, "shadowColor": "rgba(26,26,46,0.5)"},
+        "label": {"show": True, "fontSize": 15, "fontWeight": "bold", "color": "#fff"},
+        "tooltip": sublabel,
+    })
 
-    svg_parts.append(f'<circle cx="{cx}" cy="{cy}" r="{r_center}" fill="#2c3e50" />')
-    svg_parts.append(f'<text x="{cx}" y="{cy-8}" text-anchor="middle" font-size="22" '
-                     f'fill="white" font-weight="bold">{label}</text>')
-    if sublabel:
-        svg_parts.append(f'<text x="{cx}" y="{cy+18}" text-anchor="middle" font-size="16" '
-                         f'fill="#bdc3c7">{sublabel}</text>')
+    categories = [{"name": label}]
+    cat_idx = 1
 
-    for i, (sig, measures) in enumerate(sorted(groups.items(), key=lambda x: -len(x[1]))):
-        angle = (2 * math.pi * i / n_groups) - math.pi / 2
-        gx = cx + r_group * math.cos(angle)
-        gy = cy + r_group * math.sin(angle)
+    for sig, measures in sorted(groups.items(), key=lambda x: -len(x[1])):
         color = SIGNAL_COLORS.get(sig, "#95a5a6")
+        categories.append({"name": sig})
 
-        svg_parts.append(f'<line x1="{cx}" y1="{cy}" x2="{gx}" y2="{gy}" '
-                         f'stroke="{color}" stroke-width="3" opacity="0.25" />')
+        # Signal type node (intermediate)
+        sig_node_name = f"{sig} ({len(measures)})"
+        nodes.append({
+            "name": sig_node_name,
+            "symbolSize": 30 + min(len(measures) * 2, 30),
+            "category": cat_idx,
+            "itemStyle": {"color": color, "shadowBlur": 10, "shadowColor": color + "80"},
+            "label": {"show": True, "fontSize": 12, "fontWeight": "bold", "color": "#fff"},
+            "tooltip": f"{sig}: {len(measures)} mesures",
+        })
+        links.append({
+            "source": label,
+            "target": sig_node_name,
+            "lineStyle": {"color": color, "width": 2 + min(len(measures), 6), "opacity": 0.4, "curveness": 0.1},
+        })
 
-        gr_r = min(45 + len(measures) * 3, 80)
-        svg_parts.append(f'<circle cx="{gx}" cy="{gy}" r="{gr_r}" fill="{color}" opacity="0.9" />')
-        svg_parts.append(f'<text x="{gx}" y="{gy-8}" text-anchor="middle" font-size="16" '
-                         f'fill="white" font-weight="bold">{sig}</text>')
-        svg_parts.append(f'<text x="{gx}" y="{gy+14}" text-anchor="middle" font-size="14" '
-                         f'fill="white">{len(measures)} mesures</text>')
+        # Measure nodes
+        for rec in measures:
+            m_name = rec["measure"]
+            n_tags = rec.get("n", "")
+            tooltip_text = f"{m_name}"
+            if n_tags:
+                tooltip_text += f" — {n_tags} tags"
 
-        n_measures = len(measures)
-        spread = min(0.25, 1.5 / max(n_measures, 1))
-        for j, name in enumerate(measures):
-            m_angle = angle + (j - n_measures / 2 + 0.5) * spread
-            dist = r_group + gr_r + 40 + (j % 3) * 30
-            mx = cx + dist * math.cos(m_angle)
-            my = cy + dist * math.sin(m_angle)
+            nodes.append({
+                "name": m_name,
+                "symbolSize": 10,
+                "category": cat_idx,
+                "itemStyle": {"color": color, "opacity": 0.85},
+                "label": {"show": False},
+                "emphasis": {
+                    "label": {"show": True, "fontSize": 13, "fontWeight": "bold", "color": "#333",
+                              "backgroundColor": "#ffffffee", "padding": [4, 8], "borderRadius": 4,
+                              "shadowBlur": 4, "shadowColor": "rgba(0,0,0,0.15)"},
+                    "itemStyle": {"shadowBlur": 15, "shadowColor": color},
+                },
+                "tooltip": tooltip_text,
+            })
+            links.append({
+                "source": sig_node_name,
+                "target": m_name,
+                "lineStyle": {"color": color, "width": 1, "opacity": 0.2, "curveness": 0.15},
+            })
 
-            lx = gx + gr_r * math.cos(m_angle)
-            ly_ = gy + gr_r * math.sin(m_angle)
-            svg_parts.append(f'<line x1="{lx}" y1="{ly_}" x2="{mx}" y2="{my}" '
-                             f'stroke="{color}" stroke-width="1" opacity="0.3" />')
+        cat_idx += 1
 
-            svg_parts.append(f'<circle cx="{mx}" cy="{my}" r="4" fill="{color}" opacity="0.6" />')
-            anchor = "start" if mx > cx else "end"
-            tx = mx + 8 if mx > cx else mx - 8
-            display_name = name if len(name) <= 35 else name[:32] + "..."
-            svg_parts.append(f'<text x="{tx}" y="{my+5}" text-anchor="{anchor}" '
-                             f'font-size="13" fill="#333">{display_name}</text>')
+    nodes_json = json.dumps(nodes, ensure_ascii=False)
+    links_json = json.dumps(links, ensure_ascii=False)
+    categories_json = json.dumps(categories, ensure_ascii=False)
+    n_signals = len(groups)
+    n_measures = len(records)
 
-    svg_content = "\n".join(svg_parts)
-
-    svg_full = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" id="darwin-diagram" '
-        f'viewBox="0 0 {vb_size} {vb_size}" '
-        f'style="font-family:Arial,sans-serif;width:100%;height:100%;">'
-        f'\n{svg_content}\n</svg>'
-    )
-
-    standalone_html = f"""<!DOCTYPE html>
+    html = f"""<!DOCTYPE html>
 <html><head>
-<script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.1/dist/svg-pan-zoom.min.js"></script>
+<meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
 <style>
-  body {{ margin:0; background:#fafafa; overflow:hidden; }}
-  #container {{ width:100vw; height:100vh; }}
-  #info {{ position:fixed; bottom:8px; left:50%; transform:translateX(-50%);
-           font:13px Arial; color:#999; background:rgba(255,255,255,0.8);
-           padding:4px 12px; border-radius:4px; }}
+  * {{ margin:0; padding:0; box-sizing:border-box; }}
+  body {{ background:#0d1117; font-family:'Inter','Segoe UI',system-ui,sans-serif; overflow:hidden; }}
+  #chart {{ width:100vw; height:100vh; }}
+  #header {{
+    position:fixed; top:0; left:0; right:0; z-index:10;
+    background:linear-gradient(180deg,rgba(13,17,23,0.95) 0%,rgba(13,17,23,0) 100%);
+    padding:16px 24px 32px;
+  }}
+  #header h1 {{ font-size:20px; font-weight:600; color:#e6edf3; letter-spacing:-0.3px; }}
+  #header p {{ font-size:13px; color:#7d8590; margin-top:4px; }}
+  #legend {{
+    position:fixed; bottom:16px; left:50%; transform:translateX(-50%); z-index:10;
+    display:flex; gap:12px; flex-wrap:wrap; justify-content:center;
+    background:rgba(13,17,23,0.85); backdrop-filter:blur(8px);
+    padding:10px 20px; border-radius:12px; border:1px solid rgba(255,255,255,0.06);
+  }}
+  .legend-item {{ display:flex; align-items:center; gap:6px; font-size:12px; color:#7d8590; }}
+  .legend-dot {{ width:10px; height:10px; border-radius:50%; }}
+  #hint {{
+    position:fixed; top:60px; right:20px; z-index:10;
+    font-size:11px; color:#484f58; line-height:1.6;
+  }}
 </style>
 </head><body>
-<div id="container">{svg_full}</div>
-<div id="info">Molette = zoom | Clic + glisser = deplacer | Double-clic = reset |
-{n_groups} types de signaux, {len(records)} mesures</div>
+<div id="header">
+  <h1>{label}</h1>
+  <p>{sublabel} — {n_signals} types de signaux, {n_measures} mesures</p>
+</div>
+<div id="hint">
+  Scroll = zoom<br>
+  Clic + glisser = deplacer<br>
+  Survol = details<br>
+  Clic noeud = figer
+</div>
+<div id="chart"></div>
+<div id="legend"></div>
 <script>
-  var pz = svgPanZoom('#darwin-diagram', {{
-    zoomEnabled: true, controlIconsEnabled: true, fit: true, center: true,
-    minZoom: 0.3, maxZoom: 20, zoomScaleSensitivity: 0.3
-  }});
-  document.addEventListener('dblclick', function() {{ pz.resetZoom(); pz.center(); }});
+var chart = echarts.init(document.getElementById('chart'), null, {{renderer:'canvas'}});
+
+var nodes = {nodes_json};
+var links = {links_json};
+var categories = {categories_json};
+
+var option = {{
+  tooltip: {{
+    trigger: 'item',
+    backgroundColor: 'rgba(13,17,23,0.92)',
+    borderColor: 'rgba(255,255,255,0.08)',
+    textStyle: {{ color: '#e6edf3', fontSize: 13 }},
+    padding: [10, 14],
+    extraCssText: 'border-radius:8px;backdrop-filter:blur(8px);box-shadow:0 8px 32px rgba(0,0,0,0.4);',
+    formatter: function(p) {{
+      if (p.dataType === 'node') return '<b>' + p.name + '</b>' + (p.data.tooltip ? '<br/><span style="color:#7d8590">' + p.data.tooltip + '</span>' : '');
+      return '';
+    }}
+  }},
+  animationDuration: 1500,
+  animationEasingUpdate: 'quinticInOut',
+  series: [{{
+    type: 'graph',
+    layout: 'force',
+    data: nodes,
+    links: links,
+    categories: categories,
+    roam: true,
+    draggable: true,
+    force: {{
+      repulsion: [200, 600],
+      gravity: 0.04,
+      edgeLength: [80, 250],
+      friction: 0.15,
+      layoutAnimation: true,
+    }},
+    emphasis: {{
+      focus: 'adjacency',
+      blurScope: 'global',
+      lineStyle: {{ width: 3, opacity: 0.8 }},
+    }},
+    blur: {{
+      itemStyle: {{ opacity: 0.08 }},
+      lineStyle: {{ opacity: 0.03 }},
+    }},
+    lineStyle: {{ curveness: 0.15 }},
+    label: {{ position: 'right', distance: 8 }},
+    scaleLimit: {{ min: 0.3, max: 8 }},
+  }}]
+}};
+
+chart.setOption(option);
+window.addEventListener('resize', function() {{ chart.resize(); }});
+
+// Build legend
+var colors = {json.dumps(SIGNAL_COLORS, ensure_ascii=False)};
+var legendEl = document.getElementById('legend');
+categories.slice(1).forEach(function(c) {{
+  var color = colors[c.name] || '#95a5a6';
+  var item = document.createElement('div');
+  item.className = 'legend-item';
+  item.innerHTML = '<div class="legend-dot" style="background:' + color + '"></div>' + c.name;
+  legendEl.appendChild(item);
+}});
 </script>
 </body></html>"""
 
-    b64 = base64.b64encode(standalone_html.encode()).decode()
+    b64 = base64.b64encode(html.encode()).decode()
     return (f'<iframe src="data:text/html;base64,{b64}" '
-            f'style="width:100%;height:700px;border:1px solid #ddd;border-radius:8px;" '
+            f'style="width:100%;height:750px;border:1px solid rgba(255,255,255,0.06);border-radius:12px;background:#0d1117;" '
             f'sandbox="allow-scripts"></iframe>')
 
 
@@ -590,20 +690,120 @@ from gradio_planning import run_planning_sync, get_history_html, EXAMPLES as PLA
 # --- Interface ---
 with gr.Blocks(title="Darwin Explorer") as app:
 
-    gr.Markdown("""
-    # Darwin Explorer
-    Interrogez la taxonomie SCADA Darwin en langage naturel.
+    gr.HTML("""
+    <div style="
+      text-align:center;
+      padding:40px 20px 32px;
+      border-bottom:1px solid rgba(16,185,129,0.12);
+      margin-bottom:16px;
+      background:linear-gradient(180deg, rgba(16,185,129,0.04) 0%, transparent 100%);
+    ">
+      <h1 style="
+        font-size:34px;
+        font-weight:700;
+        letter-spacing:-1px;
+        margin:0;
+        font-family:'Inter','Segoe UI',system-ui,sans-serif;
+      ">
+        <span style="
+          background:linear-gradient(135deg, #10b981, #34d399, #6ee7b7);
+          -webkit-background-clip:text;
+          -webkit-text-fill-color:transparent;
+        ">Darwin</span>
+        <span style="color:var(--color-text-primary, #e6edf3);">Explorer</span>
+      </h1>
+      <p style="
+        font-size:12px;
+        color:var(--color-text-secondary, #7d8590);
+        margin-top:10px;
+        letter-spacing:3px;
+        text-transform:uppercase;
+        font-family:'JetBrains Mono','Fira Code',monospace;
+      ">taxonomie scada &middot; knowledge graph &middot; llm</p>
+      <div style="
+        display:flex;
+        justify-content:center;
+        gap:10px;
+        margin-top:18px;
+      ">
+        <span style="
+          font-size:11px; padding:4px 14px; border-radius:20px;
+          border:1px solid rgba(16,185,129,0.5); color:#10b981;
+          background:rgba(16,185,129,0.08);
+          font-family:'JetBrains Mono','Fira Code',monospace;
+        ">Neo4j</span>
+        <span style="
+          font-size:11px; padding:4px 14px; border-radius:20px;
+          border:1px solid rgba(16,185,129,0.5); color:#10b981;
+          background:rgba(16,185,129,0.08);
+          font-family:'JetBrains Mono','Fira Code',monospace;
+        ">vLLM</span>
+      </div>
+    </div>
     """)
 
     with gr.Tabs():
         with gr.Tab("Text-to-Cypher"):
+            gr.HTML("""<style>
+              /* === QUESTION CONTAINER — floating illuminated panel === */
+              #darwin-question {
+                background: linear-gradient(160deg, #0c1425 0%, #060d19 60%, #081020 100%) !important;
+                border: none !important;
+                border-radius: 16px !important;
+                padding: 22px 20px 18px !important;
+                position: relative !important;
+                overflow: visible !important;
+                box-shadow:
+                  0 0 6px 1px rgba(16,185,129,0.25),
+                  0 0 16px 4px rgba(16,185,129,0.15),
+                  0 0 36px 8px rgba(16,185,129,0.08),
+                  0 0 72px 16px rgba(16,185,129,0.04),
+                  inset 0 1px 0 0 rgba(16,185,129,0.08),
+                  inset 0 0 20px 0 rgba(16,185,129,0.02) !important;
+              }
+              /* subtle top edge highlight */
+              #darwin-question::before {
+                content: '';
+                position: absolute;
+                top: 0; left: 10%; right: 10%; height: 1px;
+                background: linear-gradient(90deg, transparent, rgba(16,185,129,0.3), transparent);
+                border-radius: 1px;
+              }
+
+              /* === INPUT inside — dark, not white === */
+              #darwin-question textarea,
+              #darwin-question input {
+                background: rgba(255,255,255,0.04) !important;
+                border: 1px solid rgba(255,255,255,0.06) !important;
+                border-radius: 10px !important;
+                color: #cbd5e1 !important;
+                transition: border-color 0.3s ease, box-shadow 0.3s ease !important;
+              }
+              #darwin-question textarea:focus,
+              #darwin-question input:focus {
+                border-color: rgba(16,185,129,0.4) !important;
+                box-shadow: 0 0 0 2px rgba(16,185,129,0.1), 0 0 12px rgba(16,185,129,0.06) !important;
+                outline: none !important;
+              }
+              #darwin-question textarea::placeholder,
+              #darwin-question input::placeholder {
+                color: rgba(255,255,255,0.2) !important;
+              }
+
+              /* === LABEL === */
+              #darwin-question label span,
+              #darwin-question .label-wrap span {
+                color: rgba(255,255,255,0.4) !important;
+              }
+            </style>""")
             with gr.Row():
                 question = gr.Textbox(
                     placeholder="Ex: Quels capteurs de temperature sur le generateur ?",
                     label="Question",
                     scale=4,
+                    elem_id="darwin-question",
                 )
-                bouton = gr.Button("Rechercher", variant="primary", scale=1)
+                bouton = gr.Button("Rechercher", variant="primary", scale=1, elem_id="darwin-search-btn")
 
             gr.Examples(
                 examples=EXAMPLES,
@@ -727,4 +927,35 @@ with gr.Blocks(title="Darwin Explorer") as app:
         show_progress="full",
     )
 
-app.launch(server_name="0.0.0.0", server_port=int(os.getenv("GRADIO_SERVER_PORT", "7860")))
+DARWIN_CSS = """
+/* Question container only — dark card with ambient glow */
+#darwin-question {
+  background: linear-gradient(160deg, #101827, #0c1220, #0e1525) !important;
+  border: 1px solid rgba(16,185,129,0.08) !important;
+  border-radius: 16px !important;
+  padding: 20px !important;
+  overflow: visible !important;
+  box-shadow:
+    0 0 8px 2px rgba(16,185,129,0.12),
+    0 0 24px 4px rgba(16,185,129,0.06),
+    0 0 48px 8px rgba(16,185,129,0.03) !important;
+}
+
+/* Search button */
+#darwin-search-btn {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  border: none !important;
+  border-radius: 10px !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px !important;
+  box-shadow: 0 4px 14px rgba(16,185,129,0.25) !important;
+  transition: all 0.3s ease !important;
+}
+#darwin-search-btn:hover {
+  box-shadow: 0 6px 24px rgba(16,185,129,0.4), 0 0 16px rgba(16,185,129,0.15) !important;
+  transform: translateY(-1px) !important;
+}
+"""
+
+app.launch(server_name="0.0.0.0", server_port=int(os.getenv("GRADIO_SERVER_PORT", "7860")), css=DARWIN_CSS)
