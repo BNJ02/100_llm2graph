@@ -4,7 +4,7 @@ Each function executes a query on Neo4j and returns a JSON string.
 Connection is configurable via environment variables:
     NEO4J_URI      (default: bolt://192.168.80.211:7687)
     NEO4J_USER     (default: neo4j)
-    NEO4J_PASSWORD (default: darwin2026)
+    NEO4J_PASSWORD (from .env)
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ from neo4j.exceptions import (
 
 NEO4J_URI = os.getenv("NEO4J_URI", "bolt://192.168.80.211:7687")
 NEO4J_USER = os.getenv("NEO4J_USER", "neo4j")
-NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD", "darwin2026")
+NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD", "")
 
 _driver = None
 

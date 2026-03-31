@@ -21,7 +21,7 @@ import pytest
 os.environ["VLLM_BASE_URL"] = "http://localhost:8300/v1"
 os.environ["NEO4J_URI"] = "bolt://localhost:7687"
 os.environ["NEO4J_USER"] = "neo4j"
-os.environ["NEO4J_PASSWORD"] = "darwin2026"
+os.environ["NEO4J_PASSWORD"] = ""
 
 sys.path.insert(0, os.path.dirname(__file__))
 

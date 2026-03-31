@@ -10,7 +10,7 @@ import pytest
 
 os.environ.setdefault("NEO4J_URI", "bolt://192.168.80.211:7687")
 os.environ.setdefault("NEO4J_USER", "neo4j")
-os.environ.setdefault("NEO4J_PASSWORD", "darwin2026")
+os.environ.setdefault("NEO4J_PASSWORD", "")
 
 # Import after env vars
 import sys

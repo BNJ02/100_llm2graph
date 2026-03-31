@@ -35,7 +35,7 @@ FastAPI execute les outils et renvoie les resultats au LLM jusqu'a la reponse fi
 | **Endpoint principal** | POST /ask |
 | **Health check** | GET /health |
 | **Docker** | Container `darwin-agent` dans l'incus engie |
-| **Config** | `/srv/engie_ext/100_llm2graph/vast_8b/50_docker/agent/` |
+| **Config** | `/srv/engie_ext/100_llm2graph/50_docker/agent/` |
 
 ---
 
@@ -57,7 +57,7 @@ Le LLM choisit seul quel tool appeler et avec quels arguments.
 
 ```bash
 # Demarrer (Docker)
-cd /srv/engie_ext/100_llm2graph/vast_8b/50_docker/agent
+cd /srv/engie_ext/100_llm2graph/50_docker/agent
 docker compose up -d --build
 
 # Ou demarrer sans Docker (dev)
@@ -158,7 +158,7 @@ print(f"Latence: {data['latency_ms']}ms")
 ## Architecture des fichiers
 
 ```
-vast_8b/
+
 ├── darwin_tools.py      ← les 3 fonctions Python (Neo4j)
 ├── darwin_agent.py      ← la boucle tool calling (vLLM + tools)
 ├── agent_api.py         ← FastAPI POST /ask + GET /health
@@ -180,7 +180,7 @@ vast_8b/
 |----------|--------|-------------|
 | `NEO4J_URI` | bolt://192.168.80.211:7687 | URI Neo4j |
 | `NEO4J_USER` | neo4j | User Neo4j |
-| `NEO4J_PASSWORD` | darwin2026 | Password Neo4j |
+| `NEO4J_PASSWORD` | <voir .env> | Password Neo4j |
 | `VLLM_BASE_URL` | http://192.168.80.211:8100/v1 | URL vLLM |
 | `LANGFUSE_PUBLIC_KEY` | (vide) | Si defini, active le tracing Langfuse |
 | `LANGFUSE_SECRET_KEY` | (vide) | Secret key Langfuse |

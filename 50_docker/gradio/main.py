@@ -12,7 +12,7 @@ from openai import OpenAI
 # --- Configuration ---
 NEO4J_URI = os.getenv("NEO4J_URI", "bolt://192.168.80.211:7687")
 NEO4J_USER = os.getenv("NEO4J_USER", "neo4j")
-NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD", "darwin2026")
+NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD", "")
 VLLM_URL = os.getenv("VLLM_URL", "http://192.168.80.211:8200/v1")
 VLLM_MODEL = os.getenv("VLLM_MODEL", "/models/darwin_text2cypher_D_qwen3_8b_merged_v5")
 
@@ -695,7 +695,7 @@ def traiter_question_v2(question):
     except httpx.ConnectError:
         return (
             f"**Agent FastAPI injoignable sur `{AGENT_API_URL}`**\n\n"
-            f"```\ncd /srv/engie_ext/100_llm2graph/vast_8b/50_docker/agent && docker compose up -d\n```",
+            f"```\ncd /srv/engie_ext/100_llm2graph/50_docker/agent && docker compose up -d\n```",
             "", "", "", "",
         )
     except httpx.ReadTimeout:

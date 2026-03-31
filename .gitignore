@@ -36,3 +36,8 @@ wheels/
 
 # Data artifacts
 *.parquet
+
+# Secrets
+.env
+.env.*
+.claude/

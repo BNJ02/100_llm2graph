@@ -9,7 +9,7 @@ import pytest
 
 os.environ.setdefault("NEO4J_URI", "bolt://192.168.80.211:7687")
 os.environ.setdefault("NEO4J_USER", "neo4j")
-os.environ.setdefault("NEO4J_PASSWORD", "darwin2026")
+os.environ.setdefault("NEO4J_PASSWORD", "")
 os.environ.setdefault("VLLM_BASE_URL", "http://192.168.80.211:8100/v1")
 
 from agent_api import app

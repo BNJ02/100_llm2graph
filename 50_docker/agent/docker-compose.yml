@@ -1,0 +1,10 @@
+services:
+  agent:
+    build:
+      context: /srv/engie_ext/100_llm2graph/50_docker/agent
+      dockerfile: Dockerfile
+    container_name: darwin-agent
+    network_mode: host
+    env_file:
+      - /srv/engie_ext/100_llm2graph/.env
+    restart: unless-stopped
