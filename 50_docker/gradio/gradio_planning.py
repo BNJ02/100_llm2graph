@@ -16,7 +16,7 @@ import json
 import logging
 from datetime import datetime
 from pathlib import Path
-from agent_planification import run_agent_with_trace
+from agent_planification import run_agent_stream
 
 
 # ─────────────────────── Coordonnées GPS connues ───────────────────────

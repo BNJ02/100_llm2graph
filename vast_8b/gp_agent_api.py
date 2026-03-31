@@ -3,6 +3,9 @@
 Serves the agent on port 8200 with CORS enabled for Gradio.
 Uses Langfuse v2 ingestion REST API (compatible with server v2.x).
 
+IMPORTANT: Monkey-patches darwin_agent.SYSTEM_PROMPT and darwin_agent.TOOLS
+to align with the G v7 training prompt (single tool: execute_cypher).
+
 Run:
     python gp_agent_api.py
 """
@@ -25,6 +28,83 @@ from pydantic import BaseModel, Field
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
+
+# ---------------------------------------------------------------------------
+# MONKEY-PATCH: Override agent system prompt & tools to match G v7 training
+# ---------------------------------------------------------------------------
+# The G v7 model was trained with a single tool (execute_cypher) and a specific
+# system prompt. The original darwin_agent.py uses 3 tools and a prompt that
+# says "Commence par search_entity" -- which causes 80% search_entity usage.
+# We override to match what the model learned during fine-tuning.
+
+_V7_SYSTEM_PROMPT = (
+    "Tu es un assistant expert en taxonomie SCADA Darwin pour les energies "
+    "renouvelables. Tu aides les techniciens terrain a interroger la base de "
+    "donnees Neo4j Darwin.\n\n"
+    "Schema du graphe :\n"
+    "(:Farm {{name, technology, n_tags, n_classes}}) -[:HAS_TAG {{n_tags}}]-> "
+    "(:DarwinClass {{name, signal_type, family}})\n"
+    "(:EntityType {{name}}) -[:HAS_CLASS {{signal_type}}]-> (:DarwinClass)\n"
+    "(:DarwinClass) -[:IS_TYPE]-> (:SignalType {{name}})\n"
+    "(:DarwinClass) -[:EQUIVALENT {{reason}}]-> (:DarwinClass)\n\n"
+    "Nodes :\n"
+    "- Farm (788) : parc eolien/solaire/hydro/batterie. Proprietes: name "
+    "(ex: WIF_CAPLA), technology (WIND/SOLAR/HYDRO/BATTERY/OTHER), n_tags, "
+    "n_classes.\n"
+    "  Prefixes: WIF_=eolien, SOF_=solaire, GPH_=hydro, BAF_=batterie.\n"
+    "- EntityType (170) : type d'equipement (WIND_TURBINE, INVERTER, "
+    "GENERATOR...).\n"
+    "- DarwinClass (1007) : mesure/capteur (ActivePower, "
+    "BearingTemperature...).\n"
+    "- SignalType (14) : categorie physique (temperature, voltage, alarm...).\n\n"
+    "Relations :\n"
+    "- (:Farm)-[:HAS_TAG]->(:DarwinClass) : la ferme a des tags de cette "
+    "mesure. n_tags = nombre de tags.\n"
+    "- (:EntityType)-[:HAS_CLASS]->(:DarwinClass) : l'equipement peut avoir "
+    "cette mesure.\n"
+    "- (:DarwinClass)-[:IS_TYPE]->(:SignalType) : la mesure est de ce type "
+    "physique.\n"
+    "- (:DarwinClass)-[:EQUIVALENT]->(:DarwinClass) : synonyme/alias.\n\n"
+    "Utilise l'outil execute_cypher pour interroger la base. Analyse les "
+    "resultats et formule une reponse claire et utile pour un technicien "
+    "terrain. Reponds toujours en francais."
+)
+
+_V7_TOOLS = [
+    {
+        "type": "function",
+        "function": {
+            "name": "execute_cypher",
+            "description": (
+                "Execute une requete Cypher sur la base Neo4j Darwin SCADA. "
+                "Le graphe contient: Farm (788 sites eolien/solaire/hydro), "
+                "EntityType (170 types d equipements), DarwinClass (1007 classes "
+                "de mesures/capteurs), SignalType (14 types de signaux physiques). "
+                "Relations: Farm-[:HAS_TAG]->DarwinClass, "
+                "EntityType-[:HAS_CLASS]->DarwinClass, "
+                "DarwinClass-[:IS_TYPE]->SignalType, "
+                "DarwinClass-[:EQUIVALENT]->DarwinClass."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "type": "string",
+                        "description": "La requete Cypher a executer",
+                    }
+                },
+                "required": ["query"],
+            },
+        },
+    },
+]
+
+darwin_agent.SYSTEM_PROMPT = _V7_SYSTEM_PROMPT
+darwin_agent.TOOLS = _V7_TOOLS
+
+logger.info(
+    "Monkey-patched darwin_agent: SYSTEM_PROMPT (v7 training) + TOOLS (execute_cypher only)"
+)
 
 # ---------------------------------------------------------------------------
 # Langfuse v2 REST tracing
@@ -114,7 +194,7 @@ class HealthResponse(BaseModel):
 app = FastAPI(
     title="Darwin Agent API",
     description="LLM agent with Neo4j tool calling for Darwin graph exploration.",
-    version="0.2.0",
+    version="0.3.0",
 )
 
 app.add_middleware(
@@ -155,6 +235,7 @@ async def ask_endpoint(request: AskRequest) -> AskResponse:
                 for tc in result["tool_calls"]
             ],
             "model": darwin_agent._get_model(),
+            "prompt_version": "v7_training_aligned",
         },
     )
 
