@@ -18,7 +18,7 @@ import time
 from typing import Any
 
 from openai import APIConnectionError, APITimeoutError, OpenAI
-from vast_8b_darwin_tools import TOOL_REGISTRY
+from darwin_tools import TOOL_REGISTRY
 
 logger = logging.getLogger(__name__)
 

@@ -804,6 +804,34 @@ with gr.Blocks(title="Darwin Explorer") as app:
                 )
                 bouton = gr.Button("Rechercher", variant="primary", scale=1, elem_id="darwin-search-btn")
 
+            # Robot mascot (iframe pour que les scripts fonctionnent)
+            robot_html = """<!DOCTYPE html>
+<html><head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+<style>
+  *{margin:0;padding:0;}
+  body{background:transparent;display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden;}
+  #robot{width:80px;height:80px;}
+</style>
+</head><body>
+<div id="robot"></div>
+<script>
+  lottie.loadAnimation({
+    container: document.getElementById('robot'),
+    renderer: 'svg',
+    loop: true,
+    autoplay: true,
+    path: 'https://assets2.lottiefiles.com/packages/lf20_GbabwrUY2k.json'
+  });
+</script>
+</body></html>"""
+            robot_b64 = base64.b64encode(robot_html.encode()).decode()
+            gr.HTML(
+                f'<iframe src="data:text/html;base64,{robot_b64}" '
+                f'style="width:100%;max-width:120px;height:100px;border:none;display:block;margin:8px auto 0;" '
+                f'sandbox="allow-scripts allow-same-origin"></iframe>'
+            )
+
             gr.Examples(
                 examples=EXAMPLES,
                 inputs=question,
@@ -814,15 +842,27 @@ with gr.Blocks(title="Darwin Explorer") as app:
             with gr.Group(elem_id="darwin-response-card"):
                 gr.HTML("""
                 <div style="
-                  font-size:15px;
-                  font-weight:500;
-                  color:#1e293b;
-                  letter-spacing:-0.2px;
-                  padding-bottom:10px;
-                  margin-bottom:4px;
+                  display:flex;
+                  align-items:center;
+                  gap:10px;
+                  padding-bottom:14px;
+                  margin-bottom:8px;
                   border-bottom:1px solid #f1f5f9;
-                  font-family:'Inter','Segoe UI',system-ui,sans-serif;
-                ">Reponse</div>
+                ">
+                  <div style="
+                    width:4px; height:20px;
+                    background:linear-gradient(180deg, #10b981, #059669);
+                    border-radius:2px;
+                  "></div>
+                  <span style="
+                    font-size:14px;
+                    font-weight:600;
+                    color:#1e293b;
+                    letter-spacing:0.5px;
+                    text-transform:uppercase;
+                    font-family:'Inter','Segoe UI',system-ui,sans-serif;
+                  ">Reponse</span>
+                </div>
                 """)
                 reponse_output = gr.Markdown(elem_id="darwin-response-text")
 
@@ -896,10 +936,10 @@ with gr.Blocks(title="Darwin Explorer") as app:
                 ],
             )
 
-            with gr.Accordion("Trace de reflexion de l'agent", open=False):
+            with gr.Accordion("Trace de reflexion de l'agent (temps reel)", open=True):
                 planning_trace = gr.HTML(
                     value='<div style="padding:16px;color:var(--color-text-secondary);font-size:14px;">'
-                          'La trace apparaitra ici apres une requete.</div>'
+                          'La trace apparaitra ici en temps reel pendant l\'execution.</div>'
                 )
 
         with gr.Tab("Historique Planification"):
@@ -929,23 +969,23 @@ with gr.Blocks(title="Darwin Explorer") as app:
         fn=run_planning_sync,
         inputs=[planning_input],
         outputs=[planning_output, planning_trace, history_output],
-        show_progress="full",
     )
     planning_input.submit(
         fn=run_planning_sync,
         inputs=[planning_input],
         outputs=[planning_output, planning_trace, history_output],
-        show_progress="full",
     )
 
 DARWIN_CSS = """
+/* Response card — white clean card */
 #darwin-response-card {
   background: #ffffff !important;
-  border: 1px solid rgba(0,0,0,0.06) !important;
-  border-radius: 14px !important;
-  padding: 22px 26px !important;
-  margin-top: 16px !important;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.03), 0 2px 8px rgba(0,0,0,0.02) !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 16px !important;
+  padding: 28px 32px !important;
+  margin: 24px auto 0 !important;
+  max-width: 90% !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04) !important;
 }
 #darwin-response-card > div {
   background: transparent !important;
@@ -953,29 +993,26 @@ DARWIN_CSS = """
   box-shadow: none !important;
 }
 #darwin-response-text {
-  line-height: 1.8 !important;
+  line-height: 1.85 !important;
   font-size: 14.5px !important;
   color: #1e293b !important;
-  letter-spacing: -0.1px !important;
+  padding: 16px 36px !important;
 }
 #darwin-response-text p {
   margin-bottom: 12px !important;
 }
 #darwin-response-text strong {
   color: #0f172a !important;
-  font-weight: 600 !important;
 }
 #darwin-response-text li {
   margin-bottom: 8px !important;
-  padding-left: 4px !important;
 }
 #darwin-response-text code {
   background: #f0fdf4 !important;
   color: #059669 !important;
-  padding: 2px 7px !important;
-  border-radius: 5px !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
   font-size: 13px !important;
-  border: 1px solid rgba(16,185,129,0.1) !important;
 }
 #darwin-question {
   background: #020617 !important;

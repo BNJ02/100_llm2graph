@@ -537,10 +537,18 @@ def render_trace(trace: list[dict]) -> str:
                 f'</div>'
             )
 
+    # id unique pour que le JS scroll toujours vers l'ancre en bas
+    import random
+    uid = random.randint(1000, 9999)
     return (
         f'<div style="font-size:14px;font-weight:500;margin-bottom:10px;color:var(--color-text-primary);">'
         f'  Trace de reflexion de l\'agent</div>'
-        f'<div style="max-height:600px;overflow-y:auto;padding:8px;">{"".join(items)}</div>'
+        f'<div id="trace-scroll-{uid}" style="max-height:600px;overflow-y:auto;padding:8px;">'
+        f'  {"".join(items)}'
+        f'  <div id="trace-bottom-{uid}"></div>'
+        f'</div>'
+        f'<script>document.getElementById("trace-scroll-{uid}").scrollTop='
+        f'document.getElementById("trace-scroll-{uid}").scrollHeight;</script>'
     )
 
 
@@ -623,25 +631,55 @@ def get_history_html() -> str:
 
 # ─────────────────────── Handler Gradio ───────────────────────
 
-def run_planning_sync(user_input: str, progress=gr.Progress()):
-    """Execute l'agent claude -p, rend le resultat + trace + historique."""
+def run_planning_sync(user_input: str):
+    """Générateur Gradio : yield (plan_html, trace_html, history_html) en temps réel."""
 
     empty = '<div style="padding:20px;color:var(--color-text-secondary);">Decrivez vos interventions pour commencer.</div>'
     empty_trace = '<div style="padding:16px;color:var(--color-text-secondary);">La trace apparaitra ici apres une requete.</div>'
 
     if not user_input.strip():
-        return empty, empty_trace, get_history_html()
+        yield empty, empty_trace, get_history_html()
+        return
 
-    def on_status(msg):
-        progress(0.5, desc=msg)
+    import time
+    t0 = time.time()
+
+    # Afficher un état initial "en cours"
+    loading = (
+        '<div style="padding:40px;text-align:center;color:var(--color-text-secondary);font-size:14px;">'
+        '&#9203; Agent en cours de reflexion... 0s</div>'
+    )
+    yield loading, empty_trace, get_history_html()
+
+    final_text = None
+    final_trace = []
 
     try:
-        progress(0.1, desc="Lancement de l'agent...")
-        raw_result, trace = run_agent_with_trace(user_input, on_status)
-        progress(0.9, desc="Rendu...")
+        for trace, text in run_agent_stream(user_input):
+            final_trace = trace
+            elapsed = int(time.time() - t0)
+            mins, secs = divmod(elapsed, 60)
+            chrono = f"{mins}m{secs:02d}s" if mins else f"{secs}s"
+            # Mettre à jour la trace en temps réel
+            trace_html = render_trace(trace)
+            if text is not None:
+                # Terminé
+                final_text = text
+            else:
+                # Encore en cours
+                n_tools = sum(1 for t in trace if t.get("type") == "tool_call")
+                loading_msg = (
+                    f'<div style="padding:40px;text-align:center;color:var(--color-text-secondary);font-size:14px;">'
+                    f'&#9203; Agent en cours... {n_tools} outil(s) appele(s) — {chrono}</div>'
+                )
+                yield loading_msg, trace_html, get_history_html()
     except Exception as e:
         err_html = f'<div style="padding:20px;color:#c0392b;">Erreur agent : {str(e)}</div>'
-        return err_html, empty_trace, get_history_html()
+        yield err_html, render_trace(final_trace), get_history_html()
+        return
+
+    if final_text is None:
+        final_text = json.dumps({"error": "Réponse vide"})
 
     # Rendre le plan
     result_html = ""
@@ -649,34 +687,33 @@ def run_planning_sync(user_input: str, progress=gr.Progress()):
     n_interventions = 0
     plan_data = None
     try:
-        json_start = raw_result.find("{")
-        json_end = raw_result.rfind("}") + 1
+        json_start = final_text.find("{")
+        json_end = final_text.rfind("}") + 1
         if json_start >= 0 and json_end > json_start:
-            plan_data = json.loads(raw_result[json_start:json_end])
+            plan_data = json.loads(final_text[json_start:json_end])
             if "error" in plan_data:
                 has_error = True
             n_interventions = plan_data.get("nombre_interventions", 0)
             result_html = render_plan(plan_data)
         else:
-            result_html = f'<div style="padding:16px;white-space:pre-wrap;font-size:14px;color:var(--color-text-primary);">{raw_result}</div>'
+            result_html = f'<div style="padding:16px;white-space:pre-wrap;font-size:14px;color:var(--color-text-primary);">{final_text}</div>'
     except json.JSONDecodeError:
-        result_html = f'<div style="padding:16px;white-space:pre-wrap;font-size:14px;color:var(--color-text-primary);">{raw_result}</div>'
+        result_html = f'<div style="padding:16px;white-space:pre-wrap;font-size:14px;color:var(--color-text-primary);">{final_text}</div>'
 
-    # Rendre la trace
-    trace_html = render_trace(trace)
+    trace_html = render_trace(final_trace)
 
-    # Extraire les stats de la trace
-    n_tool_calls = sum(1 for t in trace if t.get("type") == "tool_call")
-    result_entry = next((t for t in trace if t.get("type") == "result"), {})
+    # Stats pour l'historique
+    n_tool_calls = sum(1 for t in final_trace if t.get("type") == "tool_call")
+    result_entry = next((t for t in final_trace if t.get("type") == "result"), {})
     duration_s = result_entry.get("duration_ms", 0) / 1000
     cost_usd = result_entry.get("cost_usd", 0)
 
-    # Sauver en historique (persistant sur disque)
+    # Sauver en historique
     history = _load_history()
     history.append({
         "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "prompt": user_input,
-        "trace": trace,
+        "trace": final_trace,
         "plan_data": plan_data,
         "result_html": result_html,
         "n_tool_calls": n_tool_calls,
@@ -687,7 +724,7 @@ def run_planning_sync(user_input: str, progress=gr.Progress()):
     })
     _save_history(history)
 
-    return result_html, trace_html, get_history_html()
+    yield result_html, trace_html, get_history_html()
 
 
 # ─────────────────────── Construction de l'onglet ───────────────────────

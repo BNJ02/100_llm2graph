@@ -4,9 +4,9 @@ Serves the agent on port 8200 with CORS enabled for Gradio.
 Optional Langfuse tracing when LANGFUSE_PUBLIC_KEY is set.
 
 Run:
-    uvicorn vast_8b_agent_api:app --host 0.0.0.0 --port 8200
+    uvicorn agent_api:app --host 0.0.0.0 --port 8200
     # or
-    python vast_8b_agent_api.py
+    python agent_api.py
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ import os
 import time
 from typing import Any
 
-import vast_8b_darwin_agent as darwin_agent
+import darwin_agent
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
