@@ -1,0 +1,1215 @@
+{
+  "model": "G_v7_baseline",
+  "session": "G_v7_baseline_121132",
+  "n": 80,
+  "exact_match_pct": 5.0,
+  "error_pct": 2.5,
+  "avg_latency_ms": 1047,
+  "results": [
+    {
+      "i": 0,
+      "question": "Mesures disponibles sur SOF_USSCI",
+      "answer": "La requete a retourne 5 resultat(s). Voici les premiers :\n- farm: SOF_USSCI, technology: SOLAR, n_tags: 7, signals_by_type: {'current': 7, 'voltage': 7}\n- farm: SOF_USSCI, technology: SOLAR, n_tags: 18, signals_by_type: {'temperature': 18}\n- farm: SOF_USSCI, technology: SOLAR, n_tags: 1, signals_by_type: {'wind_speed': 1, 'alarm': 1, 'wind_direction': 1, 'angle': 1, 'frequency': 1}\n- farm: SOF_USSCI, technology: SOLAR, n_tags: 6, signals_by_type: {'other': 6}\n- farm: SOF_USSCI, technology: SOLAR, n_tags: 3, signals_by_type: {'power_reactive': 3, 'irradiance': 3, 'status': 3}\n... et 1 autres resultats.",
+      "cypher": "",
+      "expected_cypher": "MATCH (f:Farm {name: \"SOF_USSCI\"})-[:HAS_TAG]->(d:DarwinClass)\nRETURN d.name AS capteur, d.signal_type AS type\nORDER BY d.signal_type, d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "get_farm_info"
+      ],
+      "latency_ms": 4110,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 1,
+      "question": "Combien de DarwinClass (mesures) existent au total ?",
+      "answer": "La requete a retourne 1 resultat(s) :\n- nombre: 1007",
+      "cypher": "MATCH (d:DarwinClass)\nRETURN count(d) AS nombre;",
+      "expected_cypher": "MATCH (d:DarwinClass)\nRETURN count(d) AS nombre;",
+      "exact_match": true,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "execute_cypher"
+      ],
+      "latency_ms": 723,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 2,
+      "question": "On planifie une inspection de la chambre de mise en charge, quels capteurs ?",
+      "answer": "La requete n'a retourne aucun resultat. Il est possible que les entites ou farms recherchees n'existent pas dans le graphe.",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"SURGE_TANK\"})-[:HAS_CLASS]->(d:DarwinClass)\nRETURN d.name AS capteur, d.signal_type AS type\nORDER BY d.signal_type, d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 687,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 3,
+      "question": "Donne-moi les mesures de puissance active sur l'onduleur",
+      "answer": "La requete a retourne 2 resultat(s) :\n- label: EntityType, name: INVERTER, n_classes: 254\n- label: EntityType, name: INVERTER_BESS, n_classes: 13",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"INVERTER\"})-[:HAS_CLASS]->(d:DarwinClass)-[:IS_TYPE]->(s:SignalType {name: \"power_active\"})\nRETURN d.name AS capteur\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 935,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 4,
+      "question": "Combien de capteurs differents a le transfo ?",
+      "answer": "La recherche a retourne 3 resultat(s) :\n- label: EntityType, name: AUX_MV_DOUBLE_TRANSFORMER, n_classes: 1\n- label: EntityType, name: ITS_TRANSFORMER, n_classes: 2\n- label: EntityType, name: TRANSFORMER, n_classes: 26",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"TRANSFORMER\"})-[:HAS_CLASS]->(d:DarwinClass)\nRETURN count(d) AS nombre;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 1095,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 5,
+      "question": "Donne-moi les mesures de puissance active sur le poste",
+      "answer": "La requete n'a retourne aucun resultat. Il est possible que les entites ou farms recherchees n'existent pas dans le graphe.",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"GRID_STATION\"})-[:HAS_CLASS]->(d:DarwinClass)-[:IS_TYPE]->(s:SignalType {name: \"power_active\"})\nRETURN d.name AS capteur\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 660,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 6,
+      "question": "Quels capteurs de l'onduleur BESS existent ?",
+      "answer": "La recherche a retourne 3 resultat(s) :\n- label: EntityType, name: INVERTER_BESS, n_classes: 13\n- label: EntityType, name: INVERTER_BESS_PV, n_classes: 46\n- label: EntityType, name: ITS_BESS, n_classes: 6",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"INVERTER_BESS\"})-[:HAS_CLASS]->(d:DarwinClass)\nRETURN d.name AS capteur, d.signal_type AS type\nORDER BY d.signal_type, d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 1147,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 7,
+      "question": "Le pitch est bloque, quels capteurs de pitch existent ?",
+      "answer": "La requete n'a retourne aucun resultat. Il est possible que les entites ou farms recherchees n'existent pas dans le graphe.",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"WIND_TURBINE\"})-[:HAS_CLASS]->(d:DarwinClass)\nWHERE d.name CONTAINS \"Pitch\"\nRETURN d.name AS capteur, d.signal_type AS type\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 651,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 8,
+      "question": "Quels equipements contiennent 'MV' dans leur nom ?",
+      "answer": "La recherche a retourne 20 resultat(s). Voici les premiers :\n- label: EntityType, name: AUX_MV_CIRCUIT_BREAKER, n_classes: 2\n- label: EntityType, name: AUX_MV_DOUBLE_TRANSFORMER, n_classes: 1\n- label: EntityType, name: AUX_MV_SWITCHING_DEVICE_DISCONNECTOR, n_classes: 2\n- label: EntityType, name: AUX_MV_SWITCHING_DEVICE_FUSE, n_classes: 1\n- label: EntityType, name: AUX_MV_SWITCHING_DEVICE_GROUND, n_classes: 2\n... et 15 autres resultats.",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType)\nWHERE e.name CONTAINS \"MV\"\nRETURN e.name AS equipement\nORDER BY e.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 1992,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 9,
+      "question": "Quels capteurs sont liés à les pales dans la taxonomie Darwin ?",
+      "answer": "La requete n'a retourne aucun resultat. Il est possible que les entites ou farms recherchees n'existent pas dans le graphe.",
+      "cypher": "",
+      "expected_cypher": "MATCH (d:DarwinClass)\nWHERE d.name CONTAINS \"Blade\"\nRETURN d.name AS capteur, d.signal_type AS type\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 661,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 10,
+      "question": "Quels equipements contiennent 'FEEDER' dans leur nom ?",
+      "answer": "La recherche a retourne 16 resultat(s). Voici les premiers :\n- label: EntityType, name: AUX_MEDIUM_VOLTAGE_FEEDER, n_classes: 19\n- label: EntityType, name: CAP_MEDIUM_VOLTAGE_FEEDER, n_classes: 19\n- label: EntityType, name: ETH_MEDIUM_VOLTAGE_FEEDER, n_classes: 13\n- label: EntityType, name: FD_MEDIUM_VOLTAGE_FEEDER, n_classes: 19\n- label: EntityType, name: FEEDER, n_classes: 19\n... et 11 autres resultats.",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType)\nWHERE e.name CONTAINS \"FEEDER\"\nRETURN e.name AS equipement\nORDER BY e.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 1901,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 11,
+      "question": "Combien de capteurs differents a un onduleur ?",
+      "answer": "La recherche a retourne 3 resultat(s) :\n- label: EntityType, name: INVERTER, n_classes: 254\n- label: EntityType, name: INVERTER_BESS, n_classes: 13\n- label: EntityType, name: INVERTER_BESS_PV, n_classes: 46",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"INVERTER\"})-[:HAS_CLASS]->(d:DarwinClass)\nRETURN count(d) AS nombre;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 1189,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 12,
+      "question": "Combien de fermes ont des capteurs de frequence ?",
+      "answer": "La requete n'a retourne aucun resultat. Il est possible que les entites ou fermes recherchees n'existent pas dans le graphe.",
+      "cypher": "",
+      "expected_cypher": "MATCH (f:Farm)-[:HAS_TAG]->(d:DarwinClass)-[:IS_TYPE]->(s:SignalType {name: \"frequency\"})\nRETURN count(DISTINCT f) AS nb_fermes_avec_frequence;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 689,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 13,
+      "question": "Quels types de signaux sont présents sur un powerblock ?",
+      "answer": "La recherche a retourne 1 resultat(s) :\n- EntityType: POWERBLOCK (123 classes)",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"POWERBLOCK\"})-[:HAS_CLASS]->(d:DarwinClass)-[:IS_TYPE]->(s:SignalType)\nRETURN DISTINCT s.name AS type, count(d) AS n\nORDER BY n DESC;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 571,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 14,
+      "question": "Quelles DarwinClass ne sont presentes sur aucune ferme ?",
+      "answer": "Erreur LLM inattendue: BadRequestError: Error code: 400 - {'error': {'message': \"This model's maximum context length is 4096 tokens. However, you requested 2048 output tokens and your prompt contains at least 2049 input tokens, for a total of at least 4097 tokens. Please reduce the length of the input prompt or the number of requested output tokens. (parameter=input_tokens, value=2049)\", 'type': 'BadRequestError', 'param': 'input_tokens', 'code': 400}}",
+      "cypher": "MATCH (d:DarwinClass)\nWHERE NOT EXISTS {\n  MATCH (f:Farm)-[:HAS_TAG]->(d)\n}\nRETURN d.name AS mesure_absente\nORDER BY d.name;",
+      "expected_cypher": "MATCH (d:DarwinClass)\nWHERE NOT EXISTS {\n  MATCH (f:Farm)-[:HAS_TAG]->(d)\n}\nRETURN d.name AS mesure_orpheline, d.signal_type AS type\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "execute_cypher"
+      ],
+      "latency_ms": 880,
+      "n_iterations": 2,
+      "error": true
+    },
+    {
+      "i": 15,
+      "question": "Quelles fermes ont des capteurs de puissance reactive mais pas de puissance active ?",
+      "answer": "La requete a retourne 5 resultat(s) :\n- label: EntityType, name: HYDRAULIC_POWER_UNIT, n_classes: 1\n- label: EntityType, name: OVERPOWER_PROTECTION, n_classes: 1\n- label: EntityType, name: POWERBLOCK, n_classes: 123\n- label: EntityType, name: POWERPLANT, n_classes: 4\n- label: EntityType, name: UNINTERRUPTIBLE_POWER_SUPPLY, n_classes: 10",
+      "cypher": "",
+      "expected_cypher": "MATCH (f:Farm)-[:HAS_TAG]->(d:DarwinClass)\nWHERE d.signal_type = \"power_reactive\"\nWITH DISTINCT f\nWHERE NOT EXISTS {\n  MATCH (f)-[:HAS_TAG]->(d2:DarwinClass)\n  WHERE d2.signal_type = \"power_active\"\n}\nRETURN f.name AS ferme, f.technology AS techno\nORDER BY f.name;",
+      "exact_match": false,
+      "n_tool_calls": 3,
+      "tool_names": [
+        "search_entity",
+        "search_entity",
+        "search_entity"
+      ],
+      "latency_ms": 2129,
+      "n_iterations": 4,
+      "error": false
+    },
+    {
+      "i": 16,
+      "question": "Pour chaque technologie, combien de fermes mesurent la temperature ?",
+      "answer": "La requete a retourne 0 resultat(s). Recherche un autre mot-clé ?",
+      "cypher": "",
+      "expected_cypher": "MATCH (f:Farm)-[:HAS_TAG]->(d:DarwinClass)-[:IS_TYPE]->(:SignalType {name: \"temperature\"})\nRETURN f.technology AS technologie, count(DISTINCT f) AS nb_fermes\nORDER BY nb_fermes DESC;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 525,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 17,
+      "question": "Quelles mesures de debit d'eau sont sur GPH_BRETD ?",
+      "answer": "La requete a retourne 1 resultat(s) :\n- Farm: GPH_BRETD (HYDRO)",
+      "cypher": "",
+      "expected_cypher": "MATCH (f:Farm {name: \"GPH_BRETD\"})-[:HAS_TAG]->(d:DarwinClass)\nWHERE d.name CONTAINS \"Waterflow\" OR d.name CONTAINS \"Water\"\nRETURN d.name AS capteur\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 641,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 18,
+      "question": "Quelles mesures existent sur la ferme WIF_INSE4 ?",
+      "answer": "La requete a retourne 5 resultat(s) :\n- farm: WIF_INSE4, technology: WIND, n_tags: 9, signals_by_type: {'other': 9}\n- farm: WIF_INSE4, technology: WIND, n_tags: 4, signals_by_type: {'status': 4, 'current': 4}\n- farm: WIF_INSE4, technology: WIND, n_tags: 12, signals_by_type: {'temperature': 12}\n- farm: WIF_INSE4, technology: WIND, n_tags: 1, signals_by_type: {'power_active': 1, 'power_reactive': 1, 'frequency': 1, 'alarm': 1, 'wind_direction': 1, 'wind_speed': 1}\n- farm: WIF_INSE4, technology: WIND, n_tags: 3, signals_by_type: {'voltage': 3, 'energy': 3}",
+      "cypher": "",
+      "expected_cypher": "MATCH (f:Farm {name: \"WIF_INSE4\"})-[:HAS_TAG]->(d:DarwinClass)\nRETURN d.name AS capteur, d.signal_type AS type\nORDER BY d.signal_type, d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "get_farm_info"
+      ],
+      "latency_ms": 2928,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 19,
+      "question": "Liste les mesures d'énergie sur un poste de livraison.",
+      "answer": "La requete n'a retourne aucun resultat. Il est possible que les entites ou mesures recherchees n'existent pas dans le graphe.",
+      "cypher": "MATCH (e:EntityType {name: \"GRID_STATION\"})-[:HAS_CLASS]->(d:DarwinClass)-[:IS_TYPE]->(s:SignalType {name: \"ENERGY\"})\nRETURN d.name AS mesure\nORDER BY d.name;",
+      "expected_cypher": "MATCH (e:EntityType {name: \"GRID_STATION\"})-[:HAS_CLASS]->(d:DarwinClass)-[:IS_TYPE]->(s:SignalType {name: \"energy\"})\nRETURN d.name AS capteur\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 2,
+      "tool_names": [
+        "search_entity",
+        "execute_cypher"
+      ],
+      "latency_ms": 1629,
+      "n_iterations": 3,
+      "error": false
+    },
+    {
+      "i": 20,
+      "question": "Y a-t-il des capteurs sur le dessableur ?",
+      "answer": "La requete n'a retourne aucun resultat. Il est possible que les entites ou farms recherchees n'existent pas dans le graphe.",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"WATER_INTAKE_DESANDER\"})-[:HAS_CLASS]->(d:DarwinClass)\nRETURN d.name AS capteur, d.signal_type AS type\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 655,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 21,
+      "question": "L'onduleur est en defaut, quels capteurs d'etat et d'alarme verifier ?",
+      "answer": "La recherche a retourne 2 resultat(s) :\n- label: EntityType, name: INVERTER, n_classes: 254\n- label: EntityType, name: INVERTER_BESS, n_classes: 13",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"INVERTER\"})-[:HAS_CLASS]->(d:DarwinClass)\nWHERE d.signal_type IN [\"alarm\", \"status\"]\nRETURN d.name AS capteur, d.signal_type AS type\nORDER BY d.signal_type, d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 917,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 22,
+      "question": "Quel équipement possède la DarwinClass AcCurrentI1 ?",
+      "answer": "La requete a retourne 28 resultat(s). Voici les premiers :\n- equipement: AUX_MEDIUM_VOLTAGE_FEEDER\n- equipement: CAP_MEDIUM_VOLTAGE_FEEDER\n- equipement: ELEC_SUBSTATION_ELECTRICAL_METER\n- equipement: ETH_MEDIUM_VOLTAGE_FEEDER\n- equipement: FD_MEDIUM_VOLTAGE_FEEDER\n... et 23 autres resultats.",
+      "cypher": "MATCH (e:EntityType)-[:HAS_CLASS]->(d:DarwinClass {name: \"AcCurrentI1\"})\nRETURN e.name AS equipement\nORDER BY e.name;",
+      "expected_cypher": "MATCH (e:EntityType)-[:HAS_CLASS]->(d:DarwinClass {name: \"AcCurrentI1\"})\nRETURN e.name AS equipement\nORDER BY e.name;",
+      "exact_match": true,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "execute_cypher"
+      ],
+      "latency_ms": 1852,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 23,
+      "question": "Quelles mesures contiennent le mot 'eau' dans leur nom ?",
+      "answer": "La requete n'a retourne aucun resultat. Il est possible que les entites ou farms recherchees n'existent pas dans le graphe.",
+      "cypher": "",
+      "expected_cypher": "MATCH (d:DarwinClass)\nWHERE d.name CONTAINS \"Water\"\nRETURN d.name AS capteur, d.signal_type AS type\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 669,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 24,
+      "question": "Quelles mesures contiennent le mot 'roulement' dans leur nom ?",
+      "answer": "La requete n'a retourne aucun resultat. Il est possible que les entites ou farms recherchees n'existent pas dans le graphe.",
+      "cypher": "",
+      "expected_cypher": "MATCH (d:DarwinClass)\nWHERE d.name CONTAINS \"Bearing\"\nRETURN d.name AS capteur, d.signal_type AS type\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 664,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 25,
+      "question": "Combien de mesures au total dans la taxonomie ?",
+      "answer": "La requete a retourne 1 resultat(s) :\n- nombre_mesures: 2136",
+      "cypher": "MATCH (e:EntityType)-[:HAS_CLASS]->(d:DarwinClass)\nRETURN count(d) AS nombre_mesures;",
+      "expected_cypher": "MATCH (d:DarwinClass)\nRETURN count(d) AS nombre_total_mesures;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "execute_cypher"
+      ],
+      "latency_ms": 910,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 26,
+      "question": "Quelles mesures sont communes entre poste de livraison (GRID_STATION) et feeder (FEEDER) ?",
+      "answer": "La requete a retourne 15 resultat(s). Voici les premiers :\n- label: EntityType, name: GRID_STATION, n_classes: 154\n- label: EntityType, name: AUX_MEDIUM_VOLTAGE_FEEDER, n_classes: 19\n- label: EntityType, name: CAP_MEDIUM_VOLTAGE_FEEDER, n_classes: 19\n- label: EntityType, name: ETH_MEDIUM_VOLTAGE_FEEDER, n_classes: 13\n- label: EntityType, name: FD_MEDIUM_VOLTAGE_FEEDER, n_classes: 19\n... et 10 autres resultats.",
+      "cypher": "",
+      "expected_cypher": "MATCH (e1:EntityType {name: \"GRID_STATION\"})-[:HAS_CLASS]->(d:DarwinClass)<-[:HAS_CLASS]-(e2:EntityType {name: \"FEEDER\"})\nRETURN d.name AS mesure_commune, d.signal_type AS type\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 2,
+      "tool_names": [
+        "search_entity",
+        "search_entity"
+      ],
+      "latency_ms": 2225,
+      "n_iterations": 3,
+      "error": false
+    },
+    {
+      "i": 27,
+      "question": "Quels equipements contiennent 'HV' dans leur nom ?",
+      "answer": "La recherche a retourne 14 resultat(s). Voici les premiers :\n- label: EntityType, name: LINE_EHV_CIRCUIT_BREAKER, n_classes: 2\n- label: EntityType, name: LINE_EHV_SWITCHING_DEVICE_DISCONNECTOR, n_classes: 2\n- label: EntityType, name: LINE_EHV_SWITCHING_DEVICE_FUSE, n_classes: 1\n- label: EntityType, name: LINE_EHV_SWITCHING_DEVICE_GROUND, n_classes: 2\n- label: EntityType, name: LINE_HV_CIRCUIT_BREAKER, n_classes: 2\n... et 9 autres resultats.",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType)\nWHERE e.name CONTAINS \"HV\"\nRETURN e.name AS equipement\nORDER BY e.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 1971,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 28,
+      "question": "Quelles mesures de limitation de puissance existent ?",
+      "answer": "La requete n'a retourne aucun resultat. Il est possible que les entites ou farms recherchees n'existent pas dans le graphe.",
+      "cypher": "",
+      "expected_cypher": "MATCH (d:DarwinClass)\nWHERE d.name CONTAINS \"PowerLimitation\" OR d.name CONTAINS \"ActivePowerLimitation\" OR d.name CONTAINS \"ReactivePowerLimitation\"\nRETURN d.name AS capteur, d.signal_type AS type\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 669,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 29,
+      "question": "Liste les capteurs et types de signaux sur un réservoir de barrage.",
+      "answer": "La requete a retourne 0 resultat(s). Recherche peut etre trop precise ou l'entite n'existe pas.",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"DAM_RESERVOIR\"})-[:HAS_CLASS]->(d:DarwinClass)\nRETURN d.name AS capteur, d.signal_type AS type\nORDER BY d.signal_type, d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 645,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 30,
+      "question": "Combien de noeuds et de relations au total dans le graphe ?",
+      "answer": "La requete a retourne 1 resultat(s) :\n- nombre_noeuds: 1979",
+      "cypher": "MATCH (n)\nRETURN count(n) AS nombre_noeuds;",
+      "expected_cypher": "MATCH (n) WITH count(n) AS n_noeuds\nMATCH ()-[r]->() \nRETURN n_noeuds, count(r) AS n_relations;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "execute_cypher"
+      ],
+      "latency_ms": 763,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 31,
+      "question": "Je cherche des capteurs concernant les angles de pitch sur une éolienne.",
+      "answer": "La requete a retourne 0 resultat(s). Verifie les fautes de orthographe ou formule la requete de maniere plus precise.",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"WIND_TURBINE\"})-[:HAS_CLASS]->(d:DarwinClass)\nWHERE d.name CONTAINS \"Pitch\"\nRETURN d.name AS capteur, d.signal_type AS type\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 691,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 32,
+      "question": "Donne-moi toutes les mesures d'une conduite d'unité.",
+      "answer": "La requete n'a retourne aucun resultat. Il est possible que les entites ou farms recherchees n'existent pas dans le graphe.",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"UNIT_PENSTOCK\"})-[:HAS_CLASS]->(d:DarwinClass)\nRETURN d.name AS capteur, d.signal_type AS type\nORDER BY d.signal_type, d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 666,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 33,
+      "question": "Quels equipements ont la mesure ReactivePower ?",
+      "answer": "La requete n'a retourne aucun resultat. Il est possible que les entites ou farms recherchees n'existent pas dans le graphe.",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType)-[:HAS_CLASS]->(d:DarwinClass {name: \"ReactivePower\"})\nRETURN e.name AS equipement\nORDER BY e.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 679,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 34,
+      "question": "Est-ce que 'PowerFactor' est un synonyme dans Darwin ?",
+      "answer": "La requete n'a retourne aucun resultat. Il est possible que les entites ou mesures recherchees n'existent pas dans le graphe Darwin.",
+      "cypher": "",
+      "expected_cypher": "MATCH (d:DarwinClass {name: \"PowerFactor\"})-[r:EQUIVALENT]->(c:DarwinClass)\nRETURN d.name AS synonyme, c.name AS nom_canonique, r.reason AS raison;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 688,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 35,
+      "question": "Quels sont tous les synonymes connus dans la taxonomie Darwin ?",
+      "answer": "La requete n'a retourne aucun resultat. Il est possible que les entites ou mesures recherchees n'existent pas dans la taxonomie Darwin.",
+      "cypher": "",
+      "expected_cypher": "MATCH (a:DarwinClass)-[r:EQUIVALENT]->(c:DarwinClass)\nRETURN a.name AS synonyme, c.name AS nom_canonique, r.reason AS raison\nORDER BY c.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 713,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 36,
+      "question": "Combien de capteurs differents a la ferme solaire ?",
+      "answer": "La requete a retourne 0 resultat(s).",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"SOLARFARM\"})-[:HAS_CLASS]->(d:DarwinClass)\nRETURN count(d) AS nombre;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 455,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 37,
+      "question": "Pour chaque technologie, quelle est la mesure la plus frequente ?",
+      "answer": "La requete a retourne 0 resultat(s). Verifie la syntaxe ou les entites recherchees.",
+      "cypher": "",
+      "expected_cypher": "MATCH (f:Farm)-[r:HAS_TAG]->(d:DarwinClass)\nWITH f.technology AS techno, d.name AS capteur, count(f) AS nb_fermes\nORDER BY techno, nb_fermes DESC\nWITH techno, collect({mesure: mesure, nb: nb_fermes})[0] AS top\nRETURN techno, top.mesure AS mesure_top, top.nb AS nb_fermes;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 583,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 38,
+      "question": "Quelles mesures commencent par 'Transformer' ?",
+      "answer": "La recherche a retourne 3 resultat(s) :\n- label: EntityType, name: AUX_MV_DOUBLE_TRANSFORMER, n_classes: 1\n- label: EntityType, name: ITS_TRANSFORMER, n_classes: 2\n- label: EntityType, name: TRANSFORMER, n_classes: 26",
+      "cypher": "",
+      "expected_cypher": "MATCH (d:DarwinClass)\nWHERE d.name STARTS WITH \"Transformer\"\nRETURN d.name AS capteur, d.signal_type AS type\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 1092,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 39,
+      "question": "Y a-t-il un capteur 'Temperature' generique dans Darwin ?",
+      "answer": "La requete n'a retourne aucun resultat. Il est possible que les entites ou farms recherchees n'existent pas dans le graphe.",
+      "cypher": "",
+      "expected_cypher": "MATCH (d:DarwinClass {name: \"Temperature\"})\nRETURN d.name AS capteur, d.signal_type AS type, d.family AS famille;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 655,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 40,
+      "question": "Quel équipement possède la DarwinClass AcVoltageU12 ?",
+      "answer": "La requete a retourne 29 resultat(s). Voici les premiers :\n- equipement: AUX_MEDIUM_VOLTAGE_FEEDER\n- equipement: CAP_MEDIUM_VOLTAGE_FEEDER\n- equipement: ELEC_SUBSTATION_ELECTRICAL_METER\n- equipement: ETH_MEDIUM_VOLTAGE_FEEDER\n- equipement: FD_MEDIUM_VOLTAGE_FEEDER\n... et 24 autres resultats.",
+      "cypher": "MATCH (e:EntityType)-[:HAS_CLASS]->(d:DarwinClass {name: \"AcVoltageU12\"})\nRETURN e.name AS equipement\nORDER BY e.name;",
+      "expected_cypher": "MATCH (e:EntityType)-[:HAS_CLASS]->(d:DarwinClass {name: \"AcVoltageU12\"})\nRETURN e.name AS equipement\nORDER BY e.name;",
+      "exact_match": true,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "execute_cypher"
+      ],
+      "latency_ms": 1871,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 41,
+      "question": "Les capteurs contenant 'Fan' ?",
+      "answer": "La requete a retourne 0 resultat(s). Verifie les noms ou la formulation.",
+      "cypher": "",
+      "expected_cypher": "MATCH (d:DarwinClass)\nWHERE d.name CONTAINS \"Fan\"\nRETURN d.name AS capteur, d.signal_type AS type\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 538,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 42,
+      "question": "Les capteurs contenant 'Valve' ?",
+      "answer": "La recherche a retourne 3 resultat(s) :\n- label: EntityType, name: NEEDLE_VALVE, n_classes: 1\n- label: EntityType, name: UPSTREAM_PLANT_WATER_INTAKE_VALVE, n_classes: 2\n- label: EntityType, name: WATER_INTAKE_VALVE, n_classes: 2",
+      "cypher": "",
+      "expected_cypher": "MATCH (d:DarwinClass)\nWHERE d.name CONTAINS \"Valve\"\nRETURN d.name AS capteur, d.signal_type AS type\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 1165,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 43,
+      "question": "Le tracker est bloque sur SOF_FRPDA, quels capteurs d'angle existent ?",
+      "answer": "La requete a retourne 1 resultat(s) :\n- label: Farm, name: SOF_FRPDA, technology: SOLAR",
+      "cypher": "",
+      "expected_cypher": "MATCH (f:Farm {name: \"SOF_FRPDA\"})-[:HAS_TAG]->(d:DarwinClass)\nWHERE d.signal_type = \"angle\" OR d.name CONTAINS \"Tracker\" OR d.name CONTAINS \"Angle\"\nRETURN d.name AS capteur, d.signal_type AS type\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 691,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 44,
+      "question": "Sur quels equipements trouve-t-on la mesure AmbientTemperature ?",
+      "answer": "La requete n'a retourne aucun resultat. Il est possible que les entites ou farms recherchees n'existent pas dans le graphe.",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType)-[:HAS_CLASS]->(d:DarwinClass {name: \"AmbientTemperature\"})\nRETURN e.name AS equipement\nORDER BY e.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 678,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 45,
+      "question": "Liste les mesures de température sur un ITS.",
+      "answer": "La requete a retourne 10 resultat(s). Voici les premiers :\n- label: EntityType, name: ITS, n_classes: 190\n- label: EntityType, name: ITS_BESS, n_classes: 6\n- label: EntityType, name: ITS_BESS_PV, n_classes: 36\n- label: EntityType, name: ITS_DOOR, n_classes: 6\n- label: EntityType, name: ITS_SWITCHGEAR, n_classes: 27\n... et 5 autres resultats.",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"ITS\"})-[:HAS_CLASS]->(d:DarwinClass)-[:IS_TYPE]->(s:SignalType {name: \"temperature\"})\nRETURN d.name AS capteur\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 1716,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 46,
+      "question": "Quels sont les alias de DisconnectorOpened ?",
+      "answer": "La requete n'a retourne aucun resultat. Il est possible que les entites ou mesures recherchees n'existent pas dans le graphe.",
+      "cypher": "MATCH (d:DarwinClass {name: \"DISCONNECTOR_OPENED\"})-[:IS_TYPE]->(s:SignalType)\nRETURN d.name AS disconnector_opened, s.name AS signal_type;",
+      "expected_cypher": "MATCH (a:DarwinClass)-[r:EQUIVALENT]->(c:DarwinClass {name: \"DisconnectorOpened\"})\nRETURN a.name AS synonyme, r.reason AS raison\nORDER BY a.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "execute_cypher"
+      ],
+      "latency_ms": 1231,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 47,
+      "question": "Quelles mesures contiennent le mot 'batterie' dans leur nom ?",
+      "answer": "La requete a retourne 0 resultat(s).",
+      "cypher": "",
+      "expected_cypher": "MATCH (d:DarwinClass)\nWHERE d.name CONTAINS \"Battery\"\nRETURN d.name AS capteur, d.signal_type AS type\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 452,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 48,
+      "question": "Combien de capteurs differents a le generateur ?",
+      "answer": "La recherche a retourne 4 resultat(s) :\n- label: EntityType, name: GENERATOR, n_classes: 25\n- label: EntityType, name: SUBSTATION_GENERATOR, n_classes: 3\n- label: EntityType, name: UNIT_GENERATOR, n_classes: 11\n- label: EntityType, name: UPSTREAM_PLANT_GENERATOR, n_classes: 1",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"GENERATOR\"})-[:HAS_CLASS]->(d:DarwinClass)\nRETURN count(d) AS nombre;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 1329,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 49,
+      "question": "Quelles mesures de courant existent sur un poste de livraison ?",
+      "answer": "La requete a retourne 1 resultat(s) :\n- label: EntityType, name: GRID_STATION, n_classes: 154",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"GRID_STATION\"})-[:HAS_CLASS]->(d:DarwinClass)-[:IS_TYPE]->(s:SignalType {name: \"current\"})\nRETURN d.name AS capteur\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 680,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 50,
+      "question": "Quels types de signaux sont présents sur un avant-canal (forebay) ?",
+      "answer": "La recherche a retourne 1 resultat(s) :\n- EntityType: FOREBAY (10 classes)",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"FOREBAY\"})-[:HAS_CLASS]->(d:DarwinClass)-[:IS_TYPE]->(s:SignalType)\nRETURN DISTINCT s.name AS type, count(d) AS n\nORDER BY n DESC;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 570,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 51,
+      "question": "Quelles mesures de courant existent sur un banc de batteries ?",
+      "answer": "La recherche a retourne 1 resultat(s) :\n- EntityType: BATTERY_BANK (11 classes)",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"BATTERY_BANK\"})-[:HAS_CLASS]->(d:DarwinClass)-[:IS_TYPE]->(s:SignalType {name: \"current\"})\nRETURN d.name AS capteur\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 572,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 52,
+      "question": "Quelles mesures de tension existent sur un generateur ?",
+      "answer": "La requete n'a retourne aucun resultat. Il est possible que les entites ou farms recherchees n'existent pas dans le graphe.",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"GENERATOR\"})-[:HAS_CLASS]->(d:DarwinClass)-[:IS_TYPE]->(s:SignalType {name: \"voltage\"})\nRETURN d.name AS capteur\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 664,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 53,
+      "question": "Combien de capteurs a un boîtier de chaînes (array box) ?",
+      "answer": "La requete a retourne 0 resultat(s). Recherche peut-etre trop precise ou l'entite n'existe pas.",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"ARRAY_BOX\"})-[:HAS_CLASS]->(d:DarwinClass)\nRETURN count(d) AS nombre;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 639,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 54,
+      "question": "Combien de capteurs a un transformateur ?",
+      "answer": "La requete a retourne 0 resultat(s). Recherche peut avoir echoue pour raison de syntaxe ou de droits d'accès.",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"TRANSFORMER\"})-[:HAS_CLASS]->(d:DarwinClass)\nRETURN count(d) AS nombre;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 675,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 55,
+      "question": "Donne-moi toutes les mesures d'une unité générateur.",
+      "answer": "La requete a retourne 1 resultat(s) :\n- label: EntityType, name: UNIT_GENERATOR, n_classes: 11",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"UNIT_GENERATOR\"})-[:HAS_CLASS]->(d:DarwinClass)\nRETURN d.name AS capteur, d.signal_type AS type\nORDER BY d.signal_type, d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 669,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 56,
+      "question": "Quels capteurs ont la famille 'battery' ?",
+      "answer": "La recherche a retourne 1 resultat(s) :\n- label: EntityType, name: BATTERY_BANK, n_classes: 11",
+      "cypher": "",
+      "expected_cypher": "MATCH (d:DarwinClass)\nWHERE d.family = \"battery\"\nRETURN d.name AS capteur, d.signal_type AS type\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 628,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 57,
+      "question": "Quelles mesures de direction du vent existent sur un eolienne ?",
+      "answer": "La recherche a retourne 2 resultat(s) :\n- label: EntityType, name: WINDFARM, n_classes: 20\n- label: EntityType, name: WIND_TURBINE, n_classes: 254",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"WIND_TURBINE\"})-[:HAS_CLASS]->(d:DarwinClass)-[:IS_TYPE]->(s:SignalType {name: \"wind_direction\"})\nRETURN d.name AS capteur\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 939,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 58,
+      "question": "Quels equipements mesurent des statuts ?",
+      "answer": "La requete n'a retourne aucun resultat. Il est possible que les entites ou farms recherchees n'existent pas dans le graphe.",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType)-[:HAS_CLASS]->(d:DarwinClass)-[:IS_TYPE]->(s:SignalType {name: \"status\"})\nRETURN DISTINCT e.name AS equipement, count(d) AS n\nORDER BY n DESC;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 758,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 59,
+      "question": "Quel équipement possède la DarwinClass DcCurrent ?",
+      "answer": "La requete a retourne 9 resultat(s). Voici les premiers :\n- equipement: ARRAY_BOX\n- equipement: BATTERY_BANK\n- equipement: INVERTER\n- equipement: INVERTER_BESS\n- equipement: INVERTER_BESS_PV\n... et 4 autres resultats.",
+      "cypher": "MATCH (e:EntityType)-[:HAS_CLASS]->(d:DarwinClass {name: \"DcCurrent\"})\nRETURN e.name AS equipement\nORDER BY e.name;",
+      "expected_cypher": "MATCH (e:EntityType)-[:HAS_CLASS]->(d:DarwinClass {name: \"DcCurrent\"})\nRETURN e.name AS equipement\nORDER BY e.name;",
+      "exact_match": true,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "execute_cypher"
+      ],
+      "latency_ms": 1727,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 60,
+      "question": "Quels équipements ont moins de 5 capteurs ?",
+      "answer": "La requete a retourne 0 resultat(s).",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType)-[:HAS_CLASS]->(d:DarwinClass)\nWITH e.name AS equipement, count(d) AS n\nWHERE n < 5\nRETURN equipement, n\nORDER BY n;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 526,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 61,
+      "question": "Je cherche des capteurs concernant les défauts sur un onduleur.",
+      "answer": "La requete a retourne 0 resultat(s).",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"INVERTER\"})-[:HAS_CLASS]->(d:DarwinClass)\nWHERE d.name CONTAINS \"Fault\"\nRETURN d.name AS capteur, d.signal_type AS type\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 476,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 62,
+      "question": "Quels capteurs de tension existent sur WIF_BRTRA ?",
+      "answer": "La requete a retourne 1 resultat(s) :\n- Farm: WIF_BRTRA (technologie: WIND)",
+      "cypher": "",
+      "expected_cypher": "MATCH (f:Farm {name: \"WIF_BRTRA\"})-[:HAS_TAG]->(d:DarwinClass)-[:IS_TYPE]->(s:SignalType {name: \"voltage\"})\nRETURN d.name AS capteur\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 640,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 63,
+      "question": "Les mesures d'energie de l'onduleur ?",
+      "answer": "La requete a retourne 2 resultat(s) :\n- label: EntityType, name: INVERTER, n_classes: 254\n- label: EntityType, name: INVERTER_BESS, n_classes: 13",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"INVERTER\"})-[:HAS_CLASS]->(d:DarwinClass)-[:IS_TYPE]->(s:SignalType {name: \"energy\"})\nRETURN d.name AS capteur\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 940,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 64,
+      "question": "Quelles mesures de etat existent sur un feeder ?",
+      "answer": "La requete a retourne 15 resultat(s). Voici les premiers :\n- label: EntityType, name: AUX_MEDIUM_VOLTAGE_FEEDER, n_classes: 19\n- label: EntityType, name: CAP_MEDIUM_VOLTAGE_FEEDER, n_classes: 19\n- label: EntityType, name: ETH_MEDIUM_VOLTAGE_FEEDER, n_classes: 13\n- label: EntityType, name: FD_MEDIUM_VOLTAGE_FEEDER, n_classes: 19\n- label: EntityType, name: FEEDER, n_classes: 19\n... et 10 autres resultats.",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"FEEDER\"})-[:HAS_CLASS]->(d:DarwinClass)-[:IS_TYPE]->(s:SignalType {name: \"status\"})\nRETURN d.name AS capteur\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 1909,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 65,
+      "question": "Quel equipement a le plus de mesures de tension ?",
+      "answer": "La requete n'a retourne aucun resultat. Il est possible que les entites ou farms recherchees n'existent pas dans le graphe.",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType)-[:HAS_CLASS]->(d:DarwinClass)-[:IS_TYPE]->(s:SignalType {name: \"voltage\"})\nRETURN e.name AS equipement, count(d) AS n_voltage\nORDER BY n_voltage DESC\nLIMIT 5;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 667,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 66,
+      "question": "Quels capteurs existent sur un onduleur mais pas sur un onduleur BESS PV ?",
+      "answer": "La recherche a retourne 3 resultat(s) :\n- label: EntityType, name: INVERTER, n_classes: 254\n- label: EntityType, name: INVERTER_BESS, n_classes: 13\n- label: EntityType, name: INVERTER_BESS_PV, n_classes: 46",
+      "cypher": "",
+      "expected_cypher": "MATCH (e1:EntityType {name: \"INVERTER\"})-[:HAS_CLASS]->(d:DarwinClass)\nWHERE NOT EXISTS {\n  MATCH (:EntityType {name: \"INVERTER_BESS_PV\"})-[:HAS_CLASS]->(d)\n}\nRETURN d.name AS capteur_specifique, d.signal_type AS type\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 1175,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 67,
+      "question": "Quelles mesures de puissance active sont sur GPH_BRCAB ?",
+      "answer": "La requete a retourne 2 resultat(s) :\n- farm: GPH_BRCAB, technology: HYDRO, n_tags: 1, signals_by_type: {'frequency': 1, 'power_reactive': 1, 'status': 1, 'power_active': 1}\n- farm: GPH_BRCAB, technology: HYDRO, n_tags: 7, signals_by_type: {'other': 7}",
+      "cypher": "",
+      "expected_cypher": "MATCH (f:Farm {name: \"GPH_BRCAB\"})-[:HAS_TAG]->(d:DarwinClass)-[:IS_TYPE]->(s:SignalType {name: \"power_active\"})\nRETURN d.name AS capteur\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "get_farm_info"
+      ],
+      "latency_ms": 1532,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 68,
+      "question": "Quelles mesures de WIND_TURBINE ne sont pas presentes sur WIF_BEAAE ?",
+      "answer": "Erreur LLM inattendue: BadRequestError: Error code: 400 - {'error': {'message': \"This model's maximum context length is 4096 tokens. However, you requested 2048 output tokens and your prompt contains at least 2049 input tokens, for a total of at least 4097 tokens. Please reduce the length of the input prompt or the number of requested output tokens. (parameter=input_tokens, value=2049)\", 'type': 'BadRequestError', 'param': 'input_tokens', 'code': 400}}",
+      "cypher": "MATCH (e:EntityType {name: \"WIND_TURBINE\"})-[:HAS_CLASS]->(d:DarwinClass)\nWHERE NOT EXISTS {\n  MATCH (:Farm {name: \"WIF_BEAAE\"})-[:HAS_TAG]->(d)\n}\nRETURN d.name AS mesure_absente, d.signal_type AS type\nORDER BY d.name;",
+      "expected_cypher": "MATCH (e:EntityType {name: \"WIND_TURBINE\"})-[:HAS_CLASS]->(d:DarwinClass)\nWHERE NOT EXISTS {\n  MATCH (:Farm {name: \"WIF_BEAAE\"})-[:HAS_TAG]->(d)\n}\nRETURN d.name AS mesure_absente, d.signal_type AS type\nORDER BY d.signal_type, d.name;",
+      "exact_match": false,
+      "n_tool_calls": 2,
+      "tool_names": [
+        "search_entity",
+        "execute_cypher"
+      ],
+      "latency_ms": 1613,
+      "n_iterations": 3,
+      "error": true
+    },
+    {
+      "i": 69,
+      "question": "Quels equipements de la taxonomie correspondent le mieux a WIF_AUWIL ?",
+      "answer": "La requete a retourne 1 resultat(s) :\n- Farm: WIF_AUWIL (technologie: WIND)",
+      "cypher": "",
+      "expected_cypher": "MATCH (f:Farm {name: \"WIF_AUWIL\"})-[:HAS_TAG]->(d:DarwinClass)<-[:HAS_CLASS]-(e:EntityType)\nRETURN e.name AS type_equipement, count(DISTINCT d) AS nb_mesures_communes\nORDER BY nb_mesures_communes DESC\nLIMIT 5;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 691,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 70,
+      "question": "Liste les mesures de courant sur un feeder.",
+      "answer": "La requete a retourne 15 resultat(s). Voici les premiers :\n- label: EntityType, name: AUX_MEDIUM_VOLTAGE_FEEDER, n_classes: 19\n- label: EntityType, name: CAP_MEDIUM_VOLTAGE_FEEDER, n_classes: 19\n- label: EntityType, name: ETH_MEDIUM_VOLTAGE_FEEDER, n_classes: 13\n- label: EntityType, name: FD_MEDIUM_VOLTAGE_FEEDER, n_classes: 19\n- label: EntityType, name: FEEDER, n_classes: 19\n... et 10 autres resultats.",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"FEEDER\"})-[:HAS_CLASS]->(d:DarwinClass)-[:IS_TYPE]->(s:SignalType {name: \"current\"})\nRETURN d.name AS capteur\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 1917,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 71,
+      "question": "Donne-moi toutes les mesures d'une centrale solaire.",
+      "answer": "La requete a retourne 0 resultat(s). Verifie les noms ou essaye une autre requete.",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"SOLARFARM\"})-[:HAS_CLASS]->(d:DarwinClass)\nRETURN d.name AS capteur, d.signal_type AS type\nORDER BY d.signal_type, d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 602,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 72,
+      "question": "Quelles mesures de puissance active existent sur un turbine ?",
+      "answer": "La requete n'a retourne aucun resultat. Il est possible que les entites ou farms recherchees n'existent pas dans le graphe.",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"TURBINE\"})-[:HAS_CLASS]->(d:DarwinClass)-[:IS_TYPE]->(s:SignalType {name: \"power_active\"})\nRETURN d.name AS capteur\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 669,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 73,
+      "question": "Quels capteurs d'alarme sont disponibles sur un système de protection ?",
+      "answer": "La requete a retourne 5 resultat(s) :\n- label: EntityType, name: FIRE_PROTECTION_ROOM, n_classes: 3\n- label: EntityType, name: GTE_PROTECTION, n_classes: 2\n- label: EntityType, name: OVERCURRENT_PROTECTION, n_classes: 1\n- label: EntityType, name: OVERPOWER_PROTECTION, n_classes: 1\n- label: EntityType, name: PROTECTION, n_classes: 68",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"PROTECTION\"})-[:HAS_CLASS]->(d:DarwinClass)-[:IS_TYPE]->(s:SignalType {name: \"alarm\"})\nRETURN d.name AS capteur\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 1520,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 74,
+      "question": "sur GPH_BRCAB ya quoi comme capteurs ?",
+      "answer": "La requete a retourne 1 resultat(s) :\n- Farm: GPH_BRCAB (HYDRO)",
+      "cypher": "",
+      "expected_cypher": "MATCH (f:Farm {name: \"GPH_BRCAB\"})-[:HAS_TAG]->(d:DarwinClass)\nRETURN d.name AS capteur, d.signal_type AS type\nORDER BY d.signal_type, d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 641,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 75,
+      "question": "Combien de types d'équipements (EntityType) y a-t-il dans Darwin ?",
+      "answer": "La requete a retourne 0 resultat(s). Voici les premiers :\n- []",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType)\nRETURN count(e) AS nombre_types_equipements;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 536,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 76,
+      "question": "Liste les capteurs et types de signaux sur un ITS (poste intelligent).",
+      "answer": "La recherche a retourne 10 resultat(s). Voici les premiers :\n- label: EntityType, name: ITS, n_classes: 190\n- label: EntityType, name: ITS_BESS, n_classes: 6\n- label: EntityType, name: ITS_BESS_PV, n_classes: 36\n- label: EntityType, name: ITS_DOOR, n_classes: 6\n- label: EntityType, name: ITS_SWITCHGEAR, n_classes: 27\n... et 5 autres resultats.",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"ITS\"})-[:HAS_CLASS]->(d:DarwinClass)\nRETURN d.name AS capteur, d.signal_type AS type\nORDER BY d.signal_type, d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 1701,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 77,
+      "question": "Quels types de signaux sont disponibles sur SOF_BRASS ?",
+      "answer": "La requete a retourne 4 resultat(s) :\n- farm: SOF_BRASS, technology: SOLAR, n_tags: 1, signals_by_type: {'current': 1, 'wind_direction': 1, 'power_reactive': 1, 'wind_speed': 1, 'voltage': 1, 'status': 1}\n- farm: SOF_BRASS, technology: SOLAR, n_tags: 12, signals_by_type: {'other': 12}\n- farm: SOF_BRASS, technology: SOLAR, n_tags: 2, signals_by_type: {'temperature': 2, 'power_active': 2}\n- farm: SOF_BRASS, technology: SOLAR, n_tags: 3, signals_by_type: {'irradiance': 3}",
+      "cypher": "",
+      "expected_cypher": "MATCH (f:Farm {name: \"SOF_BRASS\"})-[:HAS_TAG]->(d:DarwinClass)-[:IS_TYPE]->(s:SignalType)\nRETURN s.name AS type, count(d) AS nombre\nORDER BY nb_mesures DESC;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "get_farm_info"
+      ],
+      "latency_ms": 2620,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 78,
+      "question": "Quels sont les capteurs du forebay (chambre de mise en charge) ?",
+      "answer": "La recherche a retourne 1 resultat(s) :\n- EntityType: FOREBAY (10 classes)",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"FOREBAY\"})-[:HAS_CLASS]->(d:DarwinClass)\nRETURN d.name AS capteur, d.signal_type AS type\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 588,
+      "n_iterations": 2,
+      "error": false
+    },
+    {
+      "i": 79,
+      "question": "Donne-moi les capteurs de tension sur l'eolienne",
+      "answer": "La requete n'a retourne aucun resultat. Il est possible que les entites ou farms recherchees n'existent pas dans le graphe.",
+      "cypher": "",
+      "expected_cypher": "MATCH (e:EntityType {name: \"WIND_TURBINE\"})-[:HAS_CLASS]->(d:DarwinClass)-[:IS_TYPE]->(s:SignalType {name: \"voltage\"})\nRETURN d.name AS capteur\nORDER BY d.name;",
+      "exact_match": false,
+      "n_tool_calls": 1,
+      "tool_names": [
+        "search_entity"
+      ],
+      "latency_ms": 665,
+      "n_iterations": 2,
+      "error": false
+    }
+  ]
+}

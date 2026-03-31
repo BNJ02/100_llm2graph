@@ -11,8 +11,8 @@ from openai import OpenAI
 NEO4J_URI = os.getenv("NEO4J_URI", "bolt://192.168.80.211:7687")
 NEO4J_USER = os.getenv("NEO4J_USER", "neo4j")
 NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD", "darwin2026")
-VLLM_URL = os.getenv("VLLM_URL", "http://192.168.80.211:8100/v1")
-VLLM_MODEL = os.getenv("VLLM_MODEL", "/models/darwin_text2cypher_G_qwen3_4b_instruct_merged_v7")
+VLLM_URL = os.getenv("VLLM_URL", "http://192.168.80.211:8200/v1")
+VLLM_MODEL = os.getenv("VLLM_MODEL", "/models/darwin_text2cypher_D_qwen3_8b_merged_v5")
 
 driver = GraphDatabase.driver(NEO4J_URI, auth=(NEO4J_USER, NEO4J_PASSWORD))
 llm = OpenAI(base_url=VLLM_URL, api_key="dummy")
@@ -690,120 +690,20 @@ from gradio_planning import run_planning_sync, get_history_html, EXAMPLES as PLA
 # --- Interface ---
 with gr.Blocks(title="Darwin Explorer") as app:
 
-    gr.HTML("""
-    <div style="
-      text-align:center;
-      padding:40px 20px 32px;
-      border-bottom:1px solid rgba(16,185,129,0.12);
-      margin-bottom:16px;
-      background:linear-gradient(180deg, rgba(16,185,129,0.04) 0%, transparent 100%);
-    ">
-      <h1 style="
-        font-size:34px;
-        font-weight:700;
-        letter-spacing:-1px;
-        margin:0;
-        font-family:'Inter','Segoe UI',system-ui,sans-serif;
-      ">
-        <span style="
-          background:linear-gradient(135deg, #10b981, #34d399, #6ee7b7);
-          -webkit-background-clip:text;
-          -webkit-text-fill-color:transparent;
-        ">Darwin</span>
-        <span style="color:var(--color-text-primary, #e6edf3);">Explorer</span>
-      </h1>
-      <p style="
-        font-size:12px;
-        color:var(--color-text-secondary, #7d8590);
-        margin-top:10px;
-        letter-spacing:3px;
-        text-transform:uppercase;
-        font-family:'JetBrains Mono','Fira Code',monospace;
-      ">taxonomie scada &middot; knowledge graph &middot; llm</p>
-      <div style="
-        display:flex;
-        justify-content:center;
-        gap:10px;
-        margin-top:18px;
-      ">
-        <span style="
-          font-size:11px; padding:4px 14px; border-radius:20px;
-          border:1px solid rgba(16,185,129,0.5); color:#10b981;
-          background:rgba(16,185,129,0.08);
-          font-family:'JetBrains Mono','Fira Code',monospace;
-        ">Neo4j</span>
-        <span style="
-          font-size:11px; padding:4px 14px; border-radius:20px;
-          border:1px solid rgba(16,185,129,0.5); color:#10b981;
-          background:rgba(16,185,129,0.08);
-          font-family:'JetBrains Mono','Fira Code',monospace;
-        ">vLLM</span>
-      </div>
-    </div>
+    gr.Markdown("""
+    # Darwin Explorer
+    Interrogez la taxonomie SCADA Darwin en langage naturel.
     """)
 
     with gr.Tabs():
         with gr.Tab("Text-to-Cypher"):
-            gr.HTML("""<style>
-              /* === QUESTION CONTAINER — floating illuminated panel === */
-              #darwin-question {
-                background: linear-gradient(160deg, #0c1425 0%, #060d19 60%, #081020 100%) !important;
-                border: none !important;
-                border-radius: 16px !important;
-                padding: 22px 20px 18px !important;
-                position: relative !important;
-                overflow: visible !important;
-                box-shadow:
-                  0 0 6px 1px rgba(16,185,129,0.25),
-                  0 0 16px 4px rgba(16,185,129,0.15),
-                  0 0 36px 8px rgba(16,185,129,0.08),
-                  0 0 72px 16px rgba(16,185,129,0.04),
-                  inset 0 1px 0 0 rgba(16,185,129,0.08),
-                  inset 0 0 20px 0 rgba(16,185,129,0.02) !important;
-              }
-              /* subtle top edge highlight */
-              #darwin-question::before {
-                content: '';
-                position: absolute;
-                top: 0; left: 10%; right: 10%; height: 1px;
-                background: linear-gradient(90deg, transparent, rgba(16,185,129,0.3), transparent);
-                border-radius: 1px;
-              }
-
-              /* === INPUT inside — dark, not white === */
-              #darwin-question textarea,
-              #darwin-question input {
-                background: rgba(255,255,255,0.04) !important;
-                border: 1px solid rgba(255,255,255,0.06) !important;
-                border-radius: 10px !important;
-                color: #cbd5e1 !important;
-                transition: border-color 0.3s ease, box-shadow 0.3s ease !important;
-              }
-              #darwin-question textarea:focus,
-              #darwin-question input:focus {
-                border-color: rgba(16,185,129,0.4) !important;
-                box-shadow: 0 0 0 2px rgba(16,185,129,0.1), 0 0 12px rgba(16,185,129,0.06) !important;
-                outline: none !important;
-              }
-              #darwin-question textarea::placeholder,
-              #darwin-question input::placeholder {
-                color: rgba(255,255,255,0.2) !important;
-              }
-
-              /* === LABEL === */
-              #darwin-question label span,
-              #darwin-question .label-wrap span {
-                color: rgba(255,255,255,0.4) !important;
-              }
-            </style>""")
             with gr.Row():
                 question = gr.Textbox(
                     placeholder="Ex: Quels capteurs de temperature sur le generateur ?",
                     label="Question",
                     scale=4,
-                    elem_id="darwin-question",
                 )
-                bouton = gr.Button("Rechercher", variant="primary", scale=1, elem_id="darwin-search-btn")
+                bouton = gr.Button("Rechercher", variant="primary", scale=1)
 
             gr.Examples(
                 examples=EXAMPLES,
@@ -927,35 +827,4 @@ with gr.Blocks(title="Darwin Explorer") as app:
         show_progress="full",
     )
 
-DARWIN_CSS = """
-/* Question container only — dark card with ambient glow */
-#darwin-question {
-  background: linear-gradient(160deg, #101827, #0c1220, #0e1525) !important;
-  border: 1px solid rgba(16,185,129,0.08) !important;
-  border-radius: 16px !important;
-  padding: 20px !important;
-  overflow: visible !important;
-  box-shadow:
-    0 0 8px 2px rgba(16,185,129,0.12),
-    0 0 24px 4px rgba(16,185,129,0.06),
-    0 0 48px 8px rgba(16,185,129,0.03) !important;
-}
-
-/* Search button */
-#darwin-search-btn {
-  background: linear-gradient(135deg, #10b981, #059669) !important;
-  border: none !important;
-  border-radius: 10px !important;
-  color: #fff !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.5px !important;
-  box-shadow: 0 4px 14px rgba(16,185,129,0.25) !important;
-  transition: all 0.3s ease !important;
-}
-#darwin-search-btn:hover {
-  box-shadow: 0 6px 24px rgba(16,185,129,0.4), 0 0 16px rgba(16,185,129,0.15) !important;
-  transform: translateY(-1px) !important;
-}
-"""
-
-app.launch(server_name="0.0.0.0", server_port=int(os.getenv("GRADIO_SERVER_PORT", "7860")), css=DARWIN_CSS)
+app.launch(server_name="0.0.0.0", server_port=int(os.getenv("GRADIO_SERVER_PORT", "7860")))
