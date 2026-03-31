@@ -11,9 +11,9 @@ services:
     environment:
       - NVIDIA_VISIBLE_DEVICES=1
     command: >
-      --model /models/qwen25-0.5b-instruct
+      --model /models/darwin_text2cypher_D_qwen3_8b_merged_v5
       --dtype auto
-      --gpu-memory-utilization 0.80
+      --gpu-memory-utilization 0.90
       --max-model-len 2048
       --max-num-seqs 32
       --port 8000

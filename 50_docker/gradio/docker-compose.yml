@@ -9,5 +9,5 @@ services:
       - NEO4J_USER=neo4j
       - NEO4J_PASSWORD=darwin2026
       - VLLM_URL=http://192.168.80.211:8100/v1
-      - VLLM_MODEL=/models/qwen25-0.5b-instruct
+      - VLLM_MODEL=/models/darwin_text2cypher_D_qwen3_8b_merged_v5
     restart: unless-stopped

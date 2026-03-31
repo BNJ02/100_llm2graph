@@ -374,6 +374,7 @@ def main():
         help="Output format: cypher (v3 models) or json (v4 models)",
     )
     parser.add_argument("--max-samples", type=int, default=None)
+    parser.add_argument("--test-file", default=None, help="Override test JSONL file path")
     args = parser.parse_args()
 
     print(f"\n{'=' * 60}")
@@ -381,7 +382,10 @@ def main():
     print(f"{'=' * 60}")
 
     # Select test set and system prompt based on format
-    if args.format == "json":
+    if args.test_file:
+        test_jsonl = args.test_file
+        system_prompt = SYSTEM_PROMPT_V4 if args.format == "json" else SYSTEM_PROMPT_V3
+    elif args.format == "json":
         test_jsonl = TEST_V4_JSONL
         system_prompt = SYSTEM_PROMPT_V4
     else:

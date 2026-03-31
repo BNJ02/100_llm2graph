@@ -12,26 +12,50 @@ NEO4J_URI = os.getenv("NEO4J_URI", "bolt://192.168.80.211:7687")
 NEO4J_USER = os.getenv("NEO4J_USER", "neo4j")
 NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD", "darwin2026")
 VLLM_URL = os.getenv("VLLM_URL", "http://192.168.80.211:8100/v1")
-VLLM_MODEL = os.getenv("VLLM_MODEL", "/models/qwen25-0.5b-instruct")
+VLLM_MODEL = os.getenv("VLLM_MODEL", "/models/darwin_text2cypher_D_qwen3_8b_merged_v5")
 
 driver = GraphDatabase.driver(NEO4J_URI, auth=(NEO4J_USER, NEO4J_PASSWORD))
 llm = OpenAI(base_url=VLLM_URL, api_key="dummy")
 
-SYSTEM_PROMPT = """ROLE: Cypher query generator. Output ONLY valid Cypher. No text, no explanation, no markdown.
-
-GRAPH SCHEMA:
-(:Farm {name, technology, n_tags, n_classes}) -[:HAS_TAG {n_tags}]-> (:DarwinClass)
-(:EntityType {name}) -[:HAS_CLASS {signal_type}]-> (:DarwinClass {name, signal_type, family})
-(:DarwinClass) -[:IS_TYPE]-> (:SignalType {name})
-(:DarwinClass) -[:EQUIVALENT {reason}]-> (:DarwinClass)
-
-DATA: 788 farms (452 WIND, 289 SOLAR, 28 HYDRO). Prefixes: WIF_=wind, SOF_=solar, GPH_=hydro.
-170 EntityTypes (WIND_TURBINE, INVERTER, GENERATOR...), 1007 DarwinClass, 14 SignalTypes.
-
-RULES:
-- Output MUST start with MATCH, RETURN, CALL, or WITH
-- NEVER output text, comments, or explanations
-- NEVER use markdown fences"""
+SYSTEM_PROMPT = (
+    "Tu es un assistant expert en taxonomie SCADA Darwin pour les energies "
+    "renouvelables. Tu traduis les questions de techniciens en requetes "
+    "Cypher sur un graphe Neo4j et tu formules une reponse claire.\n\n"
+    "Schema du graphe :\n"
+    "(:Farm {name, technology, n_tags, n_classes}) -[:HAS_TAG {n_tags}]-> "
+    "(:DarwinClass {name, signal_type, family})\n"
+    "(:EntityType {name}) -[:HAS_CLASS {signal_type}]-> (:DarwinClass)\n"
+    "(:DarwinClass) -[:IS_TYPE]-> (:SignalType {name})\n"
+    "(:DarwinClass) -[:EQUIVALENT {reason}]-> (:DarwinClass)\n\n"
+    "Nodes :\n"
+    "- Farm (788) : parc eolien/solaire/hydro/batterie. Proprietes: name "
+    "(ex: WIF_CAPLA), technology (WIND/SOLAR/HYDRO/BATTERY/OTHER), n_tags, "
+    "n_classes.\n"
+    "  Prefixes: WIF_=eolien, SOF_=solaire, GPH_=hydro, BAF_=batterie.\n"
+    "- EntityType (170) : type d'equipement (WIND_TURBINE, INVERTER, "
+    "GENERATOR...).\n"
+    "- DarwinClass (1007) : mesure/capteur (ActivePower, "
+    "BearingTemperature...).\n"
+    "- SignalType (14) : categorie physique (temperature, voltage, alarm...).\n\n"
+    "Relations :\n"
+    "- (:Farm)-[:HAS_TAG]->(:DarwinClass) : la ferme a des tags de cette "
+    "mesure. n_tags = nombre de tags.\n"
+    "- (:EntityType)-[:HAS_CLASS]->(:DarwinClass) : l'equipement peut avoir "
+    "cette mesure.\n"
+    "- (:DarwinClass)-[:IS_TYPE]->(:SignalType) : la mesure est de ce type "
+    "physique.\n"
+    "- (:DarwinClass)-[:EQUIVALENT]->(:DarwinClass) : synonyme/alias.\n\n"
+    "Reponds TOUJOURS en JSON avec ce format exact :\n"
+    "{\n"
+    '  "cypher": ["requete Cypher 1", "requete Cypher 2 (si necessaire)"],\n'
+    '  "answer": "Reponse en francais pour le technicien",\n'
+    '  "entities": ["ENTITY1", "FARM_NAME"]\n'
+    "}\n\n"
+    "Regles :\n"
+    "- cypher : liste des requetes Cypher a executer (une ou plusieurs)\n"
+    "- answer : explication claire et pratique pour un technicien terrain\n"
+    "- entities : les EntityType ou Farm mentionnes dans la requete"
+)
 
 # Couleurs par signal type
 SIGNAL_COLORS = {
@@ -80,8 +104,45 @@ def executer_cypher(cypher):
         return None, f"**Erreur Neo4j :**\n```\n{err}\n```"
 
 
-# --- LLM ---
+# --- LLM (JSON structured output) ---
+def parse_llm_json(raw):
+    """Parse le JSON retourne par le modele v5. Gere les thinking tokens Qwen3."""
+    clean = raw.strip()
+
+    # Supprimer les tokens <think>...</think> de Qwen3
+    think_match = re.search(r"</think>\s*(.*)", clean, re.DOTALL)
+    if think_match:
+        clean = think_match.group(1).strip()
+
+    # Tentative directe
+    try:
+        return json.loads(clean)
+    except json.JSONDecodeError:
+        pass
+
+    # Extraire depuis un bloc markdown ```json ... ```
+    json_block = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", clean, re.DOTALL)
+    if json_block:
+        try:
+            return json.loads(json_block.group(1))
+        except json.JSONDecodeError:
+            pass
+
+    # Chercher n'importe quel objet JSON dans la reponse
+    json_match = re.search(r"\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}", clean, re.DOTALL)
+    if json_match:
+        try:
+            return json.loads(json_match.group(0))
+        except json.JSONDecodeError:
+            pass
+
+    return None
+
+
 def request_llm(question):
+    """Appelle le LLM et retourne (parsed_json, error).
+    parsed_json = {"cypher": [...], "answer": "...", "entities": [...]}
+    """
     import httpx
 
     try:
@@ -92,7 +153,8 @@ def request_llm(question):
                 {"role": "user", "content": question},
             ],
             temperature=0,
-            max_tokens=512,
+            max_tokens=768,
+            extra_body={"chat_template_kwargs": {"enable_thinking": False}},
         )
     except httpx.ConnectError:
         return None, (
@@ -117,53 +179,31 @@ def request_llm(question):
             return None, f"**Modele introuvable : `{VLLM_MODEL}`**\n\n```\ncurl {VLLM_URL}/models\n```"
         return None, f"**Erreur LLM inattendue**\n\n`{err_str}`"
 
-    # Parse response
     try:
-        cypher = response.choices[0].message.content.strip()
+        raw = response.choices[0].message.content.strip()
     except (IndexError, AttributeError):
         return None, "**Reponse vide du LLM.** Reformulez la question."
 
-    if not cypher:
+    if not raw:
         return None, "**Le LLM a retourne une reponse vide.** Reformulez la question."
 
-    # Clean markdown fences
-    if cypher.startswith("```"):
-        lines = cypher.split("\n")
+    # Parser le JSON structure
+    parsed = parse_llm_json(raw)
+    if parsed and "cypher" in parsed:
+        return parsed, None
+
+    # Fallback : si le modele a retourne du Cypher brut au lieu de JSON
+    cypher_text = raw
+    if cypher_text.startswith("```"):
+        lines = cypher_text.split("\n")
         lines = [l for l in lines if not l.strip().startswith("```")]
-        cypher = "\n".join(lines).strip()
+        cypher_text = "\n".join(lines).strip()
 
-    # If the LLM mixed text + Cypher, try to extract just the Cypher part
-    cypher_upper = cypher.upper()
-    if not cypher_upper.lstrip().startswith(("MATCH", "RETURN", "WITH", "CALL", "CREATE", "MERGE")):
-        match = re.search(r'(MATCH\b.*?RETURN\b[^;]*;?)', cypher, re.DOTALL | re.IGNORECASE)
-        if match:
-            cypher = match.group(1).strip()
-            cypher_upper = cypher.upper()
-        else:
-            return None, "**Le LLM n'a pas genere de Cypher valide.** Essayez de reformuler."
+    cypher_upper = cypher_text.upper().lstrip()
+    if cypher_upper.startswith(("MATCH", "RETURN", "WITH", "CALL")):
+        return {"cypher": [cypher_text], "answer": "", "entities": []}, None
 
-    # Sanity check
-    if not any(kw in cypher_upper for kw in ["MATCH", "RETURN", "CREATE", "MERGE", "CALL"]):
-        return None, "**Cypher invalide.** Essayez de reformuler."
-
-    return cypher, None
-
-
-# --- Reformulation en langage naturel ---
-def reformuler_resultats(question, records):
-    try:
-        data = json.dumps(records[:20], default=str, ensure_ascii=False)
-        response = llm.chat.completions.create(
-            model=VLLM_MODEL,
-            messages=[
-                {"role": "system", "content": "Tu es un assistant technique pour des techniciens en energies renouvelables. On te donne une question et les resultats bruts d'une requete sur la base Darwin. Reformule la reponse de maniere claire, concise et utile en francais. Ne mentionne jamais le Cypher ni les details techniques de la requete."},
-                {"role": "user", "content": f"Question : {question}\n\nResultats : {data}"},
-            ],
-            temperature=0.3, max_tokens=1024,
-        )
-        return response.choices[0].message.content.strip()
-    except Exception:
-        return None
+    return None, "**Le LLM n'a pas genere de reponse valide.** Essayez de reformuler."
 
 
 # --- SVG Generation (interactive pan/zoom) ---
@@ -290,35 +330,6 @@ def generate_equipment_svg(entity_or_farm):
             f'sandbox="allow-scripts"></iframe>')
 
 
-def detect_entity_or_farm(question, cypher, records):
-    text = question + " " + (cypher or "")
-
-    farm_match = re.search(r'\b([A-Z]{2,3}_[A-Z]{3,})\b', text)
-    if farm_match:
-        name = farm_match.group(1)
-        check = run_cypher("MATCH (f:Farm {name: $n}) RETURN f.name", {"n": name})
-        if check:
-            return name
-
-    et_match = re.search(r'"([A-Z_]{3,})"', cypher or "")
-    if et_match:
-        name = et_match.group(1)
-        check = run_cypher("MATCH (e:EntityType {name: $n}) RETURN e.name", {"n": name})
-        if check:
-            return name
-
-    for kw, et in [
-        ("eolienne", "WIND_TURBINE"), ("turbine", "TURBINE"),
-        ("onduleur", "INVERTER"), ("generateur", "GENERATOR"),
-        ("transformateur", "TRANSFORMER"), ("station meteo", "WEATHER_STATION"),
-        ("poste", "GRID_STATION"), ("batterie", "BATTERY_BANK"),
-    ]:
-        if kw in question.lower():
-            return et
-
-    return None
-
-
 # --- Fallback Cypher (quand le LLM est indisponible) ---
 def generate_fallback_cypher(question):
     q = question.lower()
@@ -391,76 +402,127 @@ def generate_fallback_cypher(question):
     return None
 
 
+def detect_entity_fallback(question):
+    """Fallback pour detecter une entite quand le LLM ne fournit pas entities."""
+    farm_match = re.search(r'\b([A-Z]{2,3}_[A-Z]{3,})\b', question)
+    if farm_match:
+        name = farm_match.group(1)
+        check = run_cypher("MATCH (f:Farm {name: $n}) RETURN f.name", {"n": name})
+        if check:
+            return name
+
+    for kw, et in [
+        ("eolienne", "WIND_TURBINE"), ("turbine", "TURBINE"),
+        ("onduleur", "INVERTER"), ("generateur", "GENERATOR"),
+        ("transformateur", "TRANSFORMER"), ("station meteo", "WEATHER_STATION"),
+        ("poste", "GRID_STATION"), ("batterie", "BATTERY_BANK"),
+    ]:
+        if kw in question.lower():
+            return et
+
+    return None
+
+
 # --- Pipeline ---
 def traiter_question(question):
     """Returns (natural_response, svg, cypher, detail_table)"""
     if not question.strip():
         return "Posez une question.", "", "", ""
 
-    # 1. Try LLM, fallback to pattern matching if unavailable
-    cypher, err = request_llm(question)
+    # 1. Appel LLM → JSON structure {cypher, answer, entities}
+    parsed, err = request_llm(question)
     if err:
+        # LLM indisponible → fallback pattern matching
         cypher = generate_fallback_cypher(question)
         if not cypher:
-            entity = detect_entity_or_farm(question, "", None)
+            entity = detect_entity_fallback(question)
             svg = generate_equipment_svg(entity) if entity else ""
             return err, svg, "", ""
-
-    records, err = executer_cypher(cypher)
-    if err:
-        fallback = generate_fallback_cypher(question)
-        if fallback:
-            records, fb_err = executer_cypher(fallback)
-            if records:
-                cypher = fallback
-                err = None
-            else:
-                entity = detect_entity_or_farm(question, cypher, None)
-                svg = generate_equipment_svg(entity) if entity else ""
-                return err, svg, cypher, ""
-        else:
-            entity = detect_entity_or_farm(question, cypher, None)
+        # Executer le fallback
+        records, exec_err = executer_cypher(cypher)
+        if exec_err or not records:
+            entity = detect_entity_fallback(question)
             svg = generate_equipment_svg(entity) if entity else ""
-            return err, svg, cypher, ""
+            return exec_err or "Aucun resultat.", svg, cypher, ""
+        # Pas de reponse naturelle en mode fallback
+        natural = f"**{len(records)} resultats trouves.** *(mode fallback — LLM indisponible)*"
+        entity = detect_entity_fallback(question)
+        svg = generate_equipment_svg(entity) if entity else ""
+        keys = list(records[0].keys())
+        header = "| " + " | ".join(keys) + " |"
+        sep = "| " + " | ".join(["---"] * len(keys)) + " |"
+        rows = ["| " + " | ".join(str(r.get(k, "")) for k in keys) + " |" for r in records[:50]]
+        table = header + "\n" + sep + "\n" + "\n".join(rows)
+        return natural, svg, cypher, table
 
-    if not records:
-        fallback = generate_fallback_cypher(question)
-        if fallback and fallback != cypher:
-            fb_records, fb_err = executer_cypher(fallback)
-            if fb_records:
-                records = fb_records
-                cypher = fallback
-            else:
-                entity = detect_entity_or_farm(question, cypher, None)
-                svg = generate_equipment_svg(entity) if entity else ""
-                return "Aucun resultat. Essayez de reformuler.", svg, cypher, ""
-        else:
-            entity = detect_entity_or_farm(question, cypher, None)
+    # 2. Extraire les champs du JSON
+    cypher_list = parsed.get("cypher", [])
+    answer = parsed.get("answer", "")
+    entities = parsed.get("entities", [])
+
+    if isinstance(cypher_list, str):
+        cypher_list = [cypher_list]
+
+    # 3. Executer chaque requete Cypher
+    all_records = []
+    first_cypher = ""
+    for cypher_query in cypher_list:
+        if not cypher_query.strip():
+            continue
+        if not first_cypher:
+            first_cypher = cypher_query
+        records, exec_err = executer_cypher(cypher_query)
+        if exec_err:
+            # Tenter le fallback si le Cypher du LLM echoue
+            fallback = generate_fallback_cypher(question)
+            if fallback:
+                records, fb_err = executer_cypher(fallback)
+                if records:
+                    first_cypher = fallback
+                    all_records.extend(records)
+                    continue
+            entity = entities[0] if entities else detect_entity_fallback(question)
             svg = generate_equipment_svg(entity) if entity else ""
-            return "Aucun resultat. Essayez de reformuler.", svg, cypher, ""
+            return exec_err, svg, cypher_query, ""
+        if records:
+            all_records.extend(records)
 
-    # Natural language response
-    natural = reformuler_resultats(question, records)
-    if not natural:
-        natural = f"**{len(records)} resultats trouves.**"
+    # 4. Reponse en langage naturel (depuis le JSON du LLM)
+    if all_records:
+        natural = answer if answer else f"**{len(all_records)} resultats trouves.**"
+    else:
+        natural = answer if answer else "Aucun resultat. Essayez de reformuler."
 
-    # Format detail table
-    keys = list(records[0].keys())
-    header = "| " + " | ".join(keys) + " |"
-    sep = "| " + " | ".join(["---"] * len(keys)) + " |"
-    rows = []
-    for r in records[:50]:
-        row = "| " + " | ".join(str(r.get(k, "")) for k in keys) + " |"
-        rows.append(row)
-    table = header + "\n" + sep + "\n" + "\n".join(rows)
-    if len(records) > 50:
-        table += f"\n\n*... {len(records)} resultats au total*"
+    # 5. SVG — utiliser les entites du JSON, sinon fallback
+    svg = ""
+    for ent in entities:
+        if ent:
+            svg = generate_equipment_svg(ent)
+            if svg:
+                break
+    if not svg:
+        entity = detect_entity_fallback(question)
+        if entity:
+            svg = generate_equipment_svg(entity)
 
-    # Generate SVG
-    entity = detect_entity_or_farm(question, cypher, records)
-    svg = generate_equipment_svg(entity) if entity else ""
+    # 6. Tableau de details
+    table = ""
+    if all_records:
+        keys = list(all_records[0].keys())
+        header = "| " + " | ".join(keys) + " |"
+        sep = "| " + " | ".join(["---"] * len(keys)) + " |"
+        rows = []
+        for r in all_records[:50]:
+            row = "| " + " | ".join(str(r.get(k, "")) for k in keys) + " |"
+            rows.append(row)
+        table = header + "\n" + sep + "\n" + "\n".join(rows)
+        if len(all_records) > 50:
+            table += f"\n\n*... {len(all_records)} resultats au total*"
 
-    return natural, svg, cypher, table
+    # Afficher toutes les requetes Cypher
+    cypher_display = "\n\n".join(cypher_list) if cypher_list else first_cypher
+
+    return natural, svg, cypher_display, table
 
 
 # --- Examples ---
