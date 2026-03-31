@@ -3,7 +3,9 @@ import re
 import math
 import json
 import base64
+import time
 import gradio as gr
+import httpx
 from neo4j import GraphDatabase
 from openai import OpenAI
 
@@ -13,6 +15,8 @@ NEO4J_USER = os.getenv("NEO4J_USER", "neo4j")
 NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD", "darwin2026")
 VLLM_URL = os.getenv("VLLM_URL", "http://192.168.80.211:8200/v1")
 VLLM_MODEL = os.getenv("VLLM_MODEL", "/models/darwin_text2cypher_D_qwen3_8b_merged_v5")
+
+AGENT_API_URL = os.getenv("AGENT_API_URL", "http://localhost:8400")
 
 driver = GraphDatabase.driver(NEO4J_URI, auth=(NEO4J_USER, NEO4J_PASSWORD))
 llm = OpenAI(base_url=VLLM_URL, api_key="dummy")
@@ -670,6 +674,91 @@ def traiter_question(question):
     return natural, svg, cypher_display, table
 
 
+# --- Text-to-Cypher Agentique (via FastAPI agent) ---
+def traiter_question_v2(question):
+    """V2: appelle FastAPI agent qui gere la boucle tool calling.
+    Returns (natural_response, svg, cypher, detail_table, debug_info)
+    """
+    if not question.strip():
+        return "Posez une question.", "", "", "", ""
+
+    try:
+        t0 = time.time()
+        with httpx.Client(timeout=120) as client:
+            resp = client.post(
+                f"{AGENT_API_URL}/ask",
+                json={"question": question},
+            )
+            resp.raise_for_status()
+            data = resp.json()
+        latency = time.time() - t0
+    except httpx.ConnectError:
+        return (
+            f"**Agent FastAPI injoignable sur `{AGENT_API_URL}`**\n\n"
+            f"```\ncd /srv/engie_ext/100_llm2graph/vast_8b/50_docker/agent && docker compose up -d\n```",
+            "", "", "", "",
+        )
+    except httpx.ReadTimeout:
+        return "**Timeout** — l'agent met trop longtemps a repondre.", "", "", "", ""
+    except Exception as e:
+        return f"**Erreur**: {e}", "", "", "", ""
+
+    answer = data.get("answer", "Pas de reponse.")
+    cypher_queries = data.get("cypher_queries", [])
+    entities = data.get("entities", [])
+    tool_calls = data.get("tool_calls", [])
+    n_iterations = data.get("n_iterations", 0)
+    agent_latency = data.get("latency_ms", 0)
+
+    # SVG
+    svg = ""
+    for ent in entities:
+        if ent:
+            svg = generate_equipment_svg(ent)
+            if svg:
+                break
+    if not svg:
+        entity = detect_entity_fallback(question)
+        if entity:
+            svg = generate_equipment_svg(entity)
+
+    # Cypher display
+    cypher_display = "\n\n".join(cypher_queries) if cypher_queries else ""
+
+    # Table: execute first cypher to get raw data for display
+    table = ""
+    if cypher_queries:
+        records, err = executer_cypher(cypher_queries[0])
+        if records:
+            keys = list(records[0].keys())
+            header = "| " + " | ".join(keys) + " |"
+            sep = "| " + " | ".join(["---"] * len(keys)) + " |"
+            rows = ["| " + " | ".join(str(r.get(k, "")) for k in keys) + " |" for r in records[:50]]
+            table = header + "\n" + sep + "\n" + "\n".join(rows)
+            if len(records) > 50:
+                table += f"\n\n*... {len(records)} resultats au total*"
+
+    # Debug info
+    debug_lines = [f"**Agent**: {n_iterations} iteration(s), {agent_latency}ms"]
+    for i, tc in enumerate(tool_calls):
+        debug_lines.append(f"- Tool {i+1}: `{tc.get('name', '?')}` — {str(tc.get('args', {}))[:100]}")
+    debug_info = "\n".join(debug_lines)
+
+    return answer, svg, cypher_display, table, debug_info
+
+
+EXAMPLES_V2 = [
+    "Quels capteurs de temperature sur le generateur ?",
+    "L'eolienne de la ferme WIF_CAPLA ne produit pas, quels capteurs verifier ?",
+    "Compare les mesures de WIF_CAPLA et SOF_PEINT",
+    "Combien de fermes eoliennes existent ?",
+    "Quelles alarmes sont disponibles sur l'onduleur ?",
+    "Quels capteurs sur un MOTEUR ?",
+    "Quelle ferme a le plus de capteurs ?",
+    "Quelles mesures de vibration sur la turbine ?",
+]
+
+
 # --- Examples ---
 EXAMPLES = [
     "Quels capteurs de temperature sur le generateur ?",
@@ -887,6 +976,60 @@ with gr.Blocks(title="Darwin Explorer") as app:
                 outputs=[reponse_output, svg_output, cypher_output, table_output],
             )
 
+        with gr.Tab("Text-to-Cypher Agentique"):
+            with gr.Row():
+                question_v2 = gr.Textbox(
+                    placeholder="Ex: Quels capteurs de temperature sur le generateur ?",
+                    label="Question (V2 — Agent + Tool Calling)",
+                    scale=4,
+                    elem_id="darwin-question-v2",
+                )
+                with gr.Column(scale=1):
+                    bouton_v2 = gr.Button("Rechercher", variant="primary")
+
+            gr.Examples(
+                examples=EXAMPLES_V2,
+                inputs=question_v2,
+                label="Essayez",
+            )
+
+            with gr.Group(elem_id="darwin-response-card"):
+                gr.HTML("""
+                <div style="
+                  display:flex; align-items:center; gap:10px;
+                  padding-bottom:14px; margin-bottom:8px;
+                  border-bottom:1px solid #f1f5f9;
+                ">
+                  <div style="width:4px;height:20px;background:linear-gradient(180deg,#3b82f6,#2563eb);border-radius:2px;"></div>
+                  <span style="font-size:14px;font-weight:600;color:#1e293b;letter-spacing:0.5px;text-transform:uppercase;
+                    font-family:'Inter','Segoe UI',system-ui,sans-serif;">Reponse (Agent V2)</span>
+                </div>
+                """)
+                reponse_v2 = gr.Markdown()
+
+            svg_v2 = gr.HTML()
+
+            with gr.Accordion("Details techniques", open=False):
+                with gr.Row():
+                    with gr.Column():
+                        gr.Markdown("#### Requete Cypher")
+                        cypher_v2 = gr.Code(language="sql")
+                    with gr.Column():
+                        gr.Markdown("#### Donnees brutes")
+                        table_v2 = gr.Markdown()
+
+            with gr.Accordion("Debug Agent", open=False):
+                debug_v2 = gr.Markdown()
+
+            bouton_v2.click(
+                fn=traiter_question_v2, inputs=question_v2,
+                outputs=[reponse_v2, svg_v2, cypher_v2, table_v2, debug_v2],
+            )
+            question_v2.submit(
+                fn=traiter_question_v2, inputs=question_v2,
+                outputs=[reponse_v2, svg_v2, cypher_v2, table_v2, debug_v2],
+            )
+
         with gr.Tab("Planification Tournee"):
             gr.HTML("""
             <div style="padding:20px 0 10px;">
@@ -1012,6 +1155,64 @@ DARWIN_CSS = """
   padding: 2px 6px !important;
   border-radius: 4px !important;
   font-size: 13px !important;
+}
+/* Cypher code block — dark dev panel */
+#darwin-cypher-code {
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(16,185,129,0.08) !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12) !important;
+}
+#darwin-cypher-code > div,
+#darwin-cypher-code .cm-editor,
+#darwin-cypher-code .cm-gutters {
+  background: #0b1120 !important;
+  border: none !important;
+}
+#darwin-cypher-code .cm-content,
+#darwin-cypher-code .cm-line {
+  color: #e2e8f0 !important;
+  font-family: 'JetBrains Mono','Fira Code','SF Mono',monospace !important;
+  font-size: 13px !important;
+  line-height: 1.7 !important;
+}
+#darwin-cypher-code .cm-gutterElement {
+  color: rgba(16,185,129,0.3) !important;
+  font-family: 'JetBrains Mono',monospace !important;
+  font-size: 12px !important;
+}
+#darwin-cypher-code .cm-activeLine {
+  background: rgba(16,185,129,0.04) !important;
+}
+#darwin-cypher-code .cm-selectionBackground {
+  background: rgba(16,185,129,0.15) !important;
+}
+/* Syntax: keywords */
+#darwin-cypher-code .cm-keyword,
+#darwin-cypher-code .ͼb {
+  color: #10b981 !important;
+  font-weight: 600 !important;
+}
+/* Syntax: strings */
+#darwin-cypher-code .cm-string,
+#darwin-cypher-code .ͼd {
+  color: #34d399 !important;
+}
+/* Syntax: numbers */
+#darwin-cypher-code .cm-number,
+#darwin-cypher-code .ͼe {
+  color: #6ee7b7 !important;
+}
+/* Syntax: properties/variables */
+#darwin-cypher-code .cm-variableName,
+#darwin-cypher-code .cm-propertyName {
+  color: #94a3b8 !important;
+}
+/* Header bar */
+#darwin-cypher-code .code-block-header,
+#darwin-cypher-code > div:first-child {
+  background: #080e1a !important;
+  border-bottom: 1px solid rgba(16,185,129,0.06) !important;
 }
 #darwin-question {
   background: #020617 !important;

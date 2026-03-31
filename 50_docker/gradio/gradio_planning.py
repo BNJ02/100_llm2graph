@@ -630,6 +630,7 @@ def get_history_html() -> str:
 
 def run_planning_sync(user_input: str):
     """Générateur Gradio : yield (plan_html, trace_html, history_html) en temps réel."""
+    log = logging.getLogger("darwin_planning")
 
     empty = '<div style="padding:20px;color:var(--color-text-secondary);">Decrivez vos interventions pour commencer.</div>'
     empty_trace = '<div style="padding:16px;color:var(--color-text-secondary);">La trace apparaitra ici apres une requete.</div>'
@@ -639,15 +640,18 @@ def run_planning_sync(user_input: str):
         return
 
     t0 = time.time()
+    log.info("=== PLANIFICATION DEMANDÉE === prompt=%s", user_input[:100])
 
+    _tick = [0]
     def _timer_html(n_tools=0):
-        """Iframe autonome avec un compteur JS qui tourne chaque seconde."""
+        """Iframe autonome avec un compteur JS qui tourne chaque seconde.
+        _tick incremente a chaque appel pour forcer Gradio a detecter un changement."""
+        _tick[0] += 1
         elapsed = int(time.time() - t0)
-        # Le JS dans l'iframe prend le relais et incrémente chaque seconde
         timer_page = f"""<!DOCTYPE html><html><head><style>
         body{{margin:0;display:flex;align-items:center;justify-content:center;height:100%;
              font-family:system-ui;background:transparent;color:#666;font-size:14px;}}
-        </style></head><body><div id="t"></div><script>
+        </style></head><body><div id="t"></div><!-- tick={_tick[0]} --><script>
         var s={elapsed};
         function u(){{var m=Math.floor(s/60),r=s%60;
         document.getElementById('t').innerHTML=
@@ -663,24 +667,43 @@ def run_planning_sync(user_input: str):
             f'</div>'
         )
 
+    log.info("[%.1fs] yield initial (timer + empty trace)", time.time() - t0)
     yield _timer_html(0), empty_trace, get_history_html()
 
     final_text = None
     final_trace = []
+    yield_count = 0
 
     try:
         for trace, text in run_agent_stream(user_input):
             final_trace = trace
             trace_html = render_trace(trace)
+            yield_count += 1
+            elapsed = time.time() - t0
+            n_tools = sum(1 for t in trace if t.get("type") == "tool_call")
+
             if text is not None:
                 final_text = text
+                log.info("[%.1fs] yield #%d FINAL — %d tools, text=%d chars",
+                         elapsed, yield_count, n_tools, len(text))
             else:
-                n_tools = sum(1 for t in trace if t.get("type") == "tool_call")
+                log.info("[%.1fs] yield #%d — %d tools, %d trace entries (heartbeat=%s)",
+                         elapsed, yield_count, n_tools, len(trace),
+                         "yes" if len(trace) == len(final_trace) else "no")
                 yield _timer_html(n_tools), trace_html, get_history_html()
+    except GeneratorExit:
+        log.error("[%.1fs] GeneratorExit — Gradio a coupé le générateur après %d yields !",
+                  time.time() - t0, yield_count)
+        return
     except Exception as e:
+        log.error("[%.1fs] Exception dans le stream: %s", time.time() - t0, e, exc_info=True)
         err_html = f'<div style="padding:20px;color:#c0392b;">Erreur agent : {str(e)}</div>'
         yield err_html, render_trace(final_trace), get_history_html()
         return
+
+    log.info("[%.1fs] Stream terminé — %d yields, final_text=%s",
+             time.time() - t0, yield_count,
+             f"{len(final_text)} chars" if final_text else "None")
 
     if final_text is None:
         final_text = json.dumps({"error": "Réponse vide"})
@@ -699,9 +722,12 @@ def run_planning_sync(user_input: str):
                 has_error = True
             n_interventions = plan_data.get("nombre_interventions", 0)
             result_html = render_plan(plan_data)
+            log.info("[%.1fs] Plan rendu — %d interventions", time.time() - t0, n_interventions)
         else:
+            log.warning("[%.1fs] Pas de JSON trouvé dans la réponse", time.time() - t0)
             result_html = f'<div style="padding:16px;white-space:pre-wrap;font-size:14px;color:var(--color-text-primary);">{final_text}</div>'
-    except json.JSONDecodeError:
+    except json.JSONDecodeError as e:
+        log.error("[%.1fs] JSON parse error: %s", time.time() - t0, e)
         result_html = f'<div style="padding:16px;white-space:pre-wrap;font-size:14px;color:var(--color-text-primary);">{final_text}</div>'
 
     trace_html = render_trace(final_trace)

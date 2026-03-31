@@ -32,7 +32,7 @@ MAX_ITERATIONS = 5
 # OpenAI client
 # ---------------------------------------------------------------------------
 
-_client = OpenAI(base_url=VLLM_BASE_URL, api_key=VLLM_API_KEY, timeout=120)
+_client = OpenAI(base_url=VLLM_BASE_URL, api_key=VLLM_API_KEY, timeout=300)
 
 
 def _get_model() -> str:

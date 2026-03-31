@@ -140,7 +140,7 @@ def run_agent_stream(user_message: str):
             "--verbose",
         ]
 
-        logger.info("Lancement claude -p --output-format stream-json")
+        logger.info("Lancement claude -p --output-format stream-json (PID en attente)")
 
         proc = subprocess.Popen(
             cmd,
@@ -150,9 +150,12 @@ def run_agent_stream(user_message: str):
             text=True,
         )
 
+        logger.info("Process claude lancé PID=%s", proc.pid)
+
         # Envoyer le message et fermer stdin
         proc.stdin.write(user_message)
         proc.stdin.close()
+        logger.info("Message envoyé, stdin fermé")
 
         import select
         import time
@@ -160,10 +163,11 @@ def run_agent_stream(user_message: str):
         trace = []
         final_text = None
         buffer = ""
-        HEARTBEAT_INTERVAL = 5  # yield un heartbeat toutes les 5s même sans événement
+        HEARTBEAT_INTERVAL = 5
         last_yield = time.time()
+        t0 = time.time()
+        yield_count = 0
 
-        # Rendre stdout non-bloquant via select
         stdout_fd = proc.stdout.fileno()
 
         while True:
@@ -173,11 +177,10 @@ def run_agent_stream(user_message: str):
             if ready:
                 chunk = os.read(stdout_fd, 8192)
                 if not chunk:
-                    # EOF — process terminé
+                    logger.info("[%.1fs] EOF stdout — process terminé", time.time() - t0)
                     break
                 buffer += chunk.decode("utf-8", errors="replace")
 
-                # Traiter toutes les lignes complètes dans le buffer
                 while "\n" in buffer:
                     line, buffer = buffer.split("\n", 1)
                     line = line.strip()
@@ -186,6 +189,7 @@ def run_agent_stream(user_message: str):
                     try:
                         evt = json.loads(line)
                     except json.JSONDecodeError:
+                        logger.warning("[%.1fs] JSON decode error: %s", time.time() - t0, line[:100])
                         continue
 
                     entries = _parse_event(evt)
@@ -195,28 +199,48 @@ def run_agent_stream(user_message: str):
                             final_text = entry.get("text", "")
 
                     if entries:
+                        yield_count += 1
+                        logger.info("[%.1fs] yield #%d — %d trace entries, type=%s",
+                                    time.time() - t0, yield_count, len(trace),
+                                    entries[-1].get("type", "?"))
                         yield trace, final_text
                         last_yield = time.time()
             else:
-                # Timeout select → heartbeat (yield la trace inchangée pour garder la connexion)
-                if proc.poll() is not None:
-                    break  # process terminé
+                # Timeout select → heartbeat
+                poll = proc.poll()
+                if poll is not None:
+                    logger.info("[%.1fs] Process terminé (code=%s) après select timeout",
+                                time.time() - t0, poll)
+                    break
+                yield_count += 1
+                logger.info("[%.1fs] HEARTBEAT #%d (pas de données depuis %.1fs, process alive)",
+                            time.time() - t0, yield_count, time.time() - last_yield)
                 yield trace, None
                 last_yield = time.time()
 
         proc.wait(timeout=10)
+        logger.info("[%.1fs] Process wait terminé — returncode=%s", time.time() - t0, proc.returncode)
+
+        # Lire stderr pour diagnostiquer
+        stderr_content = proc.stderr.read()
+        if stderr_content:
+            for line in stderr_content.strip().splitlines()[:10]:
+                logger.info("[stderr] %s", line)
 
         if proc.returncode != 0 and final_text is None:
-            stderr = proc.stderr.read()
-            logger.error("claude -p erreur (code %d): %s", proc.returncode, stderr[:200])
+            logger.error("[%.1fs] claude -p erreur (code %d)", time.time() - t0, proc.returncode)
             final_text = json.dumps({"error": f"claude -p erreur (code {proc.returncode})"})
             yield trace, final_text
 
         if final_text is None:
+            logger.warning("[%.1fs] final_text is None — réponse vide", time.time() - t0)
             final_text = json.dumps({"error": "Réponse vide de l'agent"})
             yield trace, final_text
 
+        logger.info("[%.1fs] === STREAM TERMINÉ === %d yields total", time.time() - t0, yield_count)
+
     except FileNotFoundError:
+        logger.error("claude CLI non trouvé dans le PATH")
         yield [], json.dumps({"error": "claude CLI non trouvé"})
     except Exception as e:
         logger.error("Erreur: %s", e)

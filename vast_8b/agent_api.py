@@ -1,10 +1,10 @@
 """FastAPI wrapper for the Darwin agent.
 
-Serves the agent on port 8200 with CORS enabled for Gradio.
+Serves the agent on port 8400 with CORS enabled for Gradio.
 Optional Langfuse tracing when LANGFUSE_PUBLIC_KEY is set.
 
 Run:
-    uvicorn agent_api:app --host 0.0.0.0 --port 8200
+    uvicorn agent_api:app --host 0.0.0.0 --port 8400
     # or
     python agent_api.py
 """
@@ -182,4 +182,4 @@ async def health() -> HealthResponse:
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run(app, host="0.0.0.0", port=8200, log_level="info")
+    uvicorn.run(app, host="0.0.0.0", port=8400, log_level="info")
