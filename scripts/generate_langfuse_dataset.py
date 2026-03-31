@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate Langfuse evaluation dataset from sft_test.jsonl.
+Generate Langfuse evaluation dataset from sft_test_v3.jsonl.
 
 For each test pair:
 1. Execute the reference Cypher on Neo4j to get actual results
@@ -14,7 +14,7 @@ from pathlib import Path
 from neo4j import GraphDatabase
 
 # ── Config ──────────────────────────────────────────────────
-TEST_JSONL = "/srv/engie_ext/100_llm2graph/00_data/sft_test.jsonl"
+TEST_JSONL = "/srv/engie_ext/100_llm2graph/00_data/sft_test_v3.jsonl"
 OUTPUT_JSONL = "/srv/engie_ext/100_llm2graph/00_data/langfuse_eval_dataset.jsonl"
 
 NEO4J_URI = "bolt://localhost:7687"

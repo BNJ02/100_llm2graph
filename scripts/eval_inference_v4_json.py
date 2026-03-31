@@ -33,9 +33,10 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 # ── Config ──────────────────────────────────────────────────
-# Test sets: v3 for Cypher-brut models, v4 for JSON models
+# Test sets: v3 for Cypher-brut models, v5 for JSON models (v4 normalized)
 TEST_V3_JSONL = "/srv/engie_ext/100_llm2graph/00_data/sft_test_v3.jsonl"
 TEST_V4_JSONL = "/srv/engie_ext/100_llm2graph/00_data/sft_test_v4_json.jsonl"
+TEST_V5_JSONL = "/srv/engie_ext/100_llm2graph/00_data/sft_test_v5_json.jsonl"
 RESULTS_DIR = "/srv/engie_ext/100_llm2graph/00_data/eval_results"
 Path(RESULTS_DIR).mkdir(exist_ok=True)
 
@@ -169,8 +170,34 @@ def is_valid_cypher(query: str) -> bool:
 
 
 def normalize_cypher(query: str) -> str:
-    """Normalize for exact-match comparison."""
+    """Normalize for exact-match comparison (strict)."""
     return re.sub(r"\s+", " ", query.strip().upper())
+
+
+def normalize_cypher_relaxed(query: str) -> str:
+    """Normalize for relaxed comparison: ignore alias names, variable names,
+    IN-clause ordering, and trailing semicolons."""
+    q = query.strip()
+    # Remove trailing semicolons
+    q = q.rstrip(";").strip()
+    # Remove all AS <alias> clauses
+    q = re.sub(r"\s+AS\s+\w+", "", q, flags=re.IGNORECASE)
+    # Normalize variable names in patterns: (x:Label) -> (:Label)
+    # But keep property filters like {name: "X"}
+    q = re.sub(r"\((\w+)(:\w+)", r"(\2", q)
+
+    # Sort items in IN [...] clauses
+    def sort_in(m):
+        items = re.findall(r'"([^"]*)"', m.group(1))
+        if items:
+            items.sort()
+            return "IN [" + ", ".join('"' + i + '"' for i in items) + "]"
+        return m.group(0)
+
+    q = re.sub(r"IN\s*\[([^\]]+)\]", sort_in, q, flags=re.IGNORECASE)
+    # Collapse whitespace and uppercase
+    q = re.sub(r"\s+", " ", q).upper()
+    return q
 
 
 def execute_on_neo4j(query: str) -> tuple:
@@ -375,6 +402,7 @@ def main():
     latencies = []
     n_valid = 0
     n_exact = 0
+    n_fuzzy = 0  # Relaxed match (ignoring aliases, variable names, IN order)
     n_neo4j_ok = 0
     n_json_valid = 0  # For JSON format: was JSON parseable?
     n_has_answer = 0  # For JSON format: has answer field?
@@ -405,6 +433,12 @@ def main():
         if exact:
             n_exact += 1
 
+        fuzzy = normalize_cypher_relaxed(cypher) == normalize_cypher_relaxed(
+            pair["expected_cypher"]
+        )
+        if fuzzy:
+            n_fuzzy += 1
+
         neo4j_ok = False
         neo4j_err = ""
         neo4j_rows = 0
@@ -414,7 +448,13 @@ def main():
                 n_neo4j_ok += 1
 
         status = (
-            "EXACT" if exact else ("OK" if neo4j_ok else ("VALID" if valid else "FAIL"))
+            "EXACT"
+            if exact
+            else (
+                "FUZZY"
+                if fuzzy
+                else ("OK" if neo4j_ok else ("VALID" if valid else "FAIL"))
+            )
         )
         print(
             f"  [{status:5s}] {i + 1:3d}/{len(pairs)} "
@@ -428,6 +468,7 @@ def main():
             "raw_response": response,
             "valid_cypher": valid,
             "exact_match": exact,
+            "fuzzy_match": fuzzy,
             "neo4j_ok": neo4j_ok,
             "neo4j_error": neo4j_err,
             "neo4j_rows": neo4j_rows,
@@ -453,6 +494,7 @@ def main():
         "n_samples": n,
         "cypher_valid_pct": round(100 * n_valid / n, 1),
         "exact_match_pct": round(100 * n_exact / n, 1),
+        "fuzzy_match_pct": round(100 * n_fuzzy / n, 1),
         "neo4j_ok_pct": round(100 * n_neo4j_ok / n, 1),
         "latency_p50_s": round(statistics.median(latencies), 2),
         "latency_p95_s": round(sorted(latencies)[int(0.95 * len(latencies))], 2),
