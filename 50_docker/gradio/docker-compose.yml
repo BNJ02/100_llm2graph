@@ -13,7 +13,6 @@ services:
       - VLLM_BASE_URL=http://localhost:8100/v1
       - VLLM_URL=http://localhost:8100/v1
       - VLLM_MODEL=/models/darwin_text2cypher_G_qwen3_4b_instruct_merged_v7
-      - GOOGLE_MAPS_API_KEY=${GOOGLE_MAPS_API_KEY}
       - HOME=/host-home
     volumes:
       # Claude CLI binaire (dossier contenant les versions)
