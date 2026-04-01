@@ -47,3 +47,5 @@ wheels/
 00_data/*.jsonl
 00_data/eval_results/
 *.pptx
+
+50_docker/gradio/planning_history.json
