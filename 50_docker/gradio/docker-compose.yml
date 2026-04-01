@@ -2,6 +2,8 @@ services:
   gradio:
     build: .
     container_name: gradio-darwin
+    env_file:
+      - ../../.env
     # Réseau hôte : accès direct à vLLM, Neo4j, etc. sur localhost
     network_mode: host
     environment:
